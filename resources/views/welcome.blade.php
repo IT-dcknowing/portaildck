@@ -22,7 +22,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="#" class="nav-logo">
-      <img src="{{ asset('images/Logo blanc.png') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>

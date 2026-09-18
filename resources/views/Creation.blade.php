@@ -36,6 +36,8 @@
 </head>
 <body>
 
+  @include('partials.icon-sprite')
+
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -43,7 +45,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/Logo blanc.png') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
@@ -224,7 +226,7 @@
             <div class="space-y-8">
                 <div class="advantage-card rounded-xl">
                     <div class="flex items-start space-x-4">
-                        <div class="text-3xl text-yellow-500 mt-1">🚀</div>
+                        <div class="text-3xl text-yellow-500 mt-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-rocket"></use></svg></div>
                         <div>
                             <h3 class="text-lg font-semibold text-white mb-2">Création rapide</h3>
                             <p class="text-gray-400 text-sm">Votre entreprise immatriculée en 72h après finalisation du dossier au CEPICI.</p>
@@ -234,7 +236,7 @@
                 
                 <div class="advantage-card rounded-xl">
                     <div class="flex items-start space-x-4">
-                        <div class="text-3xl text-yellow-500 mt-1">⚖️</div>
+                        <div class="text-3xl text-yellow-500 mt-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-scales"></use></svg></div>
                         <div>
                             <h3 class="text-lg font-semibold text-white mb-2">Accompagnement Juridique</h3>
                             <p class="text-gray-400 text-sm">Nos juristes rédigent vos statuts personnalisés et gèrent toutes les formalités.</p>

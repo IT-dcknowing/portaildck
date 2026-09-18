@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DC-KNOWING — Cabinet d'Accompagnement en Gestion d'Entreprise</title>
-  <link rel="icon" type="image/jpeg" href="{{ asset('images/teste.jpeg') }}">
+  <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-dc-knowing.jpeg') }}">
 
   <!-- Google Fonts : Montserrat uniquement (100-900 + italiques) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3556,7 +3556,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="#" class="nav-logo">
-      <img src="{{ asset('images/teste.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
@@ -4318,11 +4318,12 @@
         cible: 'morale',
         tier: 'Ponctuel',
         nom: 'Assistance à la Formalisation',
-        tagline: 'Création et mise en conformité de votre entreprise',
+        tagline: 'Créez et mettez votre entreprise en conformité',
         prixMin: 150000,
         prixMax: 500000,
         unite: 'HT',
-        recommended: false,
+        // Seule offre de création / formalisation du site : mise en avant.
+        recommended: true,
         features: [
           'Immatriculation CEPICI, RCCM, DFE',
           'Déclaration fiscale et choix du régime adapté',
@@ -4463,49 +4464,12 @@
 
 
       //
-      // JURIDIQUE — Création d'entreprise
+      // JURIDIQUE — Secrétariat & conformité
+      // La création d'entreprise est couverte par l'offre unique
+      // « Assistance à la Formalisation » (presta-formalisation).
       //
 
 
-      {
-        id: 'jur-starter',
-        categorie: 'juridique',
-        cible: 'morale',
-        tier: 'Création',
-        nom: 'Création d\'Entreprise — Starter',
-        tagline: 'Créez votre SARL, SA ou SAS en toute sérénité',
-        prixMin: 450000,
-        prixMax: 450000,
-        unite: 'HT forfait',
-        recommended: false,
-        features: [
-          'Conseil sur la forme juridique adaptée',
-          'Rédaction complète des statuts conformes OHADA',
-          'Immatriculation RCCM et obtention du numéro CC',
-          'Déclaration fiscale DFE auprès de la DGI',
-          'Livraison des documents officiels sous 10 jours ouvrés'
-        ]
-      },
-      {
-        id: 'jur-premium',
-        categorie: 'juridique',
-        cible: 'morale',
-        tier: 'Création',
-        nom: 'Création d\'Entreprise — Premium',
-        tagline: 'Structurez votre entreprise avec conformité totale',
-        prixMin: 750000,
-        prixMax: 750000,
-        unite: 'HT forfait',
-        recommended: true,
-        features: [
-          'Tout Starter +',
-          'Rédaction du règlement intérieur',
-          'Assistance adhésion CNPS, CMU, DGI employeur',
-          'Création de registres légaux',
-          'Formation du dirigeant (2h)',
-          'Suivi post-création 3 mois'
-        ]
-      },
       {
         id: 'jur-secretariat',
         categorie: 'juridique',
@@ -5666,8 +5630,6 @@ function initTarifMobileStory() {
         "croissance_pe": "250 000 – 500 000 FCFA HT/mois — Formule Croissance pour Petite Entreprise",
         "croissance_pme": "500 001 – 1 000 000 FCFA HT/mois — Formule Croissance pour PME (RECOMMANDÉ)",
         "premium_pme": "1 000 000 – 1 500 000 FCFA HT/mois — Formule Premium (DFE)",
-        "creation_starter": "450 000 FCFA HT forfait — Création d'entreprise Starter",
-        "creation_premium": "750 000 FCFA HT forfait — Création d'entreprise Premium",
         "secretariat": "180 000 FCFA HT/an — Secrétariat Juridique Annuel",
         "diagnostic": "À partir de 100 000 FCFA HT — Diagnostic initial de gestion",
         "formalisation": "150 000 – 500 000 FCFA HT — Assistance à la formalisation",

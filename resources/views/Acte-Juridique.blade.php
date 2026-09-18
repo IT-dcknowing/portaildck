@@ -336,6 +336,8 @@
 </head>
 <body>
 
+  @include('partials.icon-sprite')
+
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -343,7 +345,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/Logo blanc.png') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="{{ route('services.juridique') }}" style="color:var(--or-base);">Services</a></li>
@@ -390,21 +392,21 @@
     <div class="tiles-container" id="tilesContainer">
 
       <div class="tile" onclick="showForm('creation')">
-        <span class="tile-icon">🏢</span>
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg></span>
         <div class="tile-title">Créer mon entreprise</div>
         <div class="tile-subtitle">Immatriculation RCCM, statuts OHADA, DFE — votre structure opérationnelle en 10 jours</div>
         <button class="tile-cta">Démarrer →</button>
       </div>
 
       <div class="tile" onclick="showForm('modification')">
-        <span class="tile-icon">✏️</span>
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pencil"></use></svg></span>
         <div class="tile-title">Modifier mon entreprise</div>
         <div class="tile-subtitle">Changement de statuts, capital, siège social, gérance — mise à jour officielle</div>
         <button class="tile-cta">Démarrer →</button>
       </div>
 
       <div class="tile" onclick="showForm('radiation')">
-        <span class="tile-icon">🔒</span>
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-lock"></use></svg></span>
         <div class="tile-title">Fermer mon entreprise</div>
         <div class="tile-subtitle">Radiation RCCM, clôture des comptes, publication légale — tout est géré</div>
         <button class="tile-cta">Démarrer →</button>

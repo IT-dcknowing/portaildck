@@ -413,6 +413,8 @@
 </head>
 <body>
 
+  @include('partials.icon-sprite')
+
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -420,7 +422,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/Logo blanc.png') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
@@ -494,7 +496,7 @@
 
       <div class="services-cga-grid">
         <div class="service-cga-card">
-          <div class="service-cga-icon">📊</div>
+          <div class="service-cga-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg></div>
           <div class="service-cga-name">Assistance en Gestion</div>
           <div class="service-cga-desc">Diagnostic permanent de la santé financière de votre entreprise.</div>
           <ul class="service-cga-list">
@@ -504,7 +506,7 @@
           </ul>
         </div>
         <div class="service-cga-card">
-          <div class="service-cga-icon">🛡️</div>
+          <div class="service-cga-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg></div>
           <div class="service-cga-name">Assistance Fiscale</div>
           <div class="service-cga-desc">Veille et conformité fiscale permanente pour votre structure.</div>
           <ul class="service-cga-list">
@@ -514,7 +516,7 @@
           </ul>
         </div>
         <div class="service-cga-card">
-          <div class="service-cga-icon">📐</div>
+          <div class="service-cga-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-book"></use></svg></div>
           <div class="service-cga-name">Assistance Comptable</div>
           <div class="service-cga-desc">Vérification et conformité OHADA de votre tenue comptable.</div>
           <ul class="service-cga-list">
@@ -524,7 +526,7 @@
           </ul>
         </div>
         <div class="service-cga-card">
-          <div class="service-cga-icon">👥</div>
+          <div class="service-cga-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-users"></use></svg></div>
           <div class="service-cga-name">Assistance Sociale</div>
           <div class="service-cga-desc">Conformité sociale et sécurité de vos obligations employeur.</div>
           <ul class="service-cga-list">
@@ -840,17 +842,17 @@
 
       <div class="trust-grid">
         <div class="trust-card">
-          <div class="trust-icon">🏛️</div>
+          <div class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-bank"></use></svg></div>
           <div class="trust-title">Agréé MBPE & FDFP</div>
           <div class="trust-desc">Cabinet officiellement agréé par le Ministère du Budget et par le FDFP pour la formation professionnelle.</div>
         </div>
         <div class="trust-card">
-          <div class="trust-icon">⏱️</div>
+          <div class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg></div>
           <div class="trust-title">+5 ans d'expérience CGA</div>
           <div class="trust-desc">Plus de 500 entreprises accompagnées en création, comptabilité et conformité fiscale en Côte d'Ivoire.</div>
         </div>
         <div class="trust-card">
-          <div class="trust-icon">💻</div>
+          <div class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-laptop"></use></svg></div>
           <div class="trust-title">Outils Flow propriétaires</div>
           <div class="trust-desc">Compta Flow, RH Flow, Sell Flow — des plateformes SaaS conçues pour les réalités des PME africaines.</div>
         </div>

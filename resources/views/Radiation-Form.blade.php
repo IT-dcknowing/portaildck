@@ -35,6 +35,8 @@
 </head>
 <body>
 
+  @include('partials.icon-sprite')
+
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -42,7 +44,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/Logo blanc.png') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
@@ -142,10 +144,10 @@
                 <div class="advantage-card rounded-xl">
                     <h3 class="text-lg font-semibold text-white mb-4">Pourquoi radier ?</h3>
                     <ul class="space-y-3 text-sm text-gray-400">
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Éviter l'accumulation de taxes (impôts, patentes)</li>
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Arrêt définitif de l'activité commerciale</li>
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Transformation en une autre structure</li>
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Mise en sommeil prolongée</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Éviter l'accumulation de taxes (impôts, patentes)</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Arrêt définitif de l'activité commerciale</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Transformation en une autre structure</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Mise en sommeil prolongée</li>
                     </ul>
                 </div>
 

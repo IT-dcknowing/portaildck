@@ -111,6 +111,8 @@
 </head>
 <body>
 
+  @include('partials.icon-sprite')
+
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -118,7 +120,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/Logo blanc.png') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
@@ -196,6 +198,7 @@
             <li>Droit des affaires OHADA</li>
             <li>Bureautique (Word / Excel / PowerPoint)</li>
             <li>SAGE / Odoo / Gamme Flow</li>
+            <li>Intelligence Artificielle &amp; Productivité</li>
             <li>Français professionnel</li>
             <li>Anglais professionnel</li>
           </ul>
@@ -264,17 +267,17 @@
 
       <div class="capg-grid">
         <div class="capg-card">
-          <div class="capg-icon">🏢</div>
+          <div class="capg-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg></div>
           <div class="capg-title">En entreprise</div>
           <div class="capg-desc">Comptable, assistant de gestion, contrôleur, responsable administratif et financier.</div>
         </div>
         <div class="capg-card">
-          <div class="capg-icon">📐</div>
+          <div class="capg-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-briefcase"></use></svg></div>
           <div class="capg-title">En cabinet</div>
           <div class="capg-desc">Collaborateur comptable, assistant fiscal, auditeur junior dans un cabinet d'expertise comptable.</div>
         </div>
         <div class="capg-card">
-          <div class="capg-icon">🚀</div>
+          <div class="capg-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-rocket"></use></svg></div>
           <div class="capg-title">En entrepreneuriat</div>
           <div class="capg-desc">Créer et gérer votre propre structure avec les bases solides en comptabilité, fiscalité et gestion.</div>
         </div>
@@ -477,9 +480,9 @@
     .then(res => {
       if (res.success) {
         if (typeof showNotification === 'function') {
-          showNotification('✓ Pré-inscription envoyée ! Nous vous recontactons sous 48h.', 'success');
+          showNotification('Pré-inscription envoyée ! Nous vous recontactons sous 48h.', 'success');
         } else {
-          alert('✓ Pré-inscription envoyée !');
+          alert('Pré-inscription envoyée !');
         }
         form.reset();
       } else {
