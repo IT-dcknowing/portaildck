@@ -34,6 +34,8 @@
 </head>
 <body>
 
+  @include('partials.icon-sprite')
+
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -41,7 +43,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/teste.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
@@ -150,11 +152,11 @@
                 <div class="advantage-card rounded-xl">
                     <h3 class="text-lg font-semibold text-white mb-4">Modifications courantes</h3>
                     <ul class="space-y-3 text-sm text-gray-400">
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Changement de dénomination</li>
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Transfert de siège social</li>
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Augmentation / Réduction de capital</li>
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Cession de parts sociales</li>
-                        <li class="flex items-center"><span class="text-yellow-500 mr-2">✔</span> Changement de dirigeant</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Changement de dénomination</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Transfert de siège social</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Augmentation / Réduction de capital</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Cession de parts sociales</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Changement de dirigeant</li>
                     </ul>
                 </div>
 

@@ -44,12 +44,8 @@ body {
   overflow-x: hidden;
 }
 
-/* Curseur natif masque uniquement quand le curseur custom est actif (cf. cursor.js) */
-body.custom-cursor-active,
-body.custom-cursor-active a,
-body.custom-cursor-active button {
-  cursor: none;
-}
+/* Curseur natif : masque uniquement sous html.cursor-custom (cf. cursor.js
+   + fail-safe en fin de fichier). */
 
 /* ── CURSEUR ÉLASTIQUE (LERP) ── */
 .cursor {
@@ -2016,3 +2012,69 @@ input:checked + .toggle-slider:before {
     opacity: 1;
     transform: translateX(4px);
   }
+
+/* ══════════════════════════════════════════════════════════════════════
+   ICÔNES SVG — sprite partagé (resources/views/partials/icon-sprite)
+   Remplace les émojis : rendu identique sur tous les OS, couleur héritée
+   de la charte via currentColor, taille pilotée par le font-size du parent.
+   ══════════════════════════════════════════════════════════════════════ */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   FAIL-SAFE CURSEUR
+   `cursor: none` n'est légitime que si le curseur personnalisé tourne
+   réellement. js/cursor.js pose .cursor-custom sur <html> une fois initialisé
+   (souris uniquement). Sans cette classe — script absent, erreur JS, écran
+   tactile — on rétablit le curseur natif pour ne jamais bloquer la navigation.
+   ══════════════════════════════════════════════════════════════════════ */
+html.cursor-custom body,
+html.cursor-custom a,
+html.cursor-custom button,
+html.cursor-custom input,
+html.cursor-custom textarea,
+html.cursor-custom select,
+html.cursor-custom label {
+  cursor: none;
+}
+
+html:not(.cursor-custom) body {
+  cursor: auto;
+}
+
+html:not(.cursor-custom) a,
+html:not(.cursor-custom) button,
+html:not(.cursor-custom) select,
+html:not(.cursor-custom) label,
+html:not(.cursor-custom) summary,
+html:not(.cursor-custom) [role="button"],
+html:not(.cursor-custom) [onclick] {
+  cursor: pointer;
+}
+
+html:not(.cursor-custom) input,
+html:not(.cursor-custom) textarea {
+  cursor: text;
+}
+
+html:not(.cursor-custom) .cursor,
+html:not(.cursor-custom) .cursor-ring {
+  display: none !important;
+}

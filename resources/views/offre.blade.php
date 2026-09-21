@@ -72,9 +72,9 @@
         color: rgba(250, 248, 244, 0.6);
         margin-bottom: 12px;
     }
-    .offre-feature-item i {
+    .offre-feature-item .icon {
         color: var(--or-base);
-        margin-top: 3px;
+        margin-top: 4px;
     }
     .offre-adh-note {
         font-size: 11px;
@@ -118,7 +118,7 @@
     <div class="container mx-auto px-6">
         
         <a href="javascript:history.back()" class="return-link">
-            <i class="ri-arrow-left-line"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg>
             <span>Retour</span>
         </a>
         
@@ -135,14 +135,14 @@
             {{-- Offre 1 --}}
             <div class="offre-card">
                 <div class="offre-badge">Offre 1</div>
-                <div class="offre-icon"><i class="ri-numbers-line"></i></div>
+                <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calculator"></use></svg></div>
                 <h3 class="offre-title">TEE</h3>
                 <div class="offre-price">60.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(5.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Critère : CA ≤ 15 millions</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Déclaration annuelle TEE incluse</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Comptabilité & Juridique sur demande</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : CA ≤ 15 millions</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Déclaration annuelle TEE incluse</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Comptabilité & Juridique sur demande</span></li>
                 </ul>
                 
                 <div class="offre-adh-note">Droit d'adhésion : 25.000 F</div>
@@ -152,15 +152,15 @@
             {{-- Offre 2 --}}
             <div class="offre-card">
                 <div class="offre-badge">Offre 2</div>
-                <div class="offre-icon"><i class="ri-briefcase-line"></i></div>
+                <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-briefcase"></use></svg></div>
                 <h3 class="offre-title">TEE</h3>
                 <div class="offre-price">360.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(30.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Critère : 15M < CA ≤ 30 millions</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Supervision comptable (max 50 op./mois)</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Déclarations TEE annuelles</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Déclarations CNPS & DISA</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : 15M < CA ≤ 30 millions</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Supervision comptable (max 50 op./mois)</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Déclarations TEE annuelles</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Déclarations CNPS & DISA</span></li>
                 </ul>
                 
                 <div class="offre-adh-note">Droit d'adhésion : 25.000 F</div>
@@ -170,15 +170,15 @@
             {{-- Offre 3 --}}
             <div class="offre-card">
                 <div class="offre-badge">Offre 3</div>
-                <div class="offre-icon"><i class="ri-line-chart-line"></i></div>
+                <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg></div>
                 <h3 class="offre-title">TEE</h3>
                 <div class="offre-price">504.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(42.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Critère : 30M < CA ≤ 50 millions</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Régularisation complète SYSCOHADA</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Établissement de TOUTES les déclarations</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Assistance juridique & sociale complète</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : 30M < CA ≤ 50 millions</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Régularisation complète SYSCOHADA</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Établissement de TOUTES les déclarations</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Assistance juridique & sociale complète</span></li>
                 </ul>
                 
                 <div class="offre-adh-note">Droit d'adhésion : 25.000 F</div>
@@ -188,15 +188,15 @@
             {{-- RME --}}
             <div class="offre-card">
                 <div class="offre-badge">RME</div>
-                <div class="offre-icon"><i class="ri-building-line"></i></div>
+                <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg></div>
                 <h3 class="offre-title">Micro-Entreprise</h3>
                 <div class="offre-price">1.020.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(85.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Critère : CA > 50 millions</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Révision et veille fiscale permanente</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Gestion des paies, ruptures & DISA</span></li>
-                    <li class="offre-feature-item"><i class="ri-check-line"></i><span>Supervision comptable approfondie</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : CA > 50 millions</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Révision et veille fiscale permanente</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Gestion des paies, ruptures & DISA</span></li>
+                    <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Supervision comptable approfondie</span></li>
                 </ul>
                 
                 <div class="offre-adh-note">Droit d'adhésion : 35.000 F</div>
@@ -211,7 +211,7 @@
 <div id="offre-form-modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-[2000] p-4">
     <div class="bg-gray-900 border border-yellow-500/30 rounded-lg p-8 w-full max-w-lg relative shadow-2xl">
         <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
-            <i class="ri-close-line ri-xl"></i>
+            <svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
         </button>
         <h2 class="text-2xl font-bold mb-6 text-white">Souscription : <span id="offre_title_display" class="text-yellow-500"></span></h2>
      <form id="offreForm" onsubmit="handleOffreSubmit(event)">
@@ -278,7 +278,7 @@ function handleOffreSubmit(e) {
     .then(r => r.json())
     .then(res => {
         if (res.success) {
-            alert('✓ Votre demande a bien été envoyée. Notre équipe vous contactera sous 24h.');
+            alert('Votre demande a bien été envoyée. Notre équipe vous contactera sous 24h.');
             form.reset();
             closeModal();
         } else {

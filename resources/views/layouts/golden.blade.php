@@ -341,6 +341,30 @@ textarea::placeholder {
   color: #888 !important;
   opacity: 1;
 }
+
+/* ── ICÔNES SVG (sprite partagé) ── */
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 1em; height: 1em; display: inline-block; flex: 0 0 auto;
+  vertical-align: -0.125em; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ── FAIL-SAFE CURSEUR ──
+   `cursor: none` ne s'applique que si le curseur personnalisé tourne vraiment.
+   Le script pose .cursor-custom sur <html> ; sans elle (JS en erreur, écran
+   tactile) le curseur natif reste visible et la navigation n'est jamais bloquée. */
+html:not(.cursor-custom) body { cursor: auto; }
+html:not(.cursor-custom) a,
+html:not(.cursor-custom) button,
+html:not(.cursor-custom) select,
+html:not(.cursor-custom) label,
+html:not(.cursor-custom) [role="button"],
+html:not(.cursor-custom) [onclick] { cursor: pointer; }
+html:not(.cursor-custom) input,
+html:not(.cursor-custom) textarea { cursor: text; }
+html:not(.cursor-custom) .cursor,
+html:not(.cursor-custom) .cursor-ring { display: none !important; }
 </style>
   @yield('styles')
 </head>
@@ -350,10 +374,12 @@ textarea::placeholder {
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
+  @include('partials.icon-sprite')
+
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/teste.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
@@ -419,6 +445,7 @@ textarea::placeholder {
         const ring = document.getElementById('cursorRing');
 
         if (window.matchMedia("(pointer: fine)").matches) {
+            document.documentElement.classList.add('cursor-custom');
             window.addEventListener('mousemove', e => {
                 mouseX = e.clientX;
                 mouseY = e.clientY;

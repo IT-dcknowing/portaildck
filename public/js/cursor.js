@@ -1,130 +1,102 @@
-/**
- * Custom Cursor - Light Corporate
- * Unifie les deux conventions de markup : reutilise les elements
- * `.cursor` / `.cursor-ring` deja presents dans la page, sinon cree
- * un `.cursor-container` a la volee.
- *
- * Correctif : le curseur custom reste invisible ET le curseur natif
- * reste visible jusqu'au premier mouvement de souris. Fini le point
- * bloque en haut a gauche au chargement (position 0,0 + natif masque).
- */
+/* ==========================================================================
+   DC-KNOWING — Curseur personnalisé (point + anneau élastique)
+   --------------------------------------------------------------------------
+   Ce fichier était référencé par les sous-pages mais absent du projet : les
+   deux éléments .cursor / .cursor-ring restaient donc figés en 0,0 (coin haut
+   gauche) pendant que `body { cursor: none }` masquait le curseur système.
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Desactive le curseur custom sur les ecrans tactiles
-  if (window.matchMedia('(pointer: coarse)').matches) {
-    return;
-  }
+   Règle de sécurité : la classe `cursor-custom` n'est posée sur <html> que si
+   ce script s'exécute ET que le pointeur est précis (souris). Sans elle, le
+   fail-safe de main.css rétablit le curseur natif. Un échec du script ne peut
+   donc plus bloquer la navigation.
+   ========================================================================== */
+(function () {
+  'use strict';
 
-  // Evite les doublons si le script est charge deux fois
-  if (window.__dcCursorInit) {
-    return;
-  }
-  window.__dcCursorInit = true;
+  var root = document.documentElement;
 
-  // Reutilise le markup existant si present
-  let dot = document.querySelector('#cursor')
-    || document.querySelector('.cursor-dot')
-    || document.querySelector('.cursor');
-  let ring = document.querySelector('#cursorRing')
-    || document.querySelector('.cursor-ring');
+  function init() {
+    var cursor = document.getElementById('cursor') || document.querySelector('.cursor');
+    var ring   = document.getElementById('cursorRing') || document.querySelector('.cursor-ring');
+    if (!cursor || !ring) return;
 
-  // Sinon cree les elements (convention .cursor-container)
-  if (!dot || !ring) {
-    if (document.querySelector('.cursor-container')) {
+    // Écran tactile ou pointeur grossier : on garde le curseur natif.
+    var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (!finePointer) {
+      cursor.style.display = 'none';
+      ring.style.display = 'none';
       return;
     }
-    const cursorContainer = document.createElement('div');
-    cursorContainer.classList.add('cursor-container');
 
-    dot = document.createElement('div');
-    dot.classList.add('cursor-dot');
+    root.classList.add('cursor-custom');
 
-    ring = document.createElement('div');
-    ring.classList.add('cursor-ring');
+    // Hors écran tant que la souris n'a pas bougé (évite le point bloqué en 0,0).
+    var mouseX = -100, mouseY = -100;
+    var dotX = -100, dotY = -100;
+    var ringX = -100, ringY = -100;
+    var firstMove = true;
 
-    cursorContainer.appendChild(dot);
-    cursorContainer.appendChild(ring);
-    document.body.appendChild(cursorContainer);
-  }
-
-  // Etat initial : hors ecran + invisible, curseur natif conserve
-  let mouseX = -100;
-  let mouseY = -100;
-  let ringX = -100;
-  let ringY = -100;
-  let active = false;
-
-  // Lerp factor (lower = more lag)
-  const lerpFactor = 0.15;
-
-  dot.style.left = '-100px';
-  dot.style.top = '-100px';
-  ring.style.left = '-100px';
-  ring.style.top = '-100px';
-  dot.style.opacity = '0';
-  ring.style.opacity = '0';
-
-  function activate(x, y) {
-    mouseX = x;
-    mouseY = y;
-    if (!active) {
-      active = true;
-      ringX = x;
-      ringY = y;
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
-      // Ne masque le curseur natif qu'une fois le custom operationnel
-      document.body.classList.add('custom-cursor-active');
-    }
-  }
-
-  // Track mouse position : le point central suit sans delai
-  document.addEventListener('mousemove', (e) => {
-    activate(e.clientX, e.clientY);
-
-    // Update dot position immediately
-    dot.style.left = `${mouseX}px`;
-    dot.style.top = `${mouseY}px`;
-  });
-
-  // Animation loop for smooth ring movement (Lerp)
-  function animate() {
-    // Linear interpolation for smooth following (effet de retard)
-    ringX += (mouseX - ringX) * lerpFactor;
-    ringY += (mouseY - ringY) * lerpFactor;
-
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
-
-    requestAnimationFrame(animate);
-  }
-
-  animate();
-
-  // Add hover effect (scale) for interactive elements
-  const interactiveSelectors = 'a, button, input, textarea, select, label, .btn-primary, .btn-secondary, .service-card, .offre-card, .formule-card, .short-card, .capg-card, .session-card, .tile, [role="button"], [tabindex]';
-
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest && e.target.closest(interactiveSelectors)) {
-      ring.classList.add('hovered');
-    }
-  });
-
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest && e.target.closest(interactiveSelectors)) {
-      ring.classList.remove('hovered');
-    }
-  });
-
-  // Masque le custom quand la souris quitte la fenetre
-  document.documentElement.addEventListener('mouseleave', () => {
-    dot.style.opacity = '0';
+    cursor.style.opacity = '0';
     ring.style.opacity = '0';
-  });
-  document.documentElement.addEventListener('mouseenter', () => {
-    if (active) {
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
+
+    function place(el, x, y) {
+      el.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0) translate(-50%, -50%)';
     }
-  });
-});
+    place(cursor, dotX, dotY);
+    place(ring, ringX, ringY);
+
+    document.addEventListener('mousemove', function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (firstMove) {
+        dotX = ringX = mouseX;
+        dotY = ringY = mouseY;
+        cursor.style.opacity = '1';
+        ring.style.opacity = '1';
+        firstMove = false;
+      }
+    }, { passive: true });
+
+    function render() {
+      dotX  += (mouseX - dotX) * 0.5;    // point : suivi quasi immédiat
+      dotY  += (mouseY - dotY) * 0.5;
+      ringX += (mouseX - ringX) * 0.15;  // anneau : suivi élastique
+      ringY += (mouseY - ringY) * 0.15;
+      place(cursor, dotX, dotY);
+      place(ring, ringX, ringY);
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+
+    // Agrandissement de l'anneau au survol des éléments interactifs.
+    var INTERACTIVE = 'a, button, [role="button"], input, select, textarea, label,' +
+      ' .tile, .formule-card, .short-card, .capg-card, .session-card, .offre-card,' +
+      ' .service-card, .service-cga-card, .trust-card, .nav-cta, .btn-add-offre,' +
+      ' .cta-primary, .cta-secondary';
+
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest && e.target.closest(INTERACTIVE)) ring.classList.add('hovered');
+    });
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest && e.target.closest(INTERACTIVE)) ring.classList.remove('hovered');
+    });
+
+    // Sortie / retour de la fenêtre.
+    document.addEventListener('mouseleave', function () {
+      cursor.style.opacity = '0';
+      ring.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', function () {
+      if (!firstMove) {
+        cursor.style.opacity = '1';
+        ring.style.opacity = '1';
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

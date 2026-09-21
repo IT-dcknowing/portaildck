@@ -19,26 +19,10 @@
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  opacity: 0;
 }
 
-/* Revele le custom uniquement quand il est actif (cf. cursor.js) */
-body.custom-cursor-active .cursor-dot,
-body.custom-cursor-active .cursor,
-body.custom-cursor-active .cursor-ring {
-  opacity: 1;
-}
-
-/* Masque le curseur natif uniquement quand le custom est operationnel */
-body.custom-cursor-active,
-body.custom-cursor-active a,
-body.custom-cursor-active button,
-body.custom-cursor-active input,
-body.custom-cursor-active textarea,
-body.custom-cursor-active select,
-body.custom-cursor-active label {
-  cursor: none;
-}
+/* Visibilite et masquage du natif geres par cursor.js (classe
+   .cursor-custom sur <html>) + fail-safe dans main.css. */
 
 .cursor-ring {
   position: absolute;
@@ -49,7 +33,6 @@ body.custom-cursor-active label {
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  opacity: 0;
   transition: transform 0.15s ease-out, background-color 0.3s ease, border-color 0.3s ease;
 }
 

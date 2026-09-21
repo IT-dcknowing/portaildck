@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DC-KNOWING — Cabinet d'Accompagnement en Gestion d'Entreprise</title>
-  <link rel="icon" type="image/jpeg" href="{{ asset('images/teste.jpeg') }}">
+  <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-dc-knowing.jpeg') }}">
 
   <!-- Google Fonts : Montserrat uniquement (100-900 + italiques) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4242,7 +4242,7 @@
   <nav id="navbar">
     <div class="shell nav-shell">
     <a href="#" class="nav-logo">
-      <img src="{{ asset('images/teste.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
@@ -5030,11 +5030,12 @@
         categories: ['juridique'],
         tier: 'Ponctuel',
         nom: 'Assistance à la Formalisation',
-        tagline: 'Création et mise en conformité de votre entreprise',
+        tagline: 'Créez et mettez votre entreprise en conformité',
         prixMin: 150000,
         prixMax: 500000,
         unite: 'HT',
-        recommended: false,
+        // Seule offre de création / formalisation du site : mise en avant.
+        recommended: true,
         features: [
           'Immatriculation CEPICI, RCCM, DFE',
           'Déclaration fiscale et choix du régime adapté',
@@ -5168,7 +5169,9 @@
 
 
       //
-      // JURIDIQUE — Création d'entreprise
+      // JURIDIQUE — Secrétariat & conformité
+      // La création d'entreprise est couverte par l'offre unique
+      // « Assistance à la Formalisation » (presta-formalisation).
       //
 
 
