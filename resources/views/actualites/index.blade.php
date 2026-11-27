@@ -1,11 +1,16 @@
 @extends('layouts.golden')
 
+@section('styles')
+<link rel="stylesheet" href="{{ asset('css/ressources.css') }}">
+@endsection
+
 @section('content')
 <section class="actu-page">
   <header class="actu-head">
     <span class="section-tag">Actualités &amp; événements</span>
     <h1 class="section-title">La vie du <em>cabinet</em></h1>
     <p class="actu-intro">Événements, ateliers et nouvelles de DC-KNOWING et de La Suite Flow.</p>
+    <p class="actu-more-links"><a href="{{ route('ressources.index') }}">Ressources : les articles experts du cabinet →</a></p>
   </header>
 
   @if($actualites->isEmpty())

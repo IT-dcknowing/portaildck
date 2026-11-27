@@ -59,6 +59,13 @@ Route::withoutMiddleware([
         ->where('key', '[A-Za-z0-9-]{8,128}')->name('seo.indexnow.key');
 });
 
+// Centre de ressources : articles experts (Markdown) et profils d'auteurs
+Route::get('/ressources', [\App\Http\Controllers\RessourcesController::class, 'index'])->name('ressources.index');
+Route::get('/ressources/{slug}', [\App\Http\Controllers\RessourcesController::class, 'show'])
+    ->where('slug', '[a-z0-9-]+')->name('ressources.show');
+Route::get('/experts/{slug}', [\App\Http\Controllers\RessourcesController::class, 'expert'])
+    ->where('slug', '[a-z0-9-]+')->name('experts.show');
+
 // ── Formulaires (e-mail à l'équipe + confirmation au client) ──────────
 // 10 envois par minute et par adresse IP pour freiner les robots.
 Route::middleware('throttle:10,1')->group(function () {
