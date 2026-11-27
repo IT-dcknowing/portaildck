@@ -1,26 +1,11 @@
+@import url('design-system.css');
 /* ========================================
    DC-KNOWING — Styles Principaux
-   Or Métallique (Dégradé #7D4E00, #FFD700, #A06000)
+   Design system Noir & Or (design-system.css)
    Typographie : Montserrat exclusive
    ======================================== */
 
-/* ── VARIABLES ── */
-:root {
-  --noir:        #0A0A0A;
-  --or-base:     #FFD700; /* Jaune doré lumineux pour les bordures/icônes */
-  --or-clair:    #FFD700;
-  --or-fonce:    #7D4E00;
-  --or-moyen:    #A06000;
-  --or-degrade:  linear-gradient(135deg, #7D4E00, #FFD700, #A06000);
-  --blanc:       #FAF8F4;
-  --gris:        #1C1C1A;
-  --gris2:       #2A2A28;
-  --ligne:       rgba(255, 215, 0, 0.15); /* #FFD700 en RGBA */
-  --vert:        #2ECC71;
-  --rouge:       #E74C3C;
-  --bleu:        #3498DB;
-  --transition:  cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* Tokens : voir public/css/design-system.css */
 
 /* ── RESET & BASE ── */
 *, *::before, *::after {

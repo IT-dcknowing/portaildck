@@ -7,15 +7,15 @@
   
   <!-- Tailwind CSS (nécessaire pour les sous-pages existantes) -->
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-    <script>tailwind.config={theme:{extend:{colors:{primary:'#1e3a8a',secondary:'#64748b'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD700',secondary:'#C9970C',ink:'#0A0A0A',surface:'#1C1C1A'},fontFamily:{sans:['Montserrat','sans-serif']},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
 
   <!-- Google Fonts : Montserrat uniquement (100-900 + italiques) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
-  <!-- Branding CSS : Design System 'Dark Luxury Institutional' -->
-  <link rel="stylesheet" href="{{ asset('css/branding.css') }}">
+  <!-- Design system unique : Noir & Or -->
+  <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
   
   <style>
 /* ========================================
@@ -24,23 +24,7 @@
    Typographie : Montserrat exclusive
    ======================================== */
 
-/* ── VARIABLES ── */
-:root {
-  --noir:        #0A0A0A;
-  --or-base:     #FFD700; /* Jaune doré lumineux pour les bordures/icônes */
-  --or-clair:    #FFD700;
-  --or-fonce:    #7D4E00;
-  --or-moyen:    #A06000;
-  --or-degrade:  linear-gradient(135deg, #7D4E00, #FFD700, #A06000);
-  --blanc:       #FAF8F4;
-  --gris:        #1C1C1A;
-  --gris2:       #2A2A28;
-  --ligne:       rgba(255, 215, 0, 0.15); /* #FFD700 en RGBA */
-  --vert:        #2ECC71;
-  --rouge:       #E74C3C;
-  --bleu:        #3498DB;
-  --transition:  cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* Tokens : voir public/css/design-system.css */
 
 /* ── RESET & BASE ── */
 *, *::before, *::after {
@@ -311,9 +295,9 @@ body {
 input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 textarea,
 select {
-  color: #1A1A1A !important;
-  background-color: #FFFFFF !important;
-  border: 1px solid rgba(255, 215, 0, 0.4) !important;
+  color: var(--dck-text) !important;
+  background-color: var(--dck-surface) !important;
+  border: 1px solid var(--dck-line-strong) !important;
 }
 
 /* Restaurer l'apparence native des checkboxes et radios */
@@ -331,14 +315,14 @@ input[type="radio"] {
 
 /* Options des listes déroulantes */
 select option {
-  color: #1A1A1A !important;
-  background-color: #FFFFFF !important;
+  color: var(--dck-text) !important;
+  background-color: var(--dck-surface-1) !important;
 }
 
 /* Placeholder lisible */
 input::placeholder,
 textarea::placeholder {
-  color: #888 !important;
+  color: var(--dck-text-subtle) !important;
   opacity: 1;
 }
 
@@ -368,7 +352,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
 </style>
   @yield('styles')
 </head>
-<body>
+<body class="dck-dark">
   
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>

@@ -1,0 +1,413 @@
+/* ==========================================================================
+   DC-KNOWING — DESIGN SYSTEM « NOIR & OR »
+   Source unique des couleurs, polices, espacements et composants du portail.
+
+   Règles :
+   - Une seule police : Montserrat (300 texte, 600 libellés, 800 titres,
+     200 italique pour les mots d'accent « Votre », « de », « Premium »).
+   - Fond toujours sombre. Pas de pages claires, pas de bleu.
+   - L'or est réservé aux accents : CTA, chiffres, filets, icônes, mots clés.
+   - Angles droits (rayon 0) : c'est la signature « cabinet premium ».
+
+   Chargement : ce fichier est importé par main.css et lié directement par
+   la page d'accueil et les layouts. Les pages ne redéfinissent plus :root.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces (du plus profond au plus élevé) */
+  --dck-bg:            #0A0A0A;
+  --dck-surface:       #121211;
+  --dck-surface-1:     #1C1C1A;
+  --dck-surface-2:     #2A2A28;
+  --dck-overlay:       rgba(10, 10, 10, 0.92);
+
+  /* Texte */
+  --dck-text:          #FAF8F4;
+  --dck-text-muted:    rgba(250, 248, 244, 0.62);
+  --dck-text-subtle:   rgba(250, 248, 244, 0.42);
+  --dck-on-gold:       #1A1000;
+
+  /* Or */
+  --dck-gold:          #FFD700;
+  --dck-gold-mid:      #C9970C;
+  --dck-gold-dark:     #B8860B;
+  --dck-gold-deep:     #7D4E00;
+  --dck-gold-gradient: linear-gradient(90deg, #B8860B 0%, #FFD700 60%, #C9970C 100%);
+  --dck-gold-tint:     rgba(255, 215, 0, 0.06);
+  --dck-gold-glow:     0 10px 30px rgba(255, 215, 0, 0.18);
+
+  /* Filets et bordures */
+  --dck-line:          rgba(255, 215, 0, 0.15);
+  --dck-line-strong:   rgba(255, 215, 0, 0.35);
+  --dck-line-neutral:  rgba(250, 248, 244, 0.10);
+
+  /* États (jamais de bleu : l'état « en attente » est ambré) */
+  --dck-success:       #2ECC71;
+  --dck-danger:        #E74C3C;
+  --dck-warning:       #F0B429;
+  --dck-info:          #F0B429;
+
+  /* Typographie */
+  --dck-font:          'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --dck-fs-xs:         11px;
+  --dck-fs-sm:         13px;
+  --dck-fs-base:       15px;
+  --dck-fs-lg:         18px;
+  --dck-fs-xl:         clamp(22px, 2vw, 28px);
+  --dck-fs-2xl:        clamp(28px, 3vw, 42px);
+  --dck-fs-display:    clamp(40px, 4.4vw, 76px);
+  --dck-fw-light:      300;
+  --dck-fw-medium:     500;
+  --dck-fw-semibold:   600;
+  --dck-fw-bold:       800;
+  --dck-tracking-caps: 2px;
+
+  /* Espacements (base 4px) */
+  --dck-space-1: 4px;
+  --dck-space-2: 8px;
+  --dck-space-3: 12px;
+  --dck-space-4: 16px;
+  --dck-space-5: 24px;
+  --dck-space-6: 32px;
+  --dck-space-7: 48px;
+  --dck-space-8: 64px;
+  --dck-space-9: 96px;
+
+  /* Formes et mouvement */
+  --dck-radius:        0;
+  --dck-radius-pill:   999px;
+  --dck-shadow:        0 20px 60px rgba(0, 0, 0, 0.45);
+  --dck-ease:          cubic-bezier(0.16, 1, 0.3, 1);
+  --dck-duration:      0.3s;
+
+  /* ---- Alias historiques (ne pas utiliser dans le nouveau code) ---- */
+  --noir:       var(--dck-bg);
+  --blanc:      var(--dck-text);
+  --gris:       var(--dck-surface-1);
+  --gris2:      var(--dck-surface-2);
+  --or-base:    var(--dck-gold);
+  --or-clair:   var(--dck-gold);
+  --or-moyen:   var(--dck-gold-mid);
+  --or-fonce:   var(--dck-gold-deep);
+  --or-degrade: var(--dck-gold-gradient);
+  --gold:       var(--dck-gold-gradient);
+  --ligne:      var(--dck-line);
+  --vert:       var(--dck-success);
+  --rouge:      var(--dck-danger);
+  --bleu:       var(--dck-info);
+  --transition: var(--dck-ease);
+
+  /* Anciennes variables « Light Corporate » redirigées vers le sombre */
+  --jaune-base:       var(--dck-gold);
+  --jaune-clair:      var(--dck-gold);
+  --jaune-sombre:     var(--dck-gold-mid);
+  --jaune-degrade:    var(--dck-gold-gradient);
+  --fond:             var(--dck-bg);
+  --texte-principal:  var(--dck-text);
+  --gris-texte:       var(--dck-text-muted);
+  --gris-tres-clair:  var(--dck-surface);
+  --gris-clair:       var(--dck-line-neutral);
+  --gris-moyen:       var(--dck-text-subtle);
+  --ombre-douce:      var(--dck-shadow);
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE
+   -------------------------------------------------------------------------- */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--dck-bg);
+  color: var(--dck-text);
+  font-family: var(--dck-font);
+  font-weight: var(--dck-fw-light);
+}
+
+::selection { background: var(--dck-gold); color: var(--dck-on-gold); }
+
+:focus-visible {
+  outline: 2px solid var(--dck-gold);
+  outline-offset: 3px;
+}
+
+* { scrollbar-color: var(--dck-surface-2) var(--dck-bg); }
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHIE
+   -------------------------------------------------------------------------- */
+.dck-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dck-space-3);
+  font-size: var(--dck-fs-sm);
+  font-weight: var(--dck-fw-semibold);
+  letter-spacing: var(--dck-tracking-caps);
+  text-transform: uppercase;
+  color: var(--dck-gold);
+}
+.dck-eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--dck-gold-gradient);
+}
+
+.dck-display {
+  font-size: var(--dck-fs-display);
+  font-weight: var(--dck-fw-bold);
+  line-height: 1.06;
+  color: var(--dck-text);
+}
+.dck-display em,
+.dck-accent-light {
+  font-style: italic;
+  font-weight: 200;
+  color: var(--dck-text-muted);
+}
+
+.gradient-text,
+.dck-gold-text {
+  background: var(--dck-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.highlight-block {
+  background: var(--dck-gold-tint);
+  border-left: 2px solid var(--dck-gold);
+  color: var(--dck-gold);
+  padding: 0.2em 0.6em;
+  display: inline-block;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   4. COMPOSANTS
+   -------------------------------------------------------------------------- */
+
+/* Boutons */
+.dck-btn,
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dck-space-2);
+  padding: 14px 28px;
+  border-radius: var(--dck-radius);
+  font-family: var(--dck-font);
+  font-size: var(--dck-fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter var(--dck-duration), transform var(--dck-duration) var(--dck-ease),
+              border-color var(--dck-duration), color var(--dck-duration), background var(--dck-duration);
+}
+
+.dck-btn--gold,
+.btn-primary {
+  background: var(--dck-gold-gradient);
+  color: var(--dck-on-gold);
+  border: none;
+}
+.dck-btn--gold:hover,
+.btn-primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: var(--dck-gold-glow);
+}
+
+.dck-btn--ghost,
+.btn-secondary {
+  background: transparent;
+  color: var(--dck-text);
+  border: 1px solid var(--dck-line-neutral);
+}
+.dck-btn--ghost:hover,
+.btn-secondary:hover {
+  border-color: var(--dck-gold);
+  color: var(--dck-gold);
+  transform: translateY(-2px);
+}
+
+/* Cartes */
+.dck-card,
+.service-card {
+  background: var(--dck-surface-1);
+  border: 1px solid var(--dck-line);
+  border-radius: var(--dck-radius);
+  padding: var(--dck-space-5);
+  color: var(--dck-text);
+  position: relative;
+  transition: border-color var(--dck-duration), transform var(--dck-duration) var(--dck-ease);
+}
+.dck-card:hover,
+.service-card:hover {
+  border-color: var(--dck-line-strong);
+  transform: translateY(-4px);
+}
+
+/* Pastilles / étiquettes (OHADA, DGI, CGA…) */
+.dck-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--dck-line-neutral);
+  font-size: var(--dck-fs-xs);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--dck-text);
+}
+
+/* Icône encadrée or */
+.dck-icon-box,
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--dck-gold);
+  background: var(--dck-gold-tint);
+  border-radius: var(--dck-radius);
+  color: var(--dck-gold);
+  transition: background var(--dck-duration), color var(--dck-duration);
+}
+.dck-icon-box:hover,
+.icon-box:hover {
+  background: var(--dck-gold);
+  color: var(--dck-on-gold);
+}
+.contact-icons { display: flex; gap: var(--dck-space-3); margin-top: var(--dck-space-4); }
+
+/* Barre de progression (« Conformité administrative 98 % ») */
+.dck-progress {
+  height: 4px;
+  background: var(--dck-surface-2);
+  overflow: hidden;
+}
+.dck-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--dck-gold-gradient);
+}
+
+/* Listes à puces or */
+ul.service-list {
+  list-style: none;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--dck-line-strong);
+}
+ul.service-list li {
+  position: relative;
+  margin-bottom: 0.8rem;
+  font-size: 14px;
+  color: var(--dck-text-muted);
+}
+ul.service-list li::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--dck-gold);
+}
+
+/* Formulaires : sombres partout */
+.dck-input,
+.dck-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.dck-dark select,
+.dck-dark textarea {
+  background: var(--dck-surface);
+  border: 1px solid var(--dck-line-neutral);
+  color: var(--dck-text);
+  border-radius: var(--dck-radius);
+  font-family: var(--dck-font);
+}
+.dck-input:focus,
+.dck-dark input:focus,
+.dck-dark select:focus,
+.dck-dark textarea:focus {
+  outline: none;
+  border-color: var(--dck-gold);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.12);
+}
+.dck-dark input::placeholder,
+.dck-dark textarea::placeholder { color: var(--dck-text-subtle); opacity: 1; }
+.dck-dark input[type="checkbox"],
+.dck-dark input[type="radio"] { accent-color: var(--dck-gold); }
+
+/* --------------------------------------------------------------------------
+   5. PONT TAILWIND
+   Les pages qui utilisent encore des classes Tailwind claires (bg-white,
+   text-gray-900, bleu…) sont repeintes en noir & or. Actif uniquement sous
+   <body class="dck-dark">. Double classe = plus spécifique que Tailwind CDN.
+   -------------------------------------------------------------------------- */
+.dck-dark .bg-white,
+.dck-dark .bg-gray-50,
+.dck-dark .bg-gray-100,
+.dck-dark .bg-slate-50,
+.dck-dark .bg-slate-100 { background-color: var(--dck-surface-1) !important; }
+
+.dck-dark .bg-gray-200,
+.dck-dark .bg-gray-800,
+.dck-dark .bg-gray-900 { background-color: var(--dck-surface-2) !important; }
+
+.dck-dark .bg-blue-50,
+.dck-dark .bg-blue-100,
+.dck-dark .bg-indigo-50,
+.dck-dark .bg-indigo-100,
+.dck-dark .bg-primary\/10 { background-color: var(--dck-gold-tint) !important; }
+
+.dck-dark .bg-primary,
+.dck-dark .bg-blue-500,
+.dck-dark .bg-blue-600,
+.dck-dark .bg-blue-700,
+.dck-dark .bg-indigo-600 {
+  background: var(--dck-gold-gradient) !important;
+  color: var(--dck-on-gold) !important;
+}
+
+.dck-dark .text-gray-900,
+.dck-dark .text-gray-800,
+.dck-dark .text-black { color: var(--dck-text) !important; }
+
+.dck-dark .text-gray-700,
+.dck-dark .text-gray-600 { color: var(--dck-text-muted) !important; }
+
+.dck-dark .text-gray-500,
+.dck-dark .text-gray-400 { color: var(--dck-text-subtle) !important; }
+
+.dck-dark .text-primary,
+.dck-dark .text-blue-500,
+.dck-dark .text-blue-600,
+.dck-dark .text-blue-700,
+.dck-dark .text-indigo-600,
+.dck-dark .hover\:text-primary:hover { color: var(--dck-gold) !important; }
+
+.dck-dark .border-gray-100,
+.dck-dark .border-gray-200,
+.dck-dark .border-gray-300 { border-color: var(--dck-line-neutral) !important; }
+
+.dck-dark .border-primary,
+.dck-dark .border-blue-500,
+.dck-dark .border-blue-600 { border-color: var(--dck-gold) !important; }
+
+.dck-dark .shadow,
+.dck-dark .shadow-sm,
+.dck-dark .shadow-md,
+.dck-dark .shadow-lg { box-shadow: none !important; }
+
+.dck-dark .rounded-button,
+.dck-dark .\!rounded-button { border-radius: var(--dck-radius) !important; }

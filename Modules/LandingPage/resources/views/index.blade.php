@@ -15,6 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
     rel="stylesheet">
 
+  <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
   <style>
     /* ========================================
    DC-KNOWING — Styles Principaux
@@ -22,25 +23,7 @@
    Typographie : Montserrat exclusive
    ======================================== */
 
-    /* ── VARIABLES ── */
-    :root {
-      --noir: #0A0A0A;
-      --or-base: #FFD700;
-      /* Jaune doré lumineux pour les bordures/icônes */
-      --or-clair: #FFD700;
-      --or-fonce: #7D4E00;
-      --or-moyen: #A06000;
-      --or-degrade: linear-gradient(135deg, #7D4E00, #FFD700, #A06000);
-      --blanc: #FAF8F4;
-      --gris: #1C1C1A;
-      --gris2: #2A2A28;
-      --ligne: rgba(255, 215, 0, 0.15);
-      /* #FFD700 en RGBA */
-      --vert: #2ECC71;
-      --rouge: #E74C3C;
-      --bleu: #3498DB;
-      --transition: cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    /* Tokens : voir public/css/design-system.css */
 
     /* ── RESET & BASE ── */
     *,
@@ -220,7 +203,7 @@
 
     /* ── HERO SECTION (tient a zoom 100 % sans scroll) ── */
     .hero {
-      --gold: linear-gradient(90deg, #b8860b 0%, #ffd700 60%, #c9970c 100%);
+      --gold: var(--dck-gold-gradient);
       --cycle: 6s;
       min-height: calc(100svh - 84px);
       /* 84px (header fixe) + 24px d'air */
@@ -4212,7 +4195,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 
-<body>
+<body class="dck-dark">
   <!-- Sprite d'icônes SVG local : aucun émoji ni dépendance externe. -->
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
