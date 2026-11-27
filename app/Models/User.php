@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\Company;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -30,21 +29,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-
-    public function companies()
-    {
-        return $this->hasMany(Company::class);
-    }
-
-    public function orders()
-    {
-        return $this->hasMany(Order::class);
-    }
-
-    public function documents()
-    {
-        return $this->hasMany(Document::class);
-    }
 
     public function isAdmin()
     {
