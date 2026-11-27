@@ -5,16 +5,16 @@
     <title>Nouvelle Demande de Devis</title>
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; background-color: #F4F4F0; color: #000000; margin: 0; padding: 0; }
-        .container { max-width: 600px; margin: 20px auto; background-color: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 24px; padding: 30px; }
+        .container { max-width: 600px; margin: 20px auto; background-color: #FFFFFF; border: 1px solid #E0E0E0;  padding: 30px; }
         .header { text-align: center; border-bottom: 3px solid #FFD700; padding-bottom: 20px; margin-bottom: 30px; }
-        .logo { display: inline-block; font-size: 22px; font-weight: 800; color: #000000; background: #FFD700; padding: 2px 10px; border-radius: 6px; letter-spacing: 1px; }
+        .logo { display: inline-block; font-size: 22px; font-weight: 800; color: #000000; background: #FFD700; padding: 2px 10px;  letter-spacing: 1px; }
         .title { font-size: 20px; margin: 12px 0 0 0; color: #000000; font-weight: 800; }
-        .section { margin-bottom: 25px; background: #FAFAF7; border: 1px solid #E0E0E0; padding: 20px; border-radius: 12px; }
+        .section { margin-bottom: 25px; background: #FAFAF7; border: 1px solid #E0E0E0; padding: 20px;  }
         .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #785C03; margin-bottom: 15px; font-weight: bold; border-bottom: 1px solid #E0E0E0; padding-bottom: 5px; }
         .detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #E0E0E0; padding-bottom: 5px; }
         .label { color: #525252; font-size: 13px; }
         .value { color: #000000; font-weight: 600; font-size: 14px; }
-        .total-box { background: #FFD700; color: #000000; padding: 20px; text-align: right; margin-top: 20px; border-radius: 12px; }
+        .total-box { background: #FFD700; color: #000000; padding: 20px; text-align: right; margin-top: 20px;  }
         .total-label { font-size: 12px; text-transform: uppercase; font-weight: bold; }
         .total-value { font-size: 24px; font-weight: 800; }
         .footer { text-align: center; margin-top: 40px; font-size: 12px; color: #6B6B6B; border-top: 1px solid #E0E0E0; padding-top: 20px; }

@@ -50,6 +50,18 @@ class PortalPagesTest extends TestCase
         }
     }
 
+    public function test_la_section_portes_ouvertes_s_affiche_puis_disparait_apres_l_evenement(): void
+    {
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-10 09:00', 'Africa/Abidjan'));
+        $this->get('/')->assertOk()
+            ->assertSee('id="portes-ouvertes"', false)
+            ->assertSee('Cocody Riviera 2, Collège André Malraux')
+            ->assertSeeInOrder(['16', '17', '18', 'Décembre']);
+
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-19 08:00', 'Africa/Abidjan'));
+        $this->get('/')->assertOk()->assertDontSee('id="portes-ouvertes"', false);
+    }
+
     public function test_les_anciennes_adresses_mortes_ne_repondent_plus(): void
     {
         foreach (['/simulateur', '/test-mail', '/test-landing', '/faq', '/about'] as $url) {

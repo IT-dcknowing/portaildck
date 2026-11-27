@@ -8,6 +8,7 @@
    - Le jaune n'est jamais une couleur de texte sur fond blanc (contraste
      insuffisant) : on utilise alors l'or foncé #785C03 ou un surlignage jaune.
    - Aucun bleu dans l'interface.
+   - Angles droits partout (boutons, cartes, champs, étiquettes).
    - Sora 800 (titres), Plus Jakarta Sans (texte), Caveat (accent manuscrit,
      un mot à la fois), JetBrains Mono (chiffres, codes, horaires).
    - Bandeaux noirs (pied de page, écosystème La Suite Flow) : classe
@@ -90,15 +91,16 @@
   --dck-space-4: 16px; --dck-space-5: 24px; --dck-space-6: 32px;
   --dck-space-7: 48px; --dck-space-8: 64px; --dck-space-9: 96px;
 
-  /* Rayons */
-  --dck-r-sm:    6px;
-  --dck-r-md:    12px;
-  --dck-r-lg:    20px;
-  --dck-r-xl:    28px;
-  --dck-r-full:  999px;
-  --dck-r-input: 14px;
-  --dck-r-card:  24px;
-  --dck-radius:  var(--dck-r-input);
+  /* Rayons : angles droits partout (choix de marque, comme les affiches).
+     Seuls les vrais cercles (bouton de l'assistant, avatars) gardent 50 %. */
+  --dck-r-sm:    0;
+  --dck-r-md:    0;
+  --dck-r-lg:    0;
+  --dck-r-xl:    0;
+  --dck-r-full:  0;
+  --dck-r-input: 0;
+  --dck-r-card:  0;
+  --dck-radius:  0;
 
   /* Ombres & focus */
   --dck-sh-sm:   0 2px 6px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -117,10 +119,15 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. BANDEAU NOIR — mêmes noms de tokens, valeurs inversées
-   (pied de page, écosystème La Suite Flow, cartes sombres)
+   2. SURFACES NOIRES — mêmes noms de tokens, valeurs inversées
+   .dck-band-dark : bandeaux (pied de page, La Suite Flow, contact, agréments)
+   .dck-tile-dark : tuiles noires à reflet or (chiffres, dates)
+   + cartes rendues par script : carte de tête du hero, offre « Recommandé »
    -------------------------------------------------------------------------- */
-.dck-band-dark {
+.dck-band-dark,
+.dck-tile-dark,
+body .scard[data-pos="0"],
+body .offre-card.recommended {
   --dck-bg:              #000000;
   --dck-surface:         #111111;
   --dck-surface-subtle:  #1A1A1A;
@@ -149,7 +156,10 @@
    Redéclarés sur .dck-band-dark pour suivre l'inversion.
    -------------------------------------------------------------------------- */
 :root,
-.dck-band-dark {
+.dck-band-dark,
+.dck-tile-dark,
+body .scard[data-pos="0"],
+body .offre-card.recommended {
   --noir:       var(--dck-bg);             /* fond de page             */
   --blanc:      var(--dck-text);           /* texte principal          */
   --gris:       var(--dck-surface);        /* fond de carte            */
@@ -242,7 +252,7 @@ code, kbd, samp, .dck-mono { font-family: var(--dck-font-mono); }
   background: var(--dck-gold);
   color: var(--dck-on-gold);
   padding: 0 0.22em;
-  border-radius: 8px;
+  border-radius: 0;
   font-style: normal;
   -webkit-text-fill-color: currentColor;
 }
@@ -428,4 +438,32 @@ textarea.dck-in { padding: var(--dck-space-3) var(--dck-space-4); min-height: 96
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* --------------------------------------------------------------------------
+   9. TUILE NOIRE À REFLET OR (comme les dates 16 / 17 / 18 des affiches)
+   -------------------------------------------------------------------------- */
+.dck-tile-dark {
+  background:
+    radial-gradient(120% 120% at 100% 100%, rgba(255, 215, 0, 0.30) 0%, rgba(255, 215, 0, 0) 48%),
+    #000000;
+  color: #FFFFFF;
+}
+
+/* Étiquette « POUR PLUS D'INFOS » : pavé jaune, texte noir, capitales */
+.dck-label {
+  display: inline-block;
+  background: var(--dck-gold);
+  color: #000000;
+  font: 800 var(--dck-fs-sm)/1 var(--dck-font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+}
+.dck-label--ink { background: #000000; color: #FFFFFF; }
+
+/* Bord diagonal des bandeaux noirs (montant vers la droite, comme les affiches) */
+.dck-diagonal {
+  --dck-diag: clamp(32px, 5vw, 72px);
+  clip-path: polygon(0 var(--dck-diag), 100% 0, 100% 100%, 0 100%);
 }

@@ -4290,11 +4290,11 @@
         <a href="#contact" class="btn-secondary">Réserver ma consultation</a>
       </div>
       <div class="hero-stats">
-        <div class="stat-item"><span class="stat-number">500<sup>+</sup></span><span class="stat-label">Entreprises
+        <div class="stat-item dck-tile-dark"><span class="stat-number">500<sup>+</sup></span><span class="stat-label">Entreprises
             créées</span></div>
-        <div class="stat-item"><span class="stat-number">12</span><span class="stat-label">Années d'expertise</span>
+        <div class="stat-item dck-tile-dark"><span class="stat-number">12</span><span class="stat-label">Années d'expertise</span>
         </div>
-        <div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Dossiers conformes</span>
+        <div class="stat-item dck-tile-dark"><span class="stat-number">100%</span><span class="stat-label">Dossiers conformes</span>
         </div>
       </div>
       <div class="scroll-indicator">
@@ -4359,7 +4359,7 @@
   </section>
 
   <!-- Agrements -->
-  <div class="agrements">
+  <div class="agrements dck-band-dark">
     <span class="agrement-label">Certifié & Agréé</span>
     <div class="agrement-items">
       <div class="agrement-item">
@@ -4376,6 +4376,8 @@
       </div>
     </div>
   </div>
+
+  @include('partials.jpo-banner')
 
   <!-- Services Section -->
   <section class="services" id="services">
@@ -4502,7 +4504,7 @@
 
   <!-- Section Digital -->
 
-  <section class="digital dck-band-dark" id="digital">
+  <section class="digital dck-band-dark dck-diagonal" id="digital">
     <div class="digital-layout">
 
       <!-- Colonne gauche : Mockups d'applications -->
@@ -4715,7 +4717,7 @@
   </section>
 
   <!-- Section Contact -->
-  <section class="contact" id="contact">
+  <section class="contact dck-band-dark dck-diagonal" id="contact">
     <div class="section-header">
       <div class="section-tag reveal">Parlons-en</div>
       <h2 class="section-title reveal reveal-d1">Prêt à <strong>démarrer ?</strong></h2>
@@ -4750,11 +4752,19 @@
         <button type="submit" class="btn-primary" id="contactSubmitBtn">Envoyer ma demande →</button>
       </form>
       <div class="contact-info">
+        <div class="contact-hotline">
+          <span class="dck-label">Pour plus d'infos</span>
+          <div class="contact-phones">
+            <a href="tel:+2252722421443">27 22 42 14 43</a>
+            <span aria-hidden="true">/</span>
+            <a href="tel:+2250767131993">07 67 13 19 93</a>
+          </div>
+        </div>
         <div class="contact-item">
           <div class="contact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg></div>
           <div>
             <div class="contact-label">Adresse</div>
-            <div class="contact-value">Riviera Bonoumin, Abidjan<br>Côte d'Ivoire</div>
+            <div class="contact-value">Siège : Cocody Riviera 2, Collège André Malraux<br>Abidjan, Côte d'Ivoire</div>
           </div>
         </div>
         <div class="contact-item">
@@ -4768,7 +4778,7 @@
           <div class="contact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg></div>
           <div>
             <div class="contact-label">Téléphone</div>
-            <div class="contact-value">+225 07 67 13 19 93</div>
+            <div class="contact-value"><a href="tel:+2252722421443">+225 27 22 42 14 43</a><br><a href="tel:+2250767131993">+225 07 67 13 19 93</a></div>
           </div>
         </div>
       </div>
@@ -6201,7 +6211,7 @@ function initTarifMobileStory() {
         <div>
           <div style="font-size:28px;font-weight:700;letter-spacing:2px;background:var(--dck-accent-text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;display:inline-block;">DC-KNOWING</div>
           <div style="font-size:12px;color:var(--dck-text-subtle);line-height:1.7;">
-            Riviera Bonoumin, Abidjan<br>
+            Cocody Riviera 2, Abidjan<br>
             support@dc-knowing.com<br>
             +225 07 67 13 19 93
           </div>
@@ -6221,7 +6231,7 @@ function initTarifMobileStory() {
           <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dck-text-subtle);margin-bottom:8px;">Émetteur</div>
           <div style="font-size:16px;font-weight:600;margin-bottom:6px;">DC-KNOWING</div>
           <div style="font-size:12px;color:var(--dck-text-muted);line-height:1.6;">
-            Cabinet agréé MBPE & FDFP<br>Riviera Bonoumin, Abidjan CI<br>support@dc-knowing.com
+            Cabinet agréé MBPE & FDFP<br>Cocody Riviera 2, Abidjan CI<br>support@dc-knowing.com
           </div>
         </div>
         <div>

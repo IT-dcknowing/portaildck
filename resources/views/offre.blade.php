@@ -209,7 +209,7 @@
 
 <!-- MODAL FORMULAIRE -->
 <div id="offre-form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-[2000] p-4">
-    <div class="bg-white border border-[#E0E0E0] rounded-[14px] p-8 w-full max-w-lg relative shadow-2xl">
+    <div class="bg-white border border-[#E0E0E0] rounded-none p-8 w-full max-w-lg relative shadow-2xl">
         <button onclick="closeModal()" class="absolute top-4 right-4 text-neutral-600 hover:text-black transition">
             <svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
         </button>
@@ -220,30 +220,30 @@
 
     <div class="mb-5">
         <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Nom du contact *</label>
-        <input type="text" name="client" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
+        <input type="text" name="client" class="w-full bg-white border border-[#E0E0E0] rounded-none px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
     <div class="mb-5">
         <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Nom de l'entreprise *</label>
-        <input type="text" name="entreprise" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
+        <input type="text" name="entreprise" class="w-full bg-white border border-[#E0E0E0] rounded-none px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
     <div class="mb-5">
         <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Numéro SIRET / RCCM</label>
-        <input type="text" name="siret" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition">
+        <input type="text" name="siret" class="w-full bg-white border border-[#E0E0E0] rounded-none px-4 py-3 text-black focus:outline-none focus:border-black transition">
     </div>
 
     <div class="mb-6">
         <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Email de contact *</label>
-        <input type="email" name="email" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
+        <input type="email" name="email" class="w-full bg-white border border-[#E0E0E0] rounded-none px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
     <div class="mb-6">
         <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Téléphone *</label>
-        <input type="tel" name="tel" placeholder="+225 XX XX XX XX XX" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
+        <input type="tel" name="tel" placeholder="+225 XX XX XX XX XX" class="w-full bg-white border border-[#E0E0E0] rounded-none px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
-    <button type="submit" id="offreSubmitBtn" class="w-full bg-[#FFD700] hover:bg-[#F2C200] text-black py-4 px-6 rounded-[14px] font-bold uppercase tracking-widest transition transform hover:-translate-y-1">Confirmer la demande</button>
+    <button type="submit" id="offreSubmitBtn" class="w-full bg-[#FFD700] hover:bg-[#F2C200] text-black py-4 px-6 rounded-none font-bold uppercase tracking-widest transition transform hover:-translate-y-1">Confirmer la demande</button>
 </form>
     </div>
 </div>

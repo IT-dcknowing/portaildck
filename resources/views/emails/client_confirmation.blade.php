@@ -8,10 +8,10 @@
 <body style="margin:0;padding:0;background:#F4F4F0;font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;color:#000000;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F4F0;padding:32px 12px;">
     <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E0E0E0;border-radius:24px;overflow:hidden;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E0E0E0;overflow:hidden;">
         <tr><td style="height:3px;background:#FFD700;font-size:0;line-height:0;">&nbsp;</td></tr>
         <tr><td style="padding:32px 36px 8px;">
-          <div style="display:inline-block;font-size:20px;font-weight:800;letter-spacing:1px;color:#000000;background:#FFD700;padding:2px 8px;border-radius:6px;">DC-KNOWING</div>
+          <div style="display:inline-block;font-size:20px;font-weight:800;letter-spacing:1px;color:#000000;background:#FFD700;padding:2px 8px;">DC-KNOWING</div>
           <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#525252;margin-top:4px;">Cabinet agréé MBPE &amp; FDFP — Côte d'Ivoire</div>
         </td></tr>
         <tr><td style="padding:24px 36px 0;">
@@ -25,7 +25,7 @@
         @if(!empty($summary))
         <tr><td style="padding:0 36px 24px;">
           <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#785C03;margin-bottom:8px;">Récapitulatif</div>
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAF7;border:1px solid #E0E0E0;border-radius:12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAF7;border:1px solid #E0E0E0;">
             @foreach($summary as $k => $v)
             <tr>
               <td style="padding:10px 14px;border-bottom:1px solid #E0E0E0;font-size:13px;color:#525252;width:42%;vertical-align:top;">{{ $k }}</td>

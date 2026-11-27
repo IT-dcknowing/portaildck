@@ -865,7 +865,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer dck-band-dark">
+  <footer class="footer dck-band-dark dck-diagonal">
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>

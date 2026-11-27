@@ -85,21 +85,21 @@
             <!-- Form -->
             <form method="POST" action="{{ route('storeRadiation') }}" data-dck-form>
                 @csrf
-                <div x-data="{ legal_form: '' }" class="bg-white border border-[#E0E0E0] rounded-[24px] shadow-sm p-8">
+                <div x-data="{ legal_form: '' }" class="bg-white border border-[#E0E0E0] rounded-none shadow-sm p-8">
                     <h2 class="text-2xl font-bold text-black mb-8">Informations de radiation</h2>
                     
                     <div class="space-y-6">
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Nom de l'entreprise *</label>
-                            <input name="company_name" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <input name="company_name" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Numéro RCCM / SIRET *</label>
-                            <input name="siret" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <input name="siret" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Forme juridique *</label>
-                            <select x-model="legal_form" name="legal_form" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <select x-model="legal_form" name="legal_form" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                                 <option value="">Sélectionner</option>
                                 <option value="EI">Entreprise Individuelle (EI)</option>
                                 <option value="SARL">SARL / SARLU</option>
@@ -108,37 +108,37 @@
                                 <option value="other">Autre (préciser)</option>
                             </select>
                             <div x-show="legal_form === 'other'" class="mt-4" x-cloak>
-                                <input name="custom_legal_form" type="text" :required="legal_form === 'other'" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Quelle est la forme juridique ?">
+                                <input name="custom_legal_form" type="text" :required="legal_form === 'other'" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Quelle est la forme juridique ?">
                             </div>
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Motif de la radiation *</label>
-                            <textarea name="reason" rows="3" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Raisons de la fermeture..." required></textarea>
+                            <textarea name="reason" rows="3" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Raisons de la fermeture..." required></textarea>
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Date souhaitée *</label>
-                            <input name="date_radiation" type="date" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <input name="date_radiation" type="date" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                         </div>
                         <div class="pt-2 border-t border-[#E0E0E0]">
                             <p class="text-sm font-semibold text-[#785C03] uppercase tracking-widest pt-4">Vos coordonnées</p>
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Nom &amp; prénoms *</label>
-                            <input name="contact_name" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <input name="contact_name" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">E-mail *</label>
-                                <input name="contact_email" type="email" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="vous@entreprise.com" required>
+                                <input name="contact_email" type="email" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="vous@entreprise.com" required>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Téléphone *</label>
-                                <input name="contact_phone" type="tel" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="+225 XX XX XX XX XX" required>
+                                <input name="contact_phone" type="tel" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="+225 XX XX XX XX XX" required>
                             </div>
                         </div>
 
                         <div class="pt-4">
-                            <button type="submit" class="w-full bg-[#FFD700] text-black font-bold py-3 rounded-[14px] hover:bg-[#F2C200] transition">
+                            <button type="submit" class="w-full bg-[#FFD700] text-black font-bold py-3 rounded-none hover:bg-[#F2C200] transition">
                                 Soumettre ma demande de radiation
                             </button>
                         </div>
@@ -148,7 +148,7 @@
 
             <!-- Sidebar -->
             <div class="space-y-8">
-                <div class="advantage-card rounded-[24px]">
+                <div class="advantage-card rounded-none">
                     <h3 class="text-lg font-semibold text-black mb-4">Pourquoi radier ?</h3>
                     <ul class="space-y-3 text-sm text-neutral-600">
                         <li class="flex items-center"><span class="text-[#785C03] mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Éviter l'accumulation de taxes (impôts, patentes)</li>
@@ -158,7 +158,7 @@
                     </ul>
                 </div>
 
-                <div class="bg-gradient-to-br from-[#FEF9E7] to-transparent border border-[#E0E0E0] rounded-[24px] p-8">
+                <div class="bg-gradient-to-br from-[#FEF9E7] to-transparent border border-[#E0E0E0] rounded-none p-8">
                     <h4 class="text-black font-bold mb-4">Avertissement</h4>
                     <p class="text-neutral-600 text-sm">Une radiation est irréversible. Toutes les dettes sociales et fiscales doivent être apurées avant la clôture définitive au RCCM.</p>
                 </div>
@@ -168,7 +168,7 @@
 
   </main>
 
-  <footer class="footer dck-band-dark">
+  <footer class="footer dck-band-dark dck-diagonal">
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>

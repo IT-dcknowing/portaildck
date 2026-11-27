@@ -25,4 +25,21 @@ return [
     // Coordonnées affichées dans l'e-mail de confirmation envoyé au client.
     'contact_phone' => env('DCK_CONTACT_PHONE', '+225 07 67 13 19 93'),
     'contact_email' => env('DCK_CONTACT_EMAIL', 'infos@dc-knowing.com'),
+
+    /*
+    | Journées Portes Ouvertes : la section de l'accueil s'affiche jusqu'à
+    | « fin », puis disparaît d'elle-même. Pour une nouvelle édition, changer
+    | les dates ici et les affiches dans public/images/jpo/.
+    */
+    'jpo' => [
+        'fin'      => '2026-12-18 18:00',
+        'mois'     => 'Décembre',
+        'lieu'     => 'Siège du Cabinet DC KNOWING',
+        'adresse'  => 'Cocody Riviera 2, Collège André Malraux',
+        'jours'    => [
+            ['jour' => 'Mercredi', 'date' => '16', 'heure' => '08H30'],
+            ['jour' => 'Jeudi',    'date' => '17', 'heure' => '10H30'],
+            ['jour' => 'Vendredi', 'date' => '18', 'heure' => '08H30'],
+        ],
+    ],
 ];

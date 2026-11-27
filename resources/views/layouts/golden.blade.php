@@ -381,7 +381,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
   </main>
 
     <!-- Footer -->
-    <footer class="footer dck-band-dark">
+    <footer class="footer dck-band-dark dck-diagonal">
         <div class="footer-content">
         <div class="footer-col">
             <div class="footer-logo">DC-KNOWING</div>
@@ -406,7 +406,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
         </div>
         <div class="footer-col">
             <div class="footer-title">Contact & Légal</div>
-            <a href="#">Riviera Bonoumin, Abidjan</a>
+            <a href="#">Cocody Riviera 2, Abidjan</a>
             <a href="tel:+2250767131993">+225 07 67 13 19 93</a>
             <a href="#">contact@dc-knowing.com</a>
             <br>

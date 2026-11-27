@@ -89,7 +89,7 @@
             <form method="POST" action="{{ route('storeSociete') }}" id="creationForm" data-dck-form>
                 @csrf
 
-                <div x-data="{ step: 1 }" id="creationSteps" class="bg-white border border-[#E0E0E0] rounded-[24px] shadow-sm p-8">
+                <div x-data="{ step: 1 }" id="creationSteps" class="bg-white border border-[#E0E0E0] rounded-none shadow-sm p-8">
                     
                     <!-- Étape 1 -->
                     <div x-show="step === 1" x-transition data-step="1">
@@ -106,7 +106,7 @@
                         <div class="space-y-6">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Forme juridique *</label>
-                                <select name="formejuridique" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                                <select name="formejuridique" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                                     <option value="">Sélectionner</option>
                                     <option value="sasu">SASU</option>
                                     <option value="sas">SAS</option>
@@ -117,25 +117,25 @@
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Dénomination sociale *</label>
-                                <input name="denomination" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Ex: MON ENTREPRISE SARL" required>
+                                <input name="denomination" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Ex: MON ENTREPRISE SARL" required>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Capital social (FCFA) *</label>
-                                    <input name="capital" type="number" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="1 000 000" required>
+                                    <input name="capital" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="1 000 000" required>
                                 </div>
                                 <div>
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Associés *</label>
-                                    <input name="nombre_associes" type="number" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nombre" required>
+                                    <input name="nombre_associes" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nombre" required>
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Objet social (Activités) *</label>
-                                <textarea name="objet_social" rows="3" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Décrivez l'activité..." required></textarea>
+                                <textarea name="objet_social" rows="3" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Décrivez l'activité..." required></textarea>
                             </div>
                             
                             <div class="pt-4">
-                                <button type="button" @click="if (DckForms.validateStep($el.closest('[data-step]'))) step = 2" class="w-full bg-[#FFD700] text-black font-bold py-3 rounded-[14px] hover:bg-[#F2C200] transition flex items-center justify-center">
+                                <button type="button" @click="if (DckForms.validateStep($el.closest('[data-step]'))) step = 2" class="w-full bg-[#FFD700] text-black font-bold py-3 rounded-none hover:bg-[#F2C200] transition flex items-center justify-center">
                                     Continuer vers l'étape 2
                                     <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </button>
@@ -158,25 +158,25 @@
                         <div class="space-y-6">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Nom du représentant légal *</label>
-                                <input name="nom" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nom et prénoms" required>
+                                <input name="nom" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nom et prénoms" required>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Siège social *</label>
-                                <input name="siege_social" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Adresse complète" required>
+                                <input name="siege_social" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Adresse complète" required>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Ville *</label>
-                                    <input name="ville" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Abidjan" required>
+                                    <input name="ville" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Abidjan" required>
                                 </div>
                                 <div>
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Durée (Années) *</label>
-                                    <input name="duree" type="number" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Généralement 99" required>
+                                    <input name="duree" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Généralement 99" required>
                                 </div>
                             </div>
                             <div class="flex space-x-4 pt-4">
-                                <button type="button" @click="step = 1" class="flex-1 border border-[#E0E0E0] text-black font-bold py-3 rounded-[14px] hover:bg-[#FEF9E7] transition">Retour</button>
-                                <button type="button" @click="if (DckForms.validateStep($el.closest('[data-step]'))) step = 3" class="flex-2 bg-[#FFD700] text-black font-bold py-3 px-6 rounded-[14px] hover:bg-[#F2C200] transition">Étape finale</button>
+                                <button type="button" @click="step = 1" class="flex-1 border border-[#E0E0E0] text-black font-bold py-3 rounded-none hover:bg-[#FEF9E7] transition">Retour</button>
+                                <button type="button" @click="if (DckForms.validateStep($el.closest('[data-step]'))) step = 3" class="flex-2 bg-[#FFD700] text-black font-bold py-3 px-6 rounded-none hover:bg-[#F2C200] transition">Étape finale</button>
                             </div>
                         </div>
                     </div>
@@ -196,11 +196,11 @@
                         <div class="space-y-6">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Votre Email *</label>
-                                <input name="email" type="email" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="votre@email.com" required>
+                                <input name="email" type="email" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="votre@email.com" required>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Votre Téléphone *</label>
-                                <input name="telephone" type="tel" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="+225 XX XX XX XX XX" required>
+                                <input name="telephone" type="tel" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="+225 XX XX XX XX XX" required>
                             </div>
                             <div>
                                 <label class="flex items-start text-sm text-neutral-600 cursor-pointer">
@@ -209,8 +209,8 @@
                                 </label>
                             </div>
                             <div class="flex space-x-4 pt-4">
-                                <button type="button" @click="step = 2" class="flex-1 border border-[#E0E0E0] text-black font-bold py-3 rounded-[14px] hover:bg-[#FEF9E7] transition">Retour</button>
-                                <button type="submit" class="flex-2 bg-[#FFD700] text-black font-bold py-3 px-8 rounded-[14px] hover:bg-[#F2C200] transition">Créer mon entreprise</button>
+                                <button type="button" @click="step = 2" class="flex-1 border border-[#E0E0E0] text-black font-bold py-3 rounded-none hover:bg-[#FEF9E7] transition">Retour</button>
+                                <button type="submit" class="flex-2 bg-[#FFD700] text-black font-bold py-3 px-8 rounded-none hover:bg-[#F2C200] transition">Créer mon entreprise</button>
                             </div>
                         </div>
                     </div>
@@ -219,7 +219,7 @@
 
             <!-- Sidebar Info -->
             <div class="space-y-8">
-                <div class="advantage-card rounded-[24px]">
+                <div class="advantage-card rounded-none">
                     <div class="flex items-start space-x-4">
                         <div class="text-3xl text-[#785C03] mt-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-rocket"></use></svg></div>
                         <div>
@@ -229,7 +229,7 @@
                     </div>
                 </div>
                 
-                <div class="advantage-card rounded-[24px]">
+                <div class="advantage-card rounded-none">
                     <div class="flex items-start space-x-4">
                         <div class="text-3xl text-[#785C03] mt-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-scales"></use></svg></div>
                         <div>
@@ -239,7 +239,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white border border-[#E0E0E0] rounded-[24px] p-8">
+                <div class="bg-white border border-[#E0E0E0] rounded-none p-8">
                     <h3 class="text-lg font-bold text-black mb-6">Conditions Générales</h3>
                     <ul class="space-y-4 text-sm text-neutral-600">
                         <li class="flex items-start">
@@ -257,10 +257,10 @@
                     </ul>
                 </div>
 
-                <div class="bg-gradient-to-br from-[#FEF9E7] to-transparent border border-[#E0E0E0] rounded-[24px] p-8 text-center">
+                <div class="bg-gradient-to-br from-[#FEF9E7] to-transparent border border-[#E0E0E0] rounded-none p-8 text-center">
                     <h4 class="text-black font-bold mb-2">Besoin d'aide ?</h4>
                     <p class="text-neutral-600 text-sm mb-6">Nos experts vous répondent par WhatsApp sous 15 minutes.</p>
-                    <a href="https://wa.me/2250767131993" class="inline-block bg-[#FFD700] text-black px-6 py-3 rounded-full font-bold shadow-sm">Chatter sur WhatsApp</a>
+                    <a href="https://wa.me/2250767131993" class="inline-block bg-[#FFD700] text-black px-6 py-3 rounded-none font-bold shadow-sm">Chatter sur WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -269,7 +269,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer dck-band-dark">
+  <footer class="footer dck-band-dark dck-diagonal">
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>
@@ -292,7 +292,7 @@
       </div>
       <div class="footer-col">
         <div class="footer-title">Contact & Légal</div>
-        <a href="#">Riviera Bonoumin, Abidjan</a>
+        <a href="#">Cocody Riviera 2, Abidjan</a>
         <a href="tel:+2250767131993">+225 07 67 13 19 93</a>
         <a href="#">contact@dc-knowing.com</a>
         <br>

@@ -175,7 +175,7 @@ body .section-title em,
 body .section-title-cga em,
 body .fm-title em,
 body .page-title em,
-body [class*="title"] em {
+body [class*="title"] em:not(.ht-thin) {
   font-style: normal;
   color: var(--dck-text);
   -webkit-text-fill-color: currentColor;
@@ -184,7 +184,7 @@ body [class*="title"] em {
   background-clip: border-box;
   padding: 0 0.08em;
 }
-.dck-band-dark [class*="title"] em {
+.dck-band-dark [class*="title"] em:not(.ht-thin) {
   background: none;
   color: var(--dck-gold);
   -webkit-text-fill-color: currentColor;
@@ -202,7 +202,7 @@ body .tarif-formule-eyebrow {
 }
 body .section-tag::before,
 body .section-tag-cga::before,
-body .hero-badge-line { background: var(--dck-gold); height: 3px; border-radius: 2px; }
+body .hero-badge-line { background: var(--dck-gold); height: 3px; border-radius: 0; }
 
 /* ── Hero de l'accueil ───────────────────────────────────────────────── */
 body .hero-title { font-weight: 800; letter-spacing: -0.03em; }
@@ -217,7 +217,7 @@ body .hero-title .ht-gold.dck-hl {
   -webkit-text-fill-color: #000000;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  border-radius: 10px;
+  border-radius: 0;
   padding: 0 0.18em;
 }
 body .hero-title .ht-thin {
@@ -384,3 +384,213 @@ body .step-dot { border-radius: var(--dck-r-full); }
 @media (max-width: 640px) {
   body .shell { width: calc(100% - 32px); }
 }
+
+/* ==========================================================================
+   v2.1 — PLUS DE NOIR, ANGLES DROITS (d'après les affiches JPO)
+   ========================================================================== */
+
+/* Bandeaux diagonaux : on rajoute la hauteur rognée par la diagonale */
+body section.dck-diagonal { padding-top: calc(120px + var(--dck-diag)); }
+body footer.dck-diagonal  { padding-top: calc(72px + var(--dck-diag)); margin-top: calc(-1 * var(--dck-diag) / 2); }
+
+/* Sur-titres : pavé noir, texte blanc (« LA SUITE FLOW » des affiches) */
+body .section-tag,
+body .section-tag-cga,
+body .hero-badge-text {
+  display: inline-block;
+  background: #000000;
+  color: #FFFFFF;
+  padding: 7px 12px;
+  font-size: var(--dck-fs-micro);
+  line-height: 1.2;
+}
+body .section-tag::before,
+body .section-tag-cga::before,
+body .hero-badge-line { display: none; }
+body .hero-badge { gap: 0; }
+/* Dans un bandeau noir : pavé jaune */
+.dck-band-dark .section-tag,
+.dck-band-dark .section-tag-cga { background: var(--dck-gold); color: #000000; }
+
+/* Boutons secondaires : noir plein (le jaune reste l'action principale) */
+body .btn-secondary,
+body .cta-secondary {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+body .btn-secondary:hover,
+body .cta-secondary:hover { background: var(--dck-ink-soft); color: #FFFFFF; border-color: var(--dck-ink-soft); }
+.dck-band-dark .btn-secondary,
+.dck-band-dark .cta-secondary { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
+
+/* Chiffres clés du hero : tuiles noires à reflet or */
+body .hero-stats { gap: var(--dck-space-3); }
+body .hero-stats .stat-item {
+  padding: 14px 18px 12px;
+  min-width: 132px;
+}
+body .hero-stats .stat-number {
+  color: #FFFFFF;
+  font-family: var(--dck-font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+body .hero-stats .stat-label { color: #D4D4D4; }
+
+/* Carte de tête du hero : noire à reflet or ; cartes arrière : blanches à filet noir */
+body .scard {
+  border: 1.5px solid #000000;
+  box-shadow: none;
+}
+body .scard[data-pos="0"] {
+  background:
+    radial-gradient(110% 90% at 100% 100%, rgba(255, 215, 0, 0.32) 0%, rgba(255, 215, 0, 0) 50%),
+    #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+  box-shadow: var(--dck-sh-lg);
+}
+body .scard[data-pos="0"] .scard-chips span { border-color: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
+body .stack-tab.active,
+body .stack-tab[aria-selected="true"] { color: #000000; }
+
+/* Offre « Recommandé » : carte noire */
+body .offre-card.recommended {
+  background:
+    radial-gradient(120% 70% at 100% 100%, rgba(255, 215, 0, 0.22) 0%, rgba(255, 215, 0, 0) 55%),
+    #000000;
+  border: 2px solid #000000;
+  color: #FFFFFF;
+}
+body .offre-card.recommended::before { background: var(--dck-gold); color: #000000; }
+
+/* Cartes : filet noir au survol, sans arrondi, sans « flottement » */
+body .offre-card:hover,
+body .formule-card:hover,
+body .service-card:hover,
+body .benefit-card:hover,
+body .trust-card:hover,
+body .testimonial-card:hover,
+body .session-card:hover,
+body .tile:hover { border-color: #000000; box-shadow: 6px 6px 0 #000000; }
+
+/* Bloc contact : « POUR PLUS D'INFOS » + numéros en grand (bas des affiches) */
+body .contact-hotline { margin-bottom: var(--dck-space-6); }
+body .contact-phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: var(--dck-space-4);
+  font: 800 clamp(1.6rem, 3.2vw, 2.4rem)/1.15 var(--dck-font-display);
+  letter-spacing: -0.01em;
+}
+body .contact-phones a { color: #FFFFFF; text-decoration: none; }
+body .contact-phones a:hover { color: var(--dck-gold); }
+body .contact-phones span { color: var(--dck-gold); }
+body .contact .contact-value a { color: inherit; text-decoration: none; }
+body .contact .contact-icon { background: var(--dck-gold); color: #000000; border-color: var(--dck-gold); }
+
+/* Bandeau agréments : noir, puces jaunes */
+body .agrements.dck-band-dark { border: 0; }
+body .hero-stats { display: flex; flex-wrap: nowrap; }
+body .hero-stats .stat-item { flex: 1 1 0; min-width: 0; padding: 12px 14px 10px; }
+@media (max-width: 640px) { body .hero-stats { flex-wrap: wrap; } body .hero-stats .stat-item { flex: 1 1 40%; } }
+
+/* ==========================================================================
+   JOURNÉES PORTES OUVERTES (partials/jpo-banner) — reprise des affiches
+   ========================================================================== */
+.jpo {
+  position: relative;
+  padding: 96px 0 104px;
+  background:
+    radial-gradient(60% 70% at 0% 0%, rgba(255, 215, 0, 0.30) 0%, rgba(255, 215, 0, 0) 60%),
+    transparent;
+}
+.jpo-inner {
+  width: min(1200px, 100% - 120px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.jpo-invite { font-style: italic; color: var(--dck-text-muted); margin: 0 0 8px; letter-spacing: 0.04em; }
+.jpo-title { margin: 0 0 20px; line-height: 0.95; position: relative; }
+.jpo-script { font-size: clamp(2.6rem, 5vw, 4.2rem); display: block; margin-left: 0.6em; }
+.jpo-caps {
+  display: block;
+  font: 800 clamp(2.4rem, 5.4vw, 4.6rem)/0.95 var(--dck-font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  color: #000000;
+}
+.jpo-brush { display: block; width: min(320px, 60%); height: 24px; margin: 10px 0 0 22%; }
+.jpo-lead { font-size: var(--dck-fs-lead); color: var(--dck-text-soft); max-width: 56ch; margin: 0 0 28px; }
+
+/* Tuiles de dates : étiquette blanche à filet noir / chiffre noir (ou blanc) / heure */
+.jpo-days { list-style: none; padding: 0; margin: 0; display: flex; gap: clamp(12px, 3vw, 32px); flex-wrap: wrap; }
+.jpo-day { display: grid; justify-items: center; width: 128px; }
+.jpo-day-name,
+.jpo-day-time {
+  width: 100%;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1.5px solid #000000;
+  font: italic 600 15px/1 var(--dck-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 4px;
+  color: #000000;
+}
+.jpo-day-time { font: italic 800 20px/1 var(--dck-font-display); letter-spacing: 0; }
+.jpo-day-num {
+  width: 84%;
+  text-align: center;
+  font: italic 800 clamp(2.6rem, 4vw, 3.4rem)/1 var(--dck-font-display);
+  padding: 14px 0 10px;
+  color: #FFFFFF;
+  border-left: 1.5px solid #000000;
+  border-right: 1.5px solid #000000;
+}
+.jpo-day--light .jpo-day-num { background: #FFFFFF; color: #000000; }
+.jpo-month {
+  font: 800 13px/1 var(--dck-font-display);
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  margin: 14px 0 26px;
+}
+.jpo-place { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 28px; color: var(--dck-text-soft); }
+.jpo-place svg { width: 34px; height: 34px; flex: none; }
+.jpo-place strong { font: italic 800 1.05rem var(--dck-font-display); color: #000000; }
+.jpo-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.jpo-actions a { display: inline-flex; align-items: center; padding: 15px 24px; text-decoration: none; }
+
+.jpo-poster { margin: 0; position: relative; }
+.jpo-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #000000;
+  box-shadow: 14px 14px 0 #000000;
+  transition: transform var(--dck-t), box-shadow var(--dck-t);
+}
+.jpo-poster a:hover img { transform: translate(-3px, -3px); box-shadow: 17px 17px 0 var(--dck-gold); }
+
+@media (max-width: 900px) {
+  .jpo-inner { grid-template-columns: 1fr; width: calc(100% - 32px); }
+  .jpo-poster { max-width: 420px; }
+  .jpo { padding: 64px 0 72px; }
+}
+@media (max-width: 640px) {
+  .jpo-days { gap: 8px; flex-wrap: nowrap; }
+  .jpo-day { width: auto; flex: 1 1 0; min-width: 0; }
+  .jpo-day-name { font-size: 12px; padding: 6px 2px; }
+  .jpo-day-time { font-size: 15px; padding: 6px 2px; }
+  .jpo-day-num { font-size: 2.2rem; padding: 10px 0 8px; }
+  .jpo-poster img { box-shadow: 8px 8px 0 #000000; }
+  .jpo-poster { margin-right: 8px; }
+}
+body .app-bar { border-radius: 0; }

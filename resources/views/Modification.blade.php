@@ -84,13 +84,13 @@
             <!-- Form -->
             <form method="POST" action="{{ route('storeModification') }}" data-dck-form>
                 @csrf
-                <div class="bg-white border border-[#E0E0E0] rounded-[24px] shadow-sm p-8">
+                <div class="bg-white border border-[#E0E0E0] rounded-none shadow-sm p-8">
                     <h2 class="text-2xl font-bold text-black mb-8">Détails de la modification</h2>
                     
                     <div class="space-y-6">
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Type de modification *</label>
-                            <select name="type_modification" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <select name="type_modification" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                                 <option value="">Sélectionner</option>
                                 @foreach($types as $value => $label)
                                 <option value="{{ $value }}">{{ $label }}</option>
@@ -99,7 +99,7 @@
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Forme juridique *</label>
-                            <select name="forme_juridique" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <select name="forme_juridique" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                                 <option value="">Sélectionner</option>
                                 <option value="sasu">SASU</option>
                                 <option value="sas">SAS</option>
@@ -110,30 +110,30 @@
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Dénomination actuelle *</label>
-                            <input name="denomination" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nom de l'entreprise" required>
+                            <input name="denomination" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nom de l'entreprise" required>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Capital actuel (FCFA) *</label>
-                                <input name="capital" type="number" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                                <input name="capital" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Nombre d'associés *</label>
-                                <input name="nb_associes" type="number" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                                <input name="nb_associes" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                             </div>
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Description de la modification *</label>
-                            <textarea name="objet" rows="3" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Ex: Changement de gérant, transfert de siège..." required></textarea>
+                            <textarea name="objet" rows="3" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Ex: Changement de gérant, transfert de siège..." required></textarea>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Ville *</label>
-                                <input name="ville" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Abidjan" required>
+                                <input name="ville" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Abidjan" required>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Siège social *</label>
-                                <input name="siege" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                                <input name="siege" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                             </div>
                         </div>
 
@@ -142,21 +142,21 @@
                         </div>
                         <div>
                             <label class="block text-neutral-600 text-sm font-medium mb-2">Nom &amp; prénoms *</label>
-                            <input name="nom" type="text" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                            <input name="nom" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">E-mail *</label>
-                                <input name="email" type="email" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="vous@entreprise.com" required>
+                                <input name="email" type="email" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="vous@entreprise.com" required>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Téléphone *</label>
-                                <input name="telephone" type="tel" class="w-full px-4 py-3 rounded-[14px] bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="+225 XX XX XX XX XX" required>
+                                <input name="telephone" type="tel" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="+225 XX XX XX XX XX" required>
                             </div>
                         </div>
 
                         <div class="pt-4">
-                            <button type="submit" class="w-full bg-[#FFD700] text-black font-bold py-3 rounded-[14px] hover:bg-[#F2C200] transition">
+                            <button type="submit" class="w-full bg-[#FFD700] text-black font-bold py-3 rounded-none hover:bg-[#F2C200] transition">
                                 Enregistrer ma demande
                             </button>
                         </div>
@@ -166,7 +166,7 @@
 
             <!-- Sidebar -->
             <div class="space-y-8">
-                <div class="advantage-card rounded-[24px]">
+                <div class="advantage-card rounded-none">
                     <h3 class="text-lg font-semibold text-black mb-4">Modifications courantes</h3>
                     <ul class="space-y-3 text-sm text-neutral-600">
                         <li class="flex items-center"><span class="text-[#785C03] mr-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span> Changement de dénomination</li>
@@ -177,7 +177,7 @@
                     </ul>
                 </div>
 
-                <div class="bg-gradient-to-br from-[#FEF9E7] to-transparent border border-[#E0E0E0] rounded-[24px] p-8">
+                <div class="bg-gradient-to-br from-[#FEF9E7] to-transparent border border-[#E0E0E0] rounded-none p-8">
                     <h4 class="text-black font-bold mb-4">Délai moyen</h4>
                     <p class="text-neutral-600 text-sm">Les modifications au RCCM prennent généralement entre 5 et 10 jours ouvrables après dépôt du dossier complet.</p>
                 </div>
@@ -187,7 +187,7 @@
 
   </main>
 
-  <footer class="footer dck-band-dark">
+  <footer class="footer dck-band-dark dck-diagonal">
     <!-- Same footer as other pages -->
     <div class="footer-content">
       <div class="footer-col">
