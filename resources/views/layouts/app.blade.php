@@ -5,28 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'RH Flow - Gestion RH')</title>
     <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD700',secondary:'#C9970C',ink:'#0A0A0A',surface:'#1C1C1A'},fontFamily:{sans:['Montserrat','sans-serif']},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#1e3a8a',secondary:'#64748b'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;1,200;1,300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('img/favicon/favicon.ico') }}">
-    <!-- Design system unique : Noir & Or -->
-    <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
+    <!-- Branding CSS -->
+    <link rel="stylesheet" href="{{ asset('css/branding.css') }}">
     <!-- Custom Cursor CSS -->
     <link rel="stylesheet" href="{{ asset('css/cursor.css') }}">
     <style>
         :where([class^="ri-"])::before { content: "\f3c2"; }
         body {
-            font-family: var(--dck-font);
+            font-family: 'Inter', sans-serif;
         }
         .hero-gradient {
-            background: linear-gradient(90deg, rgba(10,10,10,1) 0%, rgba(10,10,10,0.9) 70%, rgba(10,10,10,0) 100%);
+            background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.9) 70%, rgba(255,255,255,0) 100%);
         }
         .feature-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(255, 215, 0, 0.12);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.1);
         }
         .custom-checkbox {
             position: relative;
@@ -47,16 +49,16 @@
             left: 0;
             height: 20px;
             width: 20px;
-            background-color: var(--dck-surface);
-            border: 2px solid var(--dck-surface-2);
+            background-color: #fff;
+            border: 2px solid #e5e7eb;
             border-radius: 4px;
         }
         .custom-checkbox:hover input ~ .checkmark {
-            border-color: var(--dck-gold);
+            border-color: #1e3a8a;
         }
         .custom-checkbox input:checked ~ .checkmark {
-            background-color: var(--dck-gold);
-            border-color: var(--dck-gold);
+            background-color: #1e3a8a;
+            border-color: #1e3a8a;
         }
         .checkmark:after {
             content: "";
@@ -93,7 +95,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: var(--dck-surface-2);
+            background-color: #e5e7eb;
             transition: .4s;
             border-radius: 24px;
         }
@@ -109,7 +111,7 @@
             border-radius: 50%;
         }
         input:checked + .switch-slider {
-            background-color: var(--dck-gold);
+            background-color: #1e3a8a;
         }
         input:checked + .switch-slider:before {
             transform: translateX(24px);
@@ -117,7 +119,7 @@
     </style>
     <script src="https://cdn.cinetpay.com/seamless/main.js" type="text/javascript"></script>
 </head>
-<body class="dck-dark">
+<body class="bg-white">
     <!-- Header -->
     <header class="w-full bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
         <div class="container mx-auto px-4 py-4 flex justify-between items-center">
@@ -682,7 +684,7 @@
             mobileMenu.className = 'fixed inset-0 bg-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out';
             mobileMenu.innerHTML = `
                 <div class="flex justify-between items-center p-4 border-b">
-                    <span class="text-primary font-extrabold text-2xl">RH-Flow</span>
+                    <span class="text-primary font-['Pacifico'] text-2xl">RH-Flow</span>
                     <button class="w-10 h-10 flex items-center justify-center text-gray-700">
                         <i class="ri-close-line ri-xl"></i>
                     </button>
