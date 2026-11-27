@@ -355,26 +355,25 @@
       <li class="nav-dropdown" style="position:relative;" onmouseenter="this.querySelector('.dropdown-menu').style.display='block'" onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
         <a href="{{ url('/') }}#digital">Solutions digitales</a>
         <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">RH Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Compta Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Sell Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Legal Flow</a></li>
+          @include('partials.nav-flow-menu')
         </ul>
       </li>
       <li><a href="{{ route('services.formation') }}">Formation</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
       <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
+      <li><a href="{{ url('/ressources') }}">Ressources</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
-    <a href="{{ url('/') }}#contact" class="nav-cta"><span>Consultation offerte</span></a>
+    <a href="{{ url('/') }}#contact" class="nav-cta" data-dck-demo="nav"><span>Consultation offerte</span></a>
   </nav>
 
   <main style="padding-top: 100px;">
+  @include('partials.fil-ariane', ['route' => 'services.juridique'])
 
     <!-- Messages -->
     <div style="max-width: 800px; margin: 0 auto; padding: 0 24px;">
         @if(session('success'))
-            <div style="background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: var(--dck-success); padding: 15px; margin-bottom: 20px; text-align: center;">
+            <div data-dck-lead-success="juridique" style="background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: var(--dck-success); padding: 15px; margin-bottom: 20px; text-align: center;">
                 {{ session('success') }}
             </div>
         @endif
@@ -427,7 +426,7 @@
       </div>
 
       <div class="form-layout">
-        <form class="form-card" id="formCreation" action="{{ route('storeSociete') }}" method="POST">
+        <form class="form-card" id="formCreation" data-dck-lead="creation" action="{{ route('storeSociete') }}" method="POST">
           @csrf
           <h3>Informations de l'entreprise</h3>
 
@@ -539,7 +538,7 @@
       </div>
 
       <div class="form-layout">
-        <form class="form-card" id="formModification" action="{{ route('storeModification') }}" method="POST">
+        <form class="form-card" id="formModification" data-dck-lead="modification" action="{{ route('storeModification') }}" method="POST">
           @csrf
           <h3>Informations de l'entreprise</h3>
 
@@ -646,7 +645,7 @@
       </div>
 
       <div class="form-layout">
-        <form class="form-card" id="formRadiation" action="{{ route('storeRadiation') }}" method="POST">
+        <form class="form-card" id="formRadiation" data-dck-lead="radiation" action="{{ route('storeRadiation') }}" method="POST">
           @csrf
           <h3>Informations de radiation</h3>
 
@@ -749,6 +748,7 @@
     </div>
     <div class="footer-bottom">
       <p>© 2026 DC-KNOWING. Tous droits réservés.</p>
+      @include('partials.consent-link')
     </div>
   </footer>
 
@@ -829,5 +829,6 @@
   });
   </script>
 
+  @include('partials.analytics')
 </body>
 </html>

@@ -372,9 +372,10 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
       <li><a href="{{ url('/') }}#digital">Solutions digitales</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
       <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
+      <li><a href="{{ url('/ressources') }}">Ressources</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
-    <a href="{{ url('/') }}#contact" class="nav-cta"><span>Consultation offerte</span></a>
+    <a href="{{ url('/') }}#contact" class="nav-cta" data-dck-demo="nav"><span>Consultation offerte</span></a>
   </nav>
 
   <main style="padding-top: 120px;">
@@ -400,10 +401,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
         </div>
         <div class="footer-col">
             <div class="footer-title">Solutions Digitales</div>
-            <a href="{{ url('/') }}#digital">RH Flow</a>
-            <a href="{{ url('/') }}#digital">Compta Flow</a>
-            <a href="{{ url('/') }}#digital">Sell Flow</a>
-            <a href="{{ url('/') }}#digital">Legal Flow</a>
+            @include('partials.footer-flow-links')
         </div>
         <div class="footer-col">
             <div class="footer-title">Contact & Légal</div>
@@ -418,6 +416,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
         </div>
         <div class="footer-bottom">
         <div>© 2026 DC-KNOWING. Tous droits réservés.</div>
+        @include('partials.consent-link')
         <div>Agrément MBPE / FDFP / CGA — Référent OHADA</div>
         </div>
     </footer>
@@ -466,5 +465,6 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
         });
     </script>
     @yield('scripts')
+    @include('partials.analytics')
 </body>
 </html>

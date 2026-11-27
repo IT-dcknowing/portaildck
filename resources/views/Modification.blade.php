@@ -51,21 +51,20 @@
       <li class="nav-dropdown" style="position:relative;" onmouseenter="this.querySelector('.dropdown-menu').style.display='block'" onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
         <a href="{{ url('/') }}#digital">Solutions digitales</a>
         <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">RH Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Compta Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Sell Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Legal Flow</a></li>
+          @include('partials.nav-flow-menu')
         </ul>
       </li>
       <li><a href="{{ route('services.formation') }}">Formation</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
       <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
+      <li><a href="{{ url('/ressources') }}">Ressources</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
-    <a href="{{ url('/') }}#contact" class="nav-cta"><span>Consultation offerte</span></a>
+    <a href="{{ url('/') }}#contact" class="nav-cta" data-dck-demo="nav"><span>Consultation offerte</span></a>
   </nav>
 
   <main style="padding-top: 100px;">
+  @include('partials.fil-ariane', ['route' => 'services.modification'])
     
     <div class="container mx-auto px-4 py-12">
         
@@ -82,7 +81,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <!-- Form -->
-            <form method="POST" action="{{ route('storeModification') }}" data-dck-form>
+            <form method="POST" action="{{ route('storeModification') }}" data-dck-form data-dck-lead="modification">
                 @csrf
                 <div class="bg-white border border-[#E0E0E0] rounded-none shadow-sm p-8">
                     <h2 class="text-2xl font-bold text-black mb-8">Détails de la modification</h2>
@@ -196,10 +195,7 @@
       </div>
       <div class="footer-col">
         <div class="footer-title">Solutions Digitales</div>
-        <a href="{{ url('/') }}#digital">RH Flow</a>
-        <a href="{{ url('/') }}#digital">Compta Flow</a>
-        <a href="{{ url('/') }}#digital">Sell Flow</a>
-        <a href="{{ url('/') }}#digital">Legal Flow</a>
+        @include('partials.footer-flow-links')
       </div>
       <div class="footer-col">
         <div class="footer-title">Contact</div>
@@ -210,6 +206,7 @@
     </div>
     <div class="footer-bottom">
       <p>© 2026 DC-KNOWING. Tous droits réservés.</p>
+      @include('partials.consent-link')
     </div>
   </footer>
 
@@ -223,5 +220,6 @@
       if (typeof initNavbar === 'function') initNavbar();
     });
   </script>
+  @include('partials.analytics')
 </body>
 </html>

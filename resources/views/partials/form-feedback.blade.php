@@ -5,10 +5,16 @@
 --}}
 @php
   $dckFlashType = session('success') ? 'success' : ((session('error') || $errors->any()) ? 'error' : null);
+  // Mesure d'audience : type de demande confirmée (événement generate_lead, js/analytics.js).
+  $dckLeadType = [
+    'services.cga' => 'cga', 'services.creation' => 'creation',
+    'services.modification' => 'modification', 'services.radiation' => 'radiation',
+    'services.juridique' => 'juridique',
+  ][optional(request()->route())->getName()] ?? '';
 @endphp
 
 @if($dckFlashType)
-<div class="dck-flash dck-flash--{{ $dckFlashType }}" id="dckFlash" role="{{ $dckFlashType === 'error' ? 'alert' : 'status' }}">
+<div class="dck-flash dck-flash--{{ $dckFlashType }}" id="dckFlash" role="{{ $dckFlashType === 'error' ? 'alert' : 'status' }}"@if($dckFlashType === 'success' && $dckLeadType) data-dck-lead-success="{{ $dckLeadType }}"@endif>
   <div class="dck-flash__body">
     <strong class="dck-flash__title">
       {{ $dckFlashType === 'success' ? 'Demande envoyée' : 'Votre demande n\'est pas encore partie' }}
