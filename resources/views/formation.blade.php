@@ -129,21 +129,20 @@
       <li class="nav-dropdown" style="position:relative;" onmouseenter="this.querySelector('.dropdown-menu').style.display='block'" onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
         <a href="{{ url('/') }}#digital">Solutions digitales</a>
         <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">RH Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Compta Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Sell Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Legal Flow</a></li>
+          @include('partials.nav-flow-menu')
         </ul>
       </li>
       <li><a href="{{ route('services.formation') }}" style="color:var(--dck-accent-text);">Formation</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
       <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
+      <li><a href="{{ url('/ressources') }}">Ressources</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
-    <a href="#inscription" class="nav-cta"><span>S'inscrire</span></a>
+    <a href="#inscription" class="nav-cta" data-dck-demo="nav"><span>S'inscrire</span></a>
   </nav>
 
   <main style="padding-top: 100px;">
+  @include('partials.fil-ariane', ['route' => 'services.formation'])
 
     <!-- ═══════ 1. HERO ═══════ -->
     <div class="fm-hero">
@@ -432,6 +431,7 @@
     </div>
     <div class="footer-bottom">
       <p>© 2026 DC-KNOWING. Tous droits réservés.</p>
+      @include('partials.consent-link')
     </div>
   </footer>
 
@@ -481,6 +481,8 @@
     .then(r => r.json())
     .then(res => {
       if (res.success) {
+        // Mesure d'audience : type de demande seulement (aucune donnée saisie).
+        if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_type: 'formation' });
         if (typeof showNotification === 'function') {
           showNotification('Pré-inscription envoyée ! Nous vous recontactons sous 48h.', 'success');
         } else {
@@ -515,5 +517,6 @@
   });
   </script>
 
+  @include('partials.analytics')
 </body>
 </html>

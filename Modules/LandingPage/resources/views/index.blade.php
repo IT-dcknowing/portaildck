@@ -4223,7 +4223,7 @@
   <!-- Navigation -->
   <nav id="navbar">
     <div class="shell nav-shell">
-    <a href="#" class="nav-logo">
+    <a href="{{ url('/') }}" class="nav-logo">
       <img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" class="nav-logo-mark" width="600" height="196">
     </a>
     <ul class="nav-links">
@@ -4235,22 +4235,16 @@
         <a href="{{ url('/') }}#digital">Solutions digitales</a>
         <ul class="dropdown-menu"
           style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: var(--dck-text); font-size: 13px;">RH Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: var(--dck-text); font-size: 13px;">Compta Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: var(--dck-text); font-size: 13px;">Sell Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: var(--dck-text); font-size: 13px;">Legal Flow</a></li>
+          @include('partials.nav-flow-menu')
         </ul>
       </li>
       <li><a href="{{ route('services.formation') }}">Formation</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
       <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
+      <li><a href="{{ url('/ressources') }}">Ressources</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
-    <a href="{{ url('/') }}#contact" class="nav-cta"><span>Consultation offerte</span></a>
+    <a href="{{ url('/') }}#contact" class="nav-cta" data-dck-demo="nav"><span>Consultation offerte</span></a>
     <button class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg></button>
     </div>
   </nav>
@@ -4263,8 +4257,9 @@
     <a href="{{ route('services.formation') }}" onclick="closeMobileMenu()">Formation</a>
     <a href="{{ url('/') }}#mes-devis" onclick="closeMobileMenu()">Mes Devis</a>
     <a href="{{ route('actualites.index') }}" onclick="closeMobileMenu()">Actualités</a>
+    <a href="{{ url('/ressources') }}" onclick="closeMobileMenu()">Ressources</a>
     <a href="{{ url('/') }}#contact" onclick="closeMobileMenu()">Contact</a>
-    <a href="{{ url('/') }}#contact" class="nav-mobile-cta" onclick="closeMobileMenu()">Consultation offerte</a>
+    <a href="{{ url('/') }}#contact" class="nav-mobile-cta" data-dck-demo="menu-mobile" onclick="closeMobileMenu()">Consultation offerte</a>
   </div>
 
   <!-- Hero Section -->
@@ -4289,7 +4284,7 @@
       </p>
       <div class="hero-actions">
         <a href="#services" class="btn-primary">Découvrir nos services →</a>
-        <a href="#contact" class="btn-secondary">Réserver ma consultation</a>
+        <a href="#contact" class="btn-secondary" data-dck-demo="hero">Réserver ma consultation</a>
       </div>
       <div class="hero-stats">
         <div class="stat-item dck-tile-dark"><span class="stat-number">500<sup>+</sup></span><span class="stat-label">Entreprises
@@ -4435,7 +4430,7 @@
             <div class="service-desc">Nous préparons votre entreprise à accéder aux financements bancaires, aux fonds
               d'investissement et aux subventions. Modélisation financière, mémorandum d'information, mise en relation
               investisseurs et success fee aligné sur vos résultats.</div>
-            <a href="#contact" class="service-link" style="margin-top:24px">Prendre rendez-vous →</a>
+            <a href="#contact" class="service-link" data-dck-demo="services-financement" style="margin-top:24px">Prendre rendez-vous →</a>
           </div>
           <div class="service-featured-details">
             <div class="service-detail-item"><strong>Business Plan</strong> — Projections 3 à 5 ans</div>
@@ -4479,8 +4474,9 @@
     </div>
 
     <!-- Grille d'offres -->
-    <div class="offres-grid" id="offresGrid">
-      <!-- Les offres seront générées dynamiquement par JS -->
+    <!-- Rendue côté serveur (onglet « Tous ») ; le JS la régénère au changement d'onglet. -->
+    <div class="offres-grid" id="offresGrid" data-ssr="1">
+      @include('partials.offres-grid')
     </div>
   </section>
 
@@ -4619,47 +4615,30 @@
 
         <div class="flows-list">
 
-          <!-- RH Flow — lien cliquable vers l'app -->
-          <a href="https://rhflow.dc-knowing.com/" target="_blank" class="flow-item reveal">
-            <div class="flow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-users"></use></svg></div>
+          {{-- Chaque carte est un vrai lien : vers la solution si son URL est connue
+               (config/dck.php → flow), sinon vers le formulaire de contact. --}}
+          @foreach(config('dck.flow', []) as $cle => $flow)
+            @php $delai = $loop->index ? ' reveal-d' . $loop->index : ''; @endphp
+            @if(!empty($flow['url']))
+          <a href="{{ $flow['url'] }}" target="_blank" rel="noopener" class="flow-item reveal{{ $delai }}" data-dck-solution="{{ $flow['nom'] }}">
+            @else
+          <a href="#contact" class="flow-item reveal{{ $delai }}" data-dck-demo="flow-{{ $cle }}" data-dck-solution="{{ $flow['nom'] }}">
+            @endif
+            <div class="flow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-{{ $flow['icone'] }}"></use></svg></div>
             <div>
-              <div class="flow-name"><span>RH</span> Flow</div>
-              <div class="flow-desc">Paie, CNPS/CMU, contrats, congés — zéro erreur sociale</div>
+              <div class="flow-name"><span>{{ $flow['prefixe'] }}</span> Flow</div>
+              <div class="flow-desc">{{ $flow['description'] }}</div>
+              @if(empty($flow['url']))<div class="flow-demo">Demander une démo</div>@endif
             </div>
             <div class="flow-arrow">→</div>
           </a>
-
-          <div class="flow-item reveal reveal-d1">
-            <div class="flow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg></div>
-            <div>
-              <div class="flow-name"><span>Compta</span> Flow</div>
-              <div class="flow-desc">Comptabilité OHADA en temps réel, états financiers automatisés</div>
-            </div>
-            <div class="flow-arrow">→</div>
-          </div>
-
-          <div class="flow-item reveal reveal-d2">
-            <div class="flow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-briefcase"></use></svg></div>
-            <div>
-              <div class="flow-name"><span>Sell</span> Flow</div>
-              <div class="flow-desc">CRM, facturation, stocks, relances — pilotez vos ventes</div>
-            </div>
-            <div class="flow-arrow">→</div>
-          </div>
-
-          <div class="flow-item reveal reveal-d3">
-            <div class="flow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-scales"></use></svg></div>
-            <div>
-              <div class="flow-name"><span>Legal</span> Flow</div>
-              <div class="flow-desc">Documents juridiques, PV, échéances légales — conformité garantie</div>
-            </div>
-            <div class="flow-arrow">→</div>
-          </div>
+          @endforeach
 
         </div><!-- /flows-list -->
       </div>
 
     </div><!-- /digital-layout -->
+    @include('partials.jsonld', ['data' => \App\Support\DonneesStructurees::suiteFlow()])
   </section>
 
  
@@ -4816,10 +4795,11 @@
     </div>
     <div class="footer-bottom">
       <p>© 2026 DC-KNOWING. Tous droits réservés.</p>
+      @include('partials.consent-link')
     </div>
   </footer>
 
-  <!-- Chatbot (UI uniquement) -->
+  <!-- Assistant DC-KNOWING (réponses via /api/chat) -->
   <div class="chatbot-trigger" id="chatbotTrigger">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
       <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H6L4 18V4H20V16Z"
@@ -4853,7 +4833,7 @@
       <button class="chatbot-send">→</button>
     </div>
     <div class="chatbot-footer">
-      Interface de démonstration — Fonctionnalité à venir
+      Assistant DC-KNOWING — réponses indicatives, vérifiées par nos conseillers
     </div>
   </div>
 
@@ -4916,301 +4896,9 @@
     // =============================================
 
     // ── CONFIGURATION & DONNÉES ──
-    const OFFRES_DATA = [
-      //
-      // FORMULES D'ACCOMPAGNEMENT EN GESTION (cœur de métier)
-      //
-
-
-      //  FORMULE ESSENTIELLE
-      {
-        id: 'essentielle',
-        categorie: 'comptabilite',
-        categories: ['comptabilite'],
-        tier: 'Essentielle',
-        iconeCls: 'ico-shield',
-        nom: 'Formule Essentielle',
-        tagline: 'Sécuriser vos bases',
-        clientCible: 'Entrepreneurs, TPE, activités en création',
-        prixMin: 100000,
-        prixMax: 0,
-        unite: 'HT / mois',
-        recommended: false,
-        features: [
-          'Tenue comptable SYSCOHADA révisé & télédéclarations DGI',
-          'Déclarations sociales CNPS & suivi obligations personnel',
-          'Assistance à la formalisation (RCCM, régime fiscal)',
-          'Veille échéances fiscales et sociales avec alertes'
-        ]
-      },
-
-
-      //  FORMULE CROISSANCE
-      {
-        id: 'croissance',
-        categorie: 'comptabilite',
-        categories: ['comptabilite'],
-        tier: 'Croissance',
-        iconeCls: 'ico-chart',
-        nom: 'Formule Croissance',
-        tagline: 'Piloter votre développement',
-        clientCible: 'PME structurées en phase de croissance',
-        prixMin: 250000,
-        prixMax: 0,
-        unite: 'HT / mois',
-        recommended: true,
-        prefixe: 'Tout Essentielle, plus :',
-        features: [
-          'Tableaux de bord mensuels & suivi budgétaire',
-          'Gestion et prévision de trésorerie',
-          'États financiers annuels & liasse fiscale SYSCOHADA',
-          'Reporting mensuel commenté remis au dirigeant'
-        ]
-      },
-
-
-      //  FORMULE PREMIUM
-      {
-        id: 'premium',
-        categorie: 'comptabilite',
-        categories: ['comptabilite', 'finance'],
-        tier: 'Premium',
-        iconeCls: 'ico-crown',
-        nom: 'Formule Premium',
-        tagline: 'Direction financière externalisée',
-        clientCible: 'PME établies, projets d\'investissement',
-        prixMin: 1000000,
-        prixMax: 0,
-        unite: 'HT / mois',
-        recommended: false,
-        prefixe: 'Tout Croissance, plus :',
-        features: [
-          'Business plans & recherche de financement',
-          'Contrôle de gestion & optimisation fiscale',
-          'Assistance contrôles fiscaux et sociaux',
-          'Participation aux comités de direction'
-        ]
-      },
-
-
-      //
-      // PRESTATIONS PONCTUELLES
-      //
-
-
-      {
-        id: 'presta-diagnostic',
-        categorie: 'comptabilite',
-        categories: ['comptabilite'],
-        tier: 'Ponctuel',
-        nom: 'Diagnostic Initial de Gestion',
-        tagline: 'Audit de votre organisation comptable, fiscale et sociale',
-        prixMin: 100000,
-        prixMax: 0,
-        unite: 'HT à partir de',
-        recommended: false,
-        features: [
-          'Analyse de l\'organisation comptable existante',
-          'Vérification de la conformité fiscale et sociale',
-          'Identification des priorités et axes d\'amélioration',
-          'Recommandations personnalisées',
-          'Remise d\'un rapport de diagnostic'
-        ]
-      },
-      {
-        id: 'presta-formalisation',
-        categorie: 'juridique',
-        categories: ['juridique'],
-        tier: 'Ponctuel',
-        nom: 'Assistance à la Formalisation',
-        tagline: 'Créez et mettez votre entreprise en conformité',
-        prixMin: 150000,
-        prixMax: 500000,
-        unite: 'HT',
-        // Seule offre de création / formalisation du site : mise en avant.
-        recommended: true,
-        features: [
-          'Immatriculation CEPICI, RCCM, DFE',
-          'Déclaration fiscale et choix du régime adapté',
-          'Constitution du dossier juridique complet',
-          'Obtention des documents officiels'
-        ]
-      },
-      {
-        id: 'presta-etats-financiers',
-        categorie: 'comptabilite',
-        categories: ['comptabilite'],
-        tier: 'Ponctuel',
-        nom: 'États Financiers Annuels & Liasse Fiscale',
-        tagline: 'Établissement ponctuel de vos comptes annuels',
-        prixMin: 300000,
-        prixMax: 0,
-        unite: 'HT à partir de',
-        recommended: false,
-        features: [
-          'Bilan, Compte de Résultat et Annexes SYSCOHADA',
-          'Liasse fiscale complète',
-          'Analyse des principaux ratios financiers'
-        ]
-      },
-      {
-        id: 'presta-business-plan',
-        categorie: 'finance',
-        categories: ['finance'],
-        tier: 'Ponctuel',
-        nom: 'Business Plan & Étude de Rentabilité',
-        tagline: 'Un dossier solide pour vos investisseurs et banques',
-        prixMin: 500000,
-        prixMax: 0,
-        unite: 'HT à partir de',
-        recommended: false,
-        features: [
-          'Analyse du modèle économique',
-          'Projections financières 3-5 ans',
-          'Plan de financement et BFR',
-          'Mémorandum d\'information'
-        ]
-      },
-      {
-        id: 'presta-financement',
-        categorie: 'finance',
-        categories: ['finance'],
-        tier: 'Ponctuel',
-        nom: 'Montage de Dossier de Financement',
-        tagline: 'Accédez aux financements bancaires et investisseurs',
-        prixMin: 500000,
-        prixMax: 0,
-        unite: 'HT à partir de (+ success fee)',
-        recommended: true,
-        features: [
-          'Constitution du dossier bancaire complet',
-          'Préparation aux rendez-vous banques',
-          'Accompagnement dans les négociations',
-          'Honoraire de succès selon montant obtenu'
-        ]
-      },
-      {
-        id: 'presta-controle-fiscal',
-        categorie: 'comptabilite',
-        categories: ['comptabilite', 'finance'],
-        tier: 'Ponctuel',
-        nom: 'Assistance Contrôle Fiscal ou Social',
-        tagline: 'Un expert à vos côtés face à l\'administration',
-        prixMin: 100000,
-        prixMax: 150000,
-        unite: 'HT / jour',
-        recommended: false,
-        features: [
-          'Préparation du dossier et des justificatifs',
-          'Présence lors du contrôle sur site',
-          'Rédaction des réponses aux notifications'
-        ]
-      },
-      {
-        id: 'presta-formation',
-        categorie: 'formation',
-        categories: ['formation'],
-        tier: 'Ponctuel',
-        nom: 'Formation du Personnel',
-        tagline: 'Montez en compétence sur la gestion d\'entreprise',
-        prixMin: 150000,
-        prixMax: 300000,
-        unite: 'HT / jour',
-        recommended: false,
-        features: [
-          'Comptabilité générale et analytique',
-          'Fiscalité ivoirienne pratique',
-          'Outils de gestion et logiciels comptables',
-          'Programme adapté à vos besoins'
-        ]
-      },
-      {
-        id: 'presta-systeme-comptable',
-        categorie: 'comptabilite',
-        categories: ['comptabilite'],
-        tier: 'Ponctuel',
-        nom: 'Mise en Place d\'un Système Comptable',
-        tagline: 'Structuration de vos procédures et outils internes',
-        prixMin: 500000,
-        prixMax: 0,
-        unite: 'HT à partir de',
-        recommended: false,
-        features: [
-          'Organisation du classement et des procédures comptables',
-          'Paramétrage du logiciel comptable adapté',
-          'Formation du personnel aux procédures',
-          'Documentation des processus internes'
-        ]
-      },
-      {
-        id: 'presta-consultation',
-        categorie: 'comptabilite',
-        categories: ['comptabilite', 'finance', 'juridique'],
-        tier: 'Ponctuel',
-        nom: 'Consultation Ponctuelle',
-        tagline: 'Un avis d\'expert sur une question précise',
-        prixMin: 50000,
-        prixMax: 200000,
-        unite: 'HT / consultation',
-        recommended: false,
-        features: [
-          'Note de conseil fiscal ou de gestion',
-          'Analyse d\'une situation spécifique',
-          'Recommandations écrites'
-        ]
-      },
-
-
-      //
-      // JURIDIQUE — Secrétariat & conformité
-      // La création d'entreprise est couverte par l'offre unique
-      // « Assistance à la Formalisation » (presta-formalisation).
-      //
-
-
-      {
-        id: 'jur-secretariat',
-        categorie: 'juridique',
-        tier: 'Abonnement',
-        nom: 'Secrétariat Juridique Annuel',
-        tagline: 'Votre conformité légale gérée toute l\'année',
-        prixMin: 180000,
-        prixMax: 180000,
-        unite: 'HT / an',
-        recommended: false,
-        features: [
-          'Tenue des Assemblées Générales',
-          'Rédaction des PV de décisions',
-          'Mise à jour du registre de commerce',
-          'Veille réglementaire et alertes échéances',
-          'Hotline juridique illimitée'
-        ]
-      },
-
-
-      {
-        id: 'formation-fdfp',
-        categorie: 'formation',
-        categories: ['formation'],
-        tier: 'Formation',
-        nom: 'Formation Professionnelle FDFP',
-        tagline: 'Programmes certifiés agréés FDFP — prise en charge possible',
-        prixMin: 0,
-        prixMax: 0,
-        unite: 'Sur devis',
-        recommended: false,
-        cta: 'Consulter →',
-        ctaUrl: '{{ route('services.formation') }}',
-        features: [
-          'Comptabilité générale et analytique',
-          'Fiscalité ivoirienne pratique',
-          'Droit des affaires et management',
-          'IA, bureautique avancée, outils digitaux',
-          'Logiciels de gestion et ERP',
-          'Programmes certifiés agréés FDFP'
-        ]
-      },
-    ];
+    // Catalogue des offres : config/offres_catalogue.php (même source que la grille HTML serveur).
+    const DCK_CATALOGUE = @json(\App\Support\OffresCatalogue::pourJs());
+    const OFFRES_DATA = DCK_CATALOGUE.offres;
 
     let currentModalStep = 1;
     let currentOffreData = null;
@@ -5563,7 +5251,16 @@
     // OFFRES
     // ════════════════════════════════════════════
     //  Initialisation
-    function initOffres() { renderOffres(); }
+    // Au chargement, la grille « Tous » est déjà rendue côté serveur
+    // (partials/offres-grid) : on n'anime que la grille tarifaire mobile.
+    function initOffres() {
+      const grid = document.getElementById('offresGrid');
+      if (grid && grid.dataset.ssr === '1' && grid.children.length) {
+        initTarifMobileStory();
+        return;
+      }
+      renderOffres();
+    }
 
 
     function renderOffres(filters = { categorie: 'all' }) {
@@ -5583,7 +5280,7 @@
 
       // Toujours garder les 3 formules + grille + fidélité en haut quand on est sur TOUS ou COMPTABILITÉ
       const showGrille = filters.categorie === 'all' || filters.categorie === 'comptabilite';
-      const formulesIds = ['essentielle', 'croissance', 'premium'];
+      const formulesIds = DCK_CATALOGUE.formulesIds;
       const formules = showGrille ? filtered.filter(o => formulesIds.includes(o.id)) : [];
       const autres = filtered.filter(o => !formulesIds.includes(o.id));
 
@@ -5614,198 +5311,122 @@
       return '<svg class="' + classes + '" aria-hidden="true" focusable="false"><use href="#icon-' + name + '"></use></svg>';
     }
 
+    // Échappe un texte inséré en HTML (les données viennent de la config).
+    function escHTML(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Même balisage que partials/offres-grid.blade.php.
     function renderCard(o) {
       const isFormule = o.iconeCls !== undefined;
       const prixAffichage = o.prixMin === 0 && o.prixMax === 0
         ? '<div class="offre-price"><span class="price-value">Sur devis</span></div>'
         : o.prixMax > 0 && o.prixMin !== o.prixMax
-          ? '<div class="offre-price"><span class="price-value">' + o.prixMin.toLocaleString('fr-FR') + ' – ' + o.prixMax.toLocaleString('fr-FR') + '</span><span class="price-unit">' + o.unite + '</span></div>'
-          : '<div class="offre-price"><span class="price-value">Dès ' + o.prixMin.toLocaleString('fr-FR') + '</span><span class="price-unit">' + o.unite + '</span></div>';
+          ? '<div class="offre-price"><span class="price-value">' + o.prixMin.toLocaleString('fr-FR') + ' – ' + o.prixMax.toLocaleString('fr-FR') + '</span><span class="price-unit">' + escHTML(o.unite) + '</span></div>'
+          : '<div class="offre-price"><span class="price-value">Dès ' + o.prixMin.toLocaleString('fr-FR') + '</span><span class="price-unit">' + escHTML(o.unite) + '</span></div>';
 
 
-      const ctaText = o.cta || 'Souscrire →';
-      const ctaAction = o.ctaUrl
-        ? 'window.open(\'' + o.ctaUrl + '\', \'_blank\')'
-        : 'openSouscriptionModal(\'' + o.id + '\')';
+      const ctaText = escHTML(o.cta || 'Souscrire →');
+      // Lien de navigation réel quand l'offre renvoie vers une page, sinon bouton d'action.
+      const ctaHTML = o.ctaUrl
+        ? '<a class="btn-primary offre-cta" href="' + escHTML(o.ctaUrl) + '">' + ctaText + '</a>'
+        : '<button class="btn-primary offre-cta" onclick="openSouscriptionModal(\'' + o.id + '\')">' + ctaText + '</button>';
 
 
       const iconNames = { 'ico-shield': 'shield', 'ico-chart': 'chart', 'ico-crown': 'crown' };
       const iconName = iconNames[o.iconeCls];
       const iconeBlock = iconName ? '<div class="offre-icone">' + iconSVG(iconName) + '</div>' : '';
-      const cibleBlock = o.clientCible ? '<div class="offre-cible">' + o.clientCible + '</div>' : '';
-      const prefixeBlock = o.prefixe ? '<div class="offre-prefixe">' + o.prefixe + '</div>' : '';
+      const cibleBlock = o.clientCible ? '<div class="offre-cible">' + escHTML(o.clientCible) + '</div>' : '';
 
 
       let featuresHTML = '<ul class="offre-features">';
       if (o.prefixe && o.features) {
-        featuresHTML += '<li class="prefixe-item">' + o.prefixe + '</li>';
+        featuresHTML += '<li class="prefixe-item">' + escHTML(o.prefixe) + '</li>';
       }
       if (o.features) {
-        featuresHTML += o.features.map(f => '<li>' + iconSVG('check') + '<span>' + f + '</span></li>').join('');
+        featuresHTML += o.features.map(f => '<li>' + iconSVG('check') + '<span>' + escHTML(f) + '</span></li>').join('');
       }
       featuresHTML += '</ul>';
 
 
       return '<div class="offre-card' + (o.recommended ? ' recommended' : '') + (isFormule ? ' formule-card' : '') + '" data-offre-id="' + o.id + '">' +
         iconeBlock +
-        '<div class="offre-tier">' + o.tier + '</div>' +
-        '<div class="offre-name">' + o.nom + '</div>' +
-        '<div class="offre-tagline">' + o.tagline + '</div>' +
+        '<div class="offre-tier">' + escHTML(o.tier) + '</div>' +
+        '<div class="offre-name">' + escHTML(o.nom) + '</div>' +
+        '<div class="offre-tagline">' + escHTML(o.tagline) + '</div>' +
         cibleBlock +
         prixAffichage +
         featuresHTML +
-        '<button class="btn-primary offre-cta" onclick="' + ctaAction + '">' + ctaText + '</button>' +
+        ctaHTML +
         '</div>';
     }
 
 
     //  Grille tarifaire par profil
-    const GRILLE_TARIFAIRE = [
-      { profil: 'Entrepreneur individuel / TPE', ca: 'CA < 50 millions', essentielle: '100 000 – 150 000', croissance: '—', premium: '—' },
-      { profil: 'Petite entreprise', ca: 'CA 50 à 200 millions', essentielle: '150 001 – 200 000', croissance: '250 000 – 500 000', premium: '—' },
-      { profil: 'PME', ca: 'CA 200 millions à 1 milliard', essentielle: '200 000 – 500 000', croissance: '500 001 – 1 000 000', premium: '1 000 000 – 1 500 000' },
-      { profil: 'Entreprise structurée', ca: 'CA > 1 milliard', essentielle: 'Sur devis', croissance: 'Sur devis', premium: 'Sur devis' }
-    ];
+    const GRILLE_TARIFAIRE = DCK_CATALOGUE.grille;
 
 
     function renderGrilleMobileStory() {
-      const formules = [
-        { key: 'essentielle', name: 'Essentielle', description: 'Sécurisez vos bases et vos obligations.' },
-        { key: 'croissance', name: 'Croissance', description: 'Pilotez votre activité avec des indicateurs fiables.' },
-        { key: 'premium', name: 'Premium', description: 'Bénéficiez d’une direction financière externalisée.' }
-      ];
+      const formules = DCK_CATALOGUE.grilleFormules;
 
-      return '<div class="grille-mobile-story" aria-label="Grille tarifaire par profil">' +
+      return '<div class="grille-mobile-story">' +
         '<p class="tarif-mobile-intro">Faites défiler : le profil reste visible pendant que ses formules apparaissent une à une.</p>' +
+
         GRILLE_TARIFAIRE.map((row, profileIndex) => {
           const formulesHtml = formules.map((formule, formuleIndex) => {
             const prix = row[formule.key];
             const indisponible = prix === '—';
             const prixAffiche = indisponible ? 'Non inclus pour ce profil' : prix;
-            return '<div class="tarif-formule' + (indisponible ? ' is-unavailable' : '') + '" data-tarif-step="' + formuleIndex + '">' +
+
+            return '<div class="tarif-formule' + (indisponible ? ' is-unavailable' : '') + '">' +
               '<span class="tarif-formule-eyebrow">Formule ' + String(formuleIndex + 1).padStart(2, '0') + '</span>' +
-              '<h5 class="tarif-formule-name">' + formule.name + '</h5>' +
-              '<strong class="tarif-formule-price">' + prixAffiche + '</strong>' +
-              '<p class="tarif-formule-description">' + formule.description + '</p>' +
+              '<h5 class="tarif-formule-name">' + escHTML(formule.name) + '</h5>' +
+              '<strong class="tarif-formule-price">' + escHTML(prixAffiche) + '</strong>' +
+              '<p class="tarif-formule-description">' + escHTML(formule.description) + '</p>' +
               '</div>';
           }).join('');
 
-          return '<article class="tarif-profile-step" data-profile="' + profileIndex + '">' +
+          return '<article class="tarif-profile-step">' +
             '<div class="tarif-profile-sticky">' +
-            '<span class="tarif-profile-index">PROFIL ' + String(profileIndex + 1).padStart(2, '0') + ' / ' + String(GRILLE_TARIFAIRE.length).padStart(2, '0') + '</span>' +
-            '<h4 class="tarif-profile-name">' + row.profil + '</h4>' +
-            '<p class="tarif-profile-ca">' + row.ca + '</p>' +
-            '<div class="tarif-profile-progress" aria-hidden="true"><span></span><span></span><span></span></div>' +
+            '<span class="tarif-profile-index">Profil client</span>' +
+            '<h4 class="tarif-profile-name">' + escHTML(row.profil) + '</h4>' +
+            '<p class="tarif-profile-ca">' + escHTML(row.ca) + '</p>' +
+            '<div class="tarif-profile-progress"><span></span><span></span><span></span></div>' +
             '</div>' +
             '<div class="tarif-formules">' + formulesHtml + '</div>' +
             '</article>';
         }).join('') +
+
         '</div>';
     }
 
-    function renderGrilleMobileStory() {
-  const formules = [
-    {
-      key: 'essentielle',
-      name: 'Essentielle',
-      description: 'Sécurisez vos bases et vos obligations.'
-    },
-    {
-      key: 'croissance',
-      name: 'Croissance',
-      description: 'Pilotez votre activité avec des indicateurs fiables.'
-    },
-    {
-      key: 'premium',
-      name: 'Premium',
-      description: 'Bénéficiez d’une direction financière externalisée.'
+    function renderGrilleTarifaire() {
+      return '<div class="grille-tarifaire">' +
+        '<h3 class="grille-title">Grille tarifaire — FCFA HT / mois</h3>' +
+
+        '<div class="grille-scroll">' +
+        '<table class="grille-table">' +
+        '<thead><tr>' +
+        '<th>Profil client</th><th>Chiffre d’affaires</th><th>Essentielle</th><th>Croissance</th><th>Premium</th>' +
+        '</tr></thead>' +
+
+        '<tbody>' +
+        GRILLE_TARIFAIRE.map(row =>
+          '<tr>' +
+          '<td><strong>' + escHTML(row.profil) + '</strong></td>' +
+          '<td>' + escHTML(row.ca) + '</td>' +
+          '<td>' + escHTML(row.essentielle) + '</td>' +
+          '<td>' + escHTML(row.croissance) + '</td>' +
+          '<td>' + escHTML(row.premium) + '</td>' +
+          '</tr>'
+        ).join('') +
+        '</tbody></table></div>' +
+
+        renderGrilleMobileStory() +
+
+        '<p class="grille-note">' + escHTML(DCK_CATALOGUE.grilleNote) + '</p>' +
+        '</div>';
     }
-  ];
-
-  return '<div class="grille-mobile-story">' +
-    '<p class="tarif-mobile-intro">Faites défiler : le profil reste visible pendant que ses formules apparaissent une à une.</p>' +
-
-    GRILLE_TARIFAIRE.map((row, profileIndex) => {
-      const formulesHtml = formules.map((formule, formuleIndex) => {
-        const prix = row[formule.key];
-        const indisponible = prix === '—';
-        const prixAffiche = indisponible ? 'Non inclus pour ce profil' : prix;
-
-        return '<div class="tarif-formule' + (indisponible ? ' is-unavailable' : '') + '">' +
-          '<span class="tarif-formule-eyebrow">Formule ' + String(formuleIndex + 1).padStart(2, '0') + '</span>' +
-          '<h5 class="tarif-formule-name">' + formule.name + '</h5>' +
-          '<strong class="tarif-formule-price">' + prixAffiche + '</strong>' +
-          '<p class="tarif-formule-description">' + formule.description + '</p>' +
-          '</div>';
-      }).join('');
-
-      return '<article class="tarif-profile-step">' +
-        '<div class="tarif-profile-sticky">' +
-        '<span class="tarif-profile-index">Profil client</span>' +
-        '<h4 class="tarif-profile-name">' + row.profil + '</h4>' +
-        '<p class="tarif-profile-ca">' + row.ca + '</p>' +
-        '<div class="tarif-profile-progress"><span></span><span></span><span></span></div>' +
-        '</div>' +
-        '<div class="tarif-formules">' + formulesHtml + '</div>' +
-        '</article>';
-    }).join('') +
-
-    '</div>';
-}
-
-function renderGrilleTarifaire() {
-  return '<div class="grille-tarifaire">' +
-    '<h3 class="grille-title">Grille tarifaire — FCFA HT / mois</h3>' +
-
-    '<div class="grille-scroll">' +
-    '<table class="grille-table">' +
-    '<thead><tr>' +
-    '<th>Profil client</th><th>Chiffre d’affaires</th><th>Essentielle</th><th>Croissance</th><th>Premium</th>' +
-    '</tr></thead>' +
-
-    '<tbody>' +
-    GRILLE_TARIFAIRE.map(row =>
-      '<tr>' +
-      '<td><strong>' + row.profil + '</strong></td>' +
-      '<td>' + row.ca + '</td>' +
-      '<td>' + row.essentielle + '</td>' +
-      '<td>' + row.croissance + '</td>' +
-      '<td>' + row.premium + '</td>' +
-      '</tr>'
-    ).join('') +
-    '</tbody></table></div>' +
-
-    renderGrilleMobileStory() +
-
-    '<p class="grille-note">Les montants sont indicatifs. Chaque proposition fait l’objet d’un devis personnalisé après diagnostic.</p>' +
-    '</div>';
-}
-
-function initTarifMobileStory() {
-  const grid = document.getElementById('offresGrid');
-  if (!grid) return;
-
-  const formules = grid.querySelectorAll('.tarif-formule');
-
-  if (!window.matchMedia('(max-width: 767px)').matches) {
-    formules.forEach(formule => formule.classList.add('is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, {
-    threshold: 0.35,
-    rootMargin: '0px 0px -10% 0px'
-  });
-
-  formules.forEach(formule => observer.observe(formule));
-}
 
     function initTarifMobileStory() {
       const grid = document.getElementById('offresGrid');
@@ -5847,8 +5468,9 @@ function initTarifMobileStory() {
       return '<div class="avantages-fidelite">' +
         '<h3 class="grille-title"> Avantages fidélité</h3>' +
         '<div class="fidelite-cards">' +
-        '<div class="fidelite-card"><span class="fidelite-icon"></span><strong>-10%</strong> pour tout engagement annuel réglé d\'avance</div>' +
-        '<div class="fidelite-card"><span class="fidelite-icon"></span><strong>1ᵉʳ mois offert</strong> pour un engagement de 12 mois</div>' +
+        DCK_CATALOGUE.fidelite.map(([fort, suite]) =>
+          '<div class="fidelite-card"><span class="fidelite-icon"></span><strong>' + escHTML(fort) + '</strong> ' + escHTML(suite) + '</div>'
+        ).join('') +
         '</div></div>';
     }
 
@@ -6108,6 +5730,7 @@ function initTarifMobileStory() {
             renderDevisList();
             closeModal();
             showNotification('Devis créé et envoyé par email avec succès !', 'success');
+            if (typeof window.dckTrack === 'function') window.dckTrack('request_quote', { offer_family: devis.categorie });
 
             setTimeout(() => {
               document.getElementById('mes-devis')?.scrollIntoView({ behavior: 'smooth' });
@@ -6423,6 +6046,7 @@ function initTarifMobileStory() {
         .then(r => r.json())
         .then(res => {
           if (res.success) {
+            if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_type: 'contact' });
             showNotification('Votre demande a été envoyée ! Nous vous contactons sous 24h.', 'success');
             form.reset();
           } else {
@@ -7843,6 +7467,7 @@ function initTarifMobileStory() {
     })();
 
   </script>
+  @include('partials.analytics')
 </body>
 
 </html>

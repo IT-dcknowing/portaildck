@@ -115,14 +115,12 @@
 <section class="offres-page-section py-20">
     <div class="container mx-auto px-6">
         
-        <a href="javascript:history.back()" class="return-link">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg>
-            <span>Retour</span>
-        </a>
-        
+        {{-- Fil d'Ariane (liens réels) à la place de l'ancien « Retour » en JavaScript. --}}
+        @include('partials.fil-ariane', ['route' => 'services.offres', 'classe' => 'dck-breadcrumb--inline'])
+
         <div class="section-header mb-16">
             <div class="section-tag">Catalogue</div>
-            <h2 class="section-title">Nos <em>Offres</em><strong>de Services</strong></h2>
+            <h1 class="section-title">Nos <em>Offres</em><strong>de Services</strong></h1>
             <p class="section-intro">
                 Cabinet agréé FDFP et MBPE (Agrément N° 296/SEPMBPE/DGI), nous développons des compétences pointues pour accompagner la performance de vos équipes.
             </p>
@@ -134,7 +132,7 @@
             <div class="offre-card">
                 <div class="offre-badge">Offre 1</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calculator"></use></svg></div>
-                <h3 class="offre-title">TEE</h3>
+                <h2 class="offre-title">TEE</h2>
                 <div class="offre-price">60.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(5.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
@@ -151,7 +149,7 @@
             <div class="offre-card">
                 <div class="offre-badge">Offre 2</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-briefcase"></use></svg></div>
-                <h3 class="offre-title">TEE</h3>
+                <h2 class="offre-title">TEE</h2>
                 <div class="offre-price">360.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(30.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
@@ -169,7 +167,7 @@
             <div class="offre-card">
                 <div class="offre-badge">Offre 3</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg></div>
-                <h3 class="offre-title">TEE</h3>
+                <h2 class="offre-title">TEE</h2>
                 <div class="offre-price">504.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(42.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
@@ -187,7 +185,7 @@
             <div class="offre-card">
                 <div class="offre-badge">RME</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg></div>
-                <h3 class="offre-title">Micro-Entreprise</h3>
+                <h2 class="offre-title">Micro-Entreprise</h2>
                 <div class="offre-price">1.020.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(85.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
@@ -281,6 +279,8 @@ function handleOffreSubmit(e) {
     .then(r => r.json())
     .then(res => {
         if (res.success) {
+            // Mesure d'audience : famille d'offre seulement (aucune donnée saisie).
+            if (typeof window.dckTrack === 'function') window.dckTrack('request_quote', { offer_family: data.offre || 'catalogue' });
             alert('Votre demande a bien été envoyée. Notre équipe vous contactera sous 24h.');
             form.reset();
             closeModal();
