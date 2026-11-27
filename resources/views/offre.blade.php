@@ -1,7 +1,5 @@
 @extends('layouts.golden')
 
-@section('title', 'Nos Offres de Services - DC-KNOWING')
-
 @section('content')
 <style>
     .offres-page-section { background: var(--noir); color: var(--blanc); }

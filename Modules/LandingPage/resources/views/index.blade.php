@@ -1,12 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CI">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DC-KNOWING — Cabinet d'Accompagnement en Gestion d'Entreprise</title>
-  <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-dc-knowing.jpeg') }}">
+  @include('partials.seo.head', ['seo' => $seo ?? []])
 
   <!-- Google Fonts : charte v2 (Sora, Plus Jakarta Sans, Caveat, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

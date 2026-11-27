@@ -19,6 +19,7 @@ use App\Http\Controllers\FormationController;
 use App\Http\Controllers\ModificationController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\RadiationController;
+use App\Http\Controllers\SeoController;
 use App\Models\Plan;
 use Illuminate\Support\Facades\Route;
 use Modules\LandingPage\Http\Controllers\LandingPageController;
@@ -38,6 +39,25 @@ Route::get('/radiation', [RadiationController::class, 'index'])->name('services.
 Route::get('/juridique', [ActesJuridiquesController::class, 'index'])->name('services.juridique');
 Route::get('/actualites', [ActualitesController::class, 'index'])->name('actualites.index');
 Route::get('/actualites/{slug}', [ActualitesController::class, 'show'])->name('actualites.show');
+
+// ── Fichiers d'exploration (SEO / GEO) ─────────────────────────────────
+// Générés depuis config/seo.php ; sans session ni cookie.
+Route::withoutMiddleware([
+    \Illuminate\Cookie\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+])->group(function () {
+    Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+    Route::get('/llms.txt', [SeoController::class, 'llms'])->name('seo.llms');
+    Route::get('/sitemap_index.xml', [SeoController::class, 'sitemapIndex'])->name('seo.sitemap');
+    Route::get('/sitemap-pages.xml', [SeoController::class, 'sitemapPages'])->name('seo.sitemap.pages');
+    Route::get('/sitemap-ressources.xml', [SeoController::class, 'sitemapRessources'])->name('seo.sitemap.ressources');
+    // Fichier de clé IndexNow (/{INDEXNOW_KEY}.txt) : 404 tant que la clé n'est pas configurée.
+    Route::get('/{key}.txt', [SeoController::class, 'indexNowKey'])
+        ->where('key', '[A-Za-z0-9-]{8,128}')->name('seo.indexnow.key');
+});
 
 // ── Formulaires (e-mail à l'équipe + confirmation au client) ──────────
 // 10 envois par minute et par adresse IP pour freiner les robots.

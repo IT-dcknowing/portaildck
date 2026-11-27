@@ -57,6 +57,24 @@ Référence : *Design System JPO DC-KNOWING v2.0*.
 - Règles : jamais de jaune en texte sur fond blanc (or foncé ou surlignage),
   jamais de bleu, un seul mot manuscrit (Caveat) à la fois.
 
+## SEO / GEO (fondations techniques)
+
+- `config/seo.php` : URL canonique (`DCK_CANONICAL_URL`), registre des pages
+  publiques (title, description, image, `lastmod`), entité Organisation
+  (JSON-LD), profils sociaux officiels (`same_as`, vide tant qu'ils ne sont pas
+  fournis), politique des robots IA, IndexNow.
+- `resources/views/partials/seo/head.blade.php` : title, description,
+  canonical, robots, Open Graph, Twitter, JSON-LD Organization + WebSite,
+  inclus dans chaque `<head>`. Les pages du layout `golden` passent `$seo`
+  depuis leur contrôleur.
+- Fichiers générés : `/robots.txt`, `/sitemap_index.xml` (→ `sitemap-pages.xml`,
+  `sitemap-ressources.xml`), `/llms.txt`, `/{INDEXNOW_KEY}.txt`.
+- `DCK_AI_TRAINING=allow|disallow` : autorise ou exclut GPTBot, ClaudeBot,
+  Google-Extended et CCBot (les robots de recherche restent autorisés).
+- `php artisan seo:indexnow [url…]` : notifie IndexNow (toutes les URL du
+  sitemap par défaut). Après chaque changement substantiel d'une page, mettre
+  à jour son `lastmod` dans `config/seo.php`.
+
 ## Mise en production
 
 ```bash

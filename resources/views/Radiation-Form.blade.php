@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CI">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DC-KNOWING — Radiation Entreprise</title>
-  <meta name="description" content="Rayez votre entreprise du registre du commerce en Côte d'Ivoire. Accompagnement juridique complet pour la radiation.">
+  @include('partials.seo.head', ['seo' => $seo ?? []])
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

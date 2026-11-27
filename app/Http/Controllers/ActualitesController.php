@@ -5,13 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\InscriptionEvenement;
 use App\Services\FormSubmission;
 use App\Support\Actualites;
+use App\Support\Seo;
 use Illuminate\Http\Request;
 
 class ActualitesController extends Controller
 {
     public function index()
     {
-        return view('actualites.index', ['actualites' => Actualites::toutes()]);
+        return view('actualites.index', [
+            'actualites' => Actualites::toutes(),
+            'seo'        => Seo::page('actualites.index') + ['canonical' => Seo::url(route('actualites.index', [], false))],
+        ]);
     }
 
     public function show(string $slug)
@@ -19,7 +23,21 @@ class ActualitesController extends Controller
         $actualite = Actualites::trouver($slug);
         abort_if(! $actualite, 404);
 
-        return view('actualites.show', ['a' => $actualite]);
+        $estEvenement = ($actualite['type'] ?? null) === 'evenement';
+
+        return view('actualites.show', [
+            'a'   => $actualite,
+            'seo' => [
+                'title'          => Seo::titreActualite($actualite),
+                'description'    => $actualite['accroche'],
+                'canonical'      => Seo::url(route('actualites.show', $actualite['slug'], false)),
+                'type'           => $estEvenement ? 'event' : 'article',
+                // Première affiche, en URL absolue sur l'hôte canonique.
+                'image'          => isset($actualite['affiches'][0]['src']) ? Seo::url($actualite['affiches'][0]['src']) : null,
+                'published_time' => $actualite['publie_le'] ?? null,
+                'modified_time'  => $actualite['mis_a_jour'] ?? null,
+            ],
+        ]);
     }
 
     /**
