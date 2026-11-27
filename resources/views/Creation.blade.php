@@ -62,6 +62,7 @@
       </li>
       <li><a href="{{ route('services.formation') }}">Formation</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
+      <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
     <a href="{{ url('/') }}#contact" class="nav-cta"><span>Consultation offerte</span></a>
@@ -293,8 +294,9 @@
       <div class="footer-col">
         <div class="footer-title">Contact & Légal</div>
         <a href="#">Cocody Riviera 2, Abidjan</a>
-        <a href="tel:+2250767131993">+225 07 67 13 19 93</a>
-        <a href="#">contact@dc-knowing.com</a>
+        <a href="tel:+2252722421443">+225 27 22 42 14 43</a>
+            <a href="tel:+2250767131993">+225 07 67 13 19 93</a>
+        <a href="mailto:infos@dc-knowing.com">infos@dc-knowing.com</a>
         <br>
         <a href="#">Mentions légales</a>
         <a href="#">Politique de confidentialité</a>

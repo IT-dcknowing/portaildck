@@ -4248,6 +4248,7 @@
       </li>
       <li><a href="{{ route('services.formation') }}">Formation</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
+      <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
     <a href="{{ url('/') }}#contact" class="nav-cta"><span>Consultation offerte</span></a>
@@ -4262,6 +4263,7 @@
     <a href="{{ url('/') }}#digital" onclick="closeMobileMenu()">Solutions digitales</a>
     <a href="{{ route('services.formation') }}" onclick="closeMobileMenu()">Formation</a>
     <a href="{{ url('/') }}#mes-devis" onclick="closeMobileMenu()">Mes Devis</a>
+    <a href="{{ route('actualites.index') }}" onclick="closeMobileMenu()">Actualités</a>
     <a href="{{ url('/') }}#contact" onclick="closeMobileMenu()">Contact</a>
     <a href="{{ url('/') }}#contact" class="nav-mobile-cta" onclick="closeMobileMenu()">Consultation offerte</a>
   </div>
@@ -4273,6 +4275,7 @@
     <div class="grid-glow" aria-hidden="true"></div>
     <div class="shell hero-shell">
     <div class="hero-left">
+      @include('partials.event-banner')
       <div class="hero-badge">
         <div class="hero-badge-line"></div>
         <span class="hero-badge-text">Cabinet Agréé MBPE & FDFP — Côte d'Ivoire</span>
@@ -4376,8 +4379,6 @@
       </div>
     </div>
   </div>
-
-  @include('partials.jpo-banner')
 
   <!-- Services Section -->
   <section class="services" id="services">
@@ -6212,7 +6213,7 @@ function initTarifMobileStory() {
           <div style="font-size:28px;font-weight:700;letter-spacing:2px;background:var(--dck-accent-text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;display:inline-block;">DC-KNOWING</div>
           <div style="font-size:12px;color:var(--dck-text-subtle);line-height:1.7;">
             Cocody Riviera 2, Abidjan<br>
-            support@dc-knowing.com<br>
+            infos@dc-knowing.com<br>
             +225 07 67 13 19 93
           </div>
         </div>
@@ -6231,7 +6232,7 @@ function initTarifMobileStory() {
           <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dck-text-subtle);margin-bottom:8px;">Émetteur</div>
           <div style="font-size:16px;font-weight:600;margin-bottom:6px;">DC-KNOWING</div>
           <div style="font-size:12px;color:var(--dck-text-muted);line-height:1.6;">
-            Cabinet agréé MBPE & FDFP<br>Cocody Riviera 2, Abidjan CI<br>support@dc-knowing.com
+            Cabinet agréé MBPE & FDFP<br>Cocody Riviera 2, Abidjan CI<br>infos@dc-knowing.com
           </div>
         </div>
         <div>

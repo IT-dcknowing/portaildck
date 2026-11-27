@@ -440,6 +440,7 @@
         </ul>
       </li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
+      <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
     <a href="{{ url('/') }}#contact" class="nav-cta"><span>Consultation offerte</span></a>

@@ -21,6 +21,8 @@ class PortalPagesTest extends TestCase
             'modification' => ['/modification', 'Type de modification'],
             'radiation'    => ['/radiation', 'Radiation'],
             'juridique'    => ['/juridique', 'Juridique'],
+            'actualites'   => ['/actualites', 'La vie du'],
+            'evenement'    => ['/actualites/journees-portes-ouvertes-2026', 'Portes ouvertes'],
         ];
     }
 
@@ -50,16 +52,45 @@ class PortalPagesTest extends TestCase
         }
     }
 
-    public function test_la_section_portes_ouvertes_s_affiche_puis_disparait_apres_l_evenement(): void
+    public function test_le_bandeau_evenement_de_l_accueil_suit_le_calendrier(): void
     {
+        // Avant l'événement : « à venir », lien vers la page de l'événement, pas de section JPO sur l'accueil.
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-10 09:00', 'Africa/Abidjan'));
         $this->get('/')->assertOk()
-            ->assertSee('id="portes-ouvertes"', false)
-            ->assertSee('Cocody Riviera 2, Collège André Malraux')
-            ->assertSeeInOrder(['16', '17', '18', 'Décembre']);
+            ->assertSee('Événement à venir')
+            ->assertSee(route('actualites.show', 'journees-portes-ouvertes-2026'), false)
+            ->assertDontSee('id="portes-ouvertes"', false);
 
+        // Pendant : « en cours ».
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-17 11:00', 'Africa/Abidjan'));
+        $this->get('/')->assertSee('Événement en cours');
+
+        // Après : plus de bandeau, mais l'événement reste dans les actualités, marqué « Terminé ».
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-19 08:00', 'Africa/Abidjan'));
-        $this->get('/')->assertOk()->assertDontSee('id="portes-ouvertes"', false);
+        $this->get('/')->assertOk()->assertDontSee('class="event-banner"', false);
+        $this->get('/actualites')->assertOk()->assertSee('Journées Portes Ouvertes')->assertSee('Terminé');
+        $this->get('/actualites/journees-portes-ouvertes-2026')->assertOk()
+            ->assertSee('Cet événement est terminé')
+            ->assertDontSee('id="inscription"', false);
+    }
+
+    public function test_la_page_evenement_presente_dates_lieu_affiches_et_inscription(): void
+    {
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-01 09:00', 'Africa/Abidjan'));
+        $this->get('/actualites/journees-portes-ouvertes-2026')->assertOk()
+            ->assertSeeInOrder(['Mercredi', '16', '08H30', 'Jeudi', '17', '10H30', 'Vendredi', '18', '08H30'])
+            ->assertSee('Cocody Riviera 2, Collège André Malraux')
+            ->assertSee('affiche-jpo-invitation.webp', false)
+            ->assertSee('affiche-jpo-diagnostic.webp', false)
+            ->assertSee('id="inscription"', false);
+        $this->get('/actualites/evenement-inconnu')->assertNotFound();
+    }
+
+    public function test_le_menu_de_chaque_page_mene_aux_actualites(): void
+    {
+        foreach (['/', '/nos-offres', '/cga', '/formation', '/creation', '/modification', '/radiation', '/juridique'] as $url) {
+            $this->get($url)->assertSee('href="' . route('actualites.index') . '"', false);
+        }
     }
 
     public function test_les_anciennes_adresses_mortes_ne_repondent_plus(): void

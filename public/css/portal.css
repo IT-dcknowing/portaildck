@@ -594,3 +594,144 @@ body .hero-stats .stat-item { flex: 1 1 0; min-width: 0; padding: 12px 14px 10px
   .jpo-poster { margin-right: 8px; }
 }
 body .app-bar { border-radius: 0; }
+
+/* ==========================================================================
+   BANDEAU « ÉVÉNEMENT » (accueil) & PAGES ACTUALITÉS
+   ========================================================================== */
+.event-banner {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  max-width: 640px;
+  margin: 0 0 22px;
+  border: 1.5px solid #000000;
+  background: #FFFFFF;
+  color: #000000;
+  text-decoration: none;
+  font: 500 13px/1.35 var(--dck-font-body);
+  transition: box-shadow var(--dck-t), transform var(--dck-t);
+}
+.event-banner:hover { box-shadow: 5px 5px 0 #000000; transform: translate(-2px, -2px); }
+.event-banner-flag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #000000; color: var(--dck-gold);
+  font: 800 11px/1 var(--dck-font-display); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 10px 12px;
+}
+.event-banner-dot { width: 8px; height: 8px; background: var(--dck-gold); border-radius: 50%; animation: dck-pulse 1.6s infinite; }
+@keyframes dck-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); } 100% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); } }
+.event-banner-text { flex: 1 1 260px; padding: 10px 12px; }
+.event-banner-cta {
+  background: var(--dck-gold); color: #000000;
+  font: 800 12px/1 var(--dck-font-body);
+  display: inline-flex; align-items: center; padding: 10px 14px;
+  border-left: 1.5px solid #000000;
+}
+
+/* Liste */
+.actu-page { width: min(1200px, 100% - 64px); margin: 0 auto; padding: 24px 0 96px; }
+.actu-head { margin-bottom: 40px; }
+.actu-head .section-title { margin: 16px 0 8px; font-size: clamp(2rem, 4.5vw, 3rem); }
+.actu-intro { color: var(--dck-text-muted); max-width: 60ch; }
+.actu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.actu-card { border: 1.5px solid #000000; background: #FFFFFF; transition: box-shadow var(--dck-t), transform var(--dck-t); }
+.actu-card:hover { box-shadow: 8px 8px 0 #000000; transform: translate(-3px, -3px); }
+.actu-card.is-past { opacity: 0.75; }
+.actu-card-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.actu-thumb { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1.5px solid #000000; background: var(--dck-gold-light); }
+.actu-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.actu-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.actu-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.actu-type, .actu-status {
+  font: 800 10px/1 var(--dck-font-display); letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 8px;
+}
+.actu-type { background: #000000; color: #FFFFFF; }
+.actu-status { border: 1.5px solid #000000; color: #000000; }
+.actu-status--en_cours, .actu-status--a_venir { background: var(--dck-gold); border-color: var(--dck-gold); }
+.actu-title { font: 800 1.5rem/1.15 var(--dck-font-display); margin: 0; }
+.actu-when { font-weight: 700; margin: 0; }
+.actu-excerpt { color: var(--dck-text-muted); margin: 0; flex: 1; }
+.actu-more { font-weight: 800; text-decoration: underline; text-decoration-color: var(--dck-gold); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.actu-empty { padding: 48px; border: 1.5px dashed #000000; text-align: center; }
+
+/* Détail */
+.actu-detail { padding-top: 8px; }
+.actu-crumb a { font-weight: 700; color: #000000; text-decoration: none; }
+.actu-crumb a:hover { text-decoration: underline; text-decoration-color: var(--dck-gold); text-decoration-thickness: 3px; }
+.actu-detail .jpo { padding: 40px 0 72px; background: none; }
+.actu-detail .jpo-inner { width: 100%; }
+.actu-points { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+.actu-points li { position: relative; padding-left: 22px; }
+.actu-points li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; background: var(--dck-gold); border: 1.5px solid #000000; }
+.actu-closed { font-weight: 700; padding: 14px 16px; background: var(--dck-gold-light); border: 1.5px solid #000000; }
+
+.actu-register { margin: 0 calc(50% - 50vw); padding-bottom: 96px; }
+.actu-register-inner {
+  width: min(1200px, 100% - 64px); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start;
+}
+.actu-register .section-title { margin: 16px 0 8px; }
+.actu-form { display: grid; gap: 16px; }
+.actu-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dck-text-muted); }
+.actu-form input:not([type=radio]), .actu-form textarea {
+  font: 400 15px var(--dck-font-body); text-transform: none; letter-spacing: 0;
+  padding: 13px 14px; background: #FFFFFF; color: #000000; border: 1.5px solid #FFFFFF;
+}
+.actu-form input:focus, .actu-form textarea:focus { outline: none; border-color: var(--dck-gold); box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.5); }
+.actu-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.actu-jours { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.actu-jours legend { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dck-text-muted); margin-bottom: 8px; }
+.actu-jour { position: relative; }
+.actu-jour input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.actu-jour span {
+  display: block; text-align: center; padding: 14px 8px; border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #FFFFFF; font: italic 800 14px/1.2 var(--dck-font-display); text-transform: none; letter-spacing: 0;
+}
+.actu-jour input:checked + span { background: var(--dck-gold); color: #000000; border-color: var(--dck-gold); }
+.actu-jour input:focus-visible + span { box-shadow: 0 0 0 3px var(--dck-gold); }
+.actu-submit { justify-self: start; padding: 16px 28px; border: 0; cursor: pointer; font-size: 15px; }
+.actu-form-msg { margin: 0; font-weight: 700; min-height: 1.4em; }
+.actu-form-msg.is-ok { color: var(--dck-gold); }
+.actu-form-msg.is-error { color: #FF8A7D; }
+
+.actu-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 380px)); gap: 24px; padding: 72px 0 0; }
+.actu-gallery-item img { width: 100%; height: auto; display: block; border: 2px solid #000000; box-shadow: 10px 10px 0 #000000; }
+
+@media (max-width: 900px) {
+  .actu-register-inner { grid-template-columns: 1fr; width: calc(100% - 32px); }
+  .actu-page { width: calc(100% - 32px); }
+}
+@media (max-width: 560px) {
+  .actu-row { grid-template-columns: 1fr; }
+  .actu-jours { grid-template-columns: 1fr; }
+  .event-banner-cta { border-left: 0; border-top: 1.5px solid #000000; width: 100%; justify-content: center; }
+}
+/* Bandeau événement : une seule ligne compacte */
+.event-banner { display: inline-flex; flex-wrap: nowrap; max-width: 100%; }
+.event-banner-text { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) {
+  .event-banner { flex-wrap: wrap; }
+  .event-banner-text { white-space: normal; flex: 1 1 100%; order: 2; border-top: 1.5px solid #000; }
+  .event-banner-flag { flex: 1 1 auto; }
+  .event-banner-cta { width: auto; border-top: 0; border-left: 1.5px solid #000; }
+}
+.event-banner-flag, .event-banner-cta { white-space: nowrap; flex: none; }
+.event-banner-text { font-size: 13px; }
+
+/* Formulaire d'inscription : champs blancs comme le contact de l'accueil
+   (prend le pas sur les « FORM FIXES » du layout golden) */
+body .actu-form input:not([type=radio]),
+body .actu-form textarea {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1.5px solid #FFFFFF !important;
+}
+body .actu-form input:not([type=radio]):focus,
+body .actu-form textarea:focus { border-color: var(--dck-gold) !important; }
+body .actu-form ::placeholder { color: #6B6B6B !important; }
+.actu-register .actu-intro { margin-bottom: 28px; color: #D4D4D4; }
+body .actu-form input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1.5px solid #FFFFFF !important;
+}

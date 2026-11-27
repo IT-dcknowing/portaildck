@@ -10,6 +10,7 @@
 */
 
 use App\Http\Controllers\ActesJuridiquesController;
+use App\Http\Controllers\ActualitesController;
 use App\Http\Controllers\CGAController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
@@ -35,6 +36,8 @@ Route::get('/creation', [CreationController::class, 'index'])->name('services.cr
 Route::get('/modification', [ModificationController::class, 'index'])->name('services.modification');
 Route::get('/radiation', [RadiationController::class, 'index'])->name('services.radiation');
 Route::get('/juridique', [ActesJuridiquesController::class, 'index'])->name('services.juridique');
+Route::get('/actualites', [ActualitesController::class, 'index'])->name('actualites.index');
+Route::get('/actualites/{slug}', [ActualitesController::class, 'show'])->name('actualites.show');
 
 // ── Formulaires (e-mail à l'équipe + confirmation au client) ──────────
 // 10 envois par minute et par adresse IP pour freiner les robots.
@@ -46,6 +49,7 @@ Route::middleware('throttle:10,1')->group(function () {
     Route::post('/quote/submit', [QuoteController::class, 'submit'])->name('quote.submit');
     Route::post('/formation/submit', [FormationController::class, 'submit'])->name('formation.submit');
     Route::post('/contact/submit', [ContactController::class, 'submit'])->name('contact.submit');
+    Route::post('/actualites/{slug}/inscription', [ActualitesController::class, 'inscrire'])->name('actualites.inscription');
 });
 
 // ── Assistant IA ───────────────────────────────────────────────────────

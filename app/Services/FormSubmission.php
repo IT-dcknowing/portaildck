@@ -29,6 +29,7 @@ class FormSubmission
         'contact'      => 'Demande de contact',
         'formation'    => 'Pré-inscription formation',
         'devis'        => 'Demande de devis',
+        'evenement'    => 'Inscription à un événement',
     ];
 
     /**

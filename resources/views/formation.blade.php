@@ -138,6 +138,7 @@
       </li>
       <li><a href="{{ route('services.formation') }}" style="color:var(--dck-accent-text);">Formation</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
+      <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
       <li><a href="{{ url('/') }}#contact">Contact</a></li>
     </ul>
     <a href="#inscription" class="nav-cta"><span>S'inscrire</span></a>

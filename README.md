@@ -16,6 +16,8 @@ sont des applications séparées, seulement liées depuis l'accueil.
 | `/modification` | `resources/views/Modification.blade.php` | Demande de modification d'entreprise |
 | `/radiation` | `resources/views/Radiation-Form.blade.php` | Demande de radiation |
 | `/juridique` | `resources/views/Acte-Juridique.blade.php` | Services juridiques |
+| `/actualites` | `resources/views/actualites/index.blade.php` | Actualités & événements du cabinet |
+| `/actualites/{slug}` | `resources/views/actualites/show.blade.php` | Détail d'un événement (dates, lieu, affiches, inscription) |
 
 ## Formulaires
 
@@ -28,6 +30,15 @@ Tous les formulaires passent par `App\Services\FormSubmission` :
 Côté navigateur, `public/js/forms.js` valide chaque étape, ramène à l'étape à
 corriger et évite le double envoi ; `partials/form-feedback` affiche le
 résultat et restaure la saisie en cas d'erreur.
+
+## Actualités & événements
+
+Les actualités et événements sont déclarés dans `config/actualites.php` (une
+entrée = une publication, affiches dans `public/images/`). Un événement est
+« à venir », « en cours » puis « terminé » selon ses dates (fuseau d'Abidjan) :
+tant qu'il n'est pas terminé, un bandeau l'annonce en haut de l'accueil, et
+sa page accepte les inscriptions (table `inscriptions_evenements`, e-mail à
+l'équipe + confirmation au participant).
 
 ## Design system (charte v2 — noir / blanc / jaune)
 

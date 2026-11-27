@@ -189,4 +189,34 @@ class PortalFormsTest extends TestCase
 
         $this->assertCount(0, $this->sentMessages());
     }
+
+    // ── Inscription à un événement ─────────────────────────────────────────
+    public function test_inscription_aux_journees_portes_ouvertes(): void
+    {
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-01 09:00', 'Africa/Abidjan'));
+
+        $this->postJson('/actualites/journees-portes-ouvertes-2026/inscription', [
+            'jour' => '17', 'nom' => 'Awa Koné', 'email' => self::CLIENT, 'telephone' => '0700000000', 'entreprise' => 'ACME',
+        ])->assertOk()->assertJson(['success' => true, 'message' => 'Votre place est réservée pour le Jeudi 17 décembre à 10H30.']);
+
+        $this->assertDatabaseHas('inscriptions_evenements', [
+            'evenement' => 'journees-portes-ouvertes-2026', 'jour' => '17', 'email' => self::CLIENT,
+        ]);
+        $this->assertTeamAndClientNotified('Inscription Journées Portes Ouvertes — Awa Koné (Jeudi 17)', 'Jeudi 17 décembre à 10H30');
+    }
+
+    public function test_inscription_refusee_pour_un_jour_inexistant_ou_apres_l_evenement(): void
+    {
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-01 09:00', 'Africa/Abidjan'));
+        $this->postJson('/actualites/journees-portes-ouvertes-2026/inscription', [
+            'jour' => '20', 'nom' => 'Awa', 'email' => self::CLIENT, 'telephone' => '07',
+        ])->assertStatus(422)->assertJson(['success' => false]);
+
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-20 09:00', 'Africa/Abidjan'));
+        $this->postJson('/actualites/journees-portes-ouvertes-2026/inscription', [
+            'jour' => '17', 'nom' => 'Awa', 'email' => self::CLIENT, 'telephone' => '07',
+        ])->assertStatus(422)->assertJson(['message' => 'Cet événement est terminé : les inscriptions sont closes.']);
+
+        $this->assertCount(0, $this->sentMessages());
+    }
 }

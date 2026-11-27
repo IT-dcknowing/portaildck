@@ -43,6 +43,10 @@ class ClientConfirmationMail extends Mailable
             'intro' => 'Nous avons bien reçu votre pré-inscription à la formation.',
             'next'  => 'Notre équipe formation vous contacte sous 48 h ouvrées pour confirmer les dates et les modalités.',
         ],
+        'evenement' => [
+            'intro' => 'Votre inscription est bien enregistrée : nous vous attendons au siège du cabinet.',
+            'next'  => 'Un conseiller vous appelle la veille pour confirmer votre venue. Pensez à apporter vos derniers états financiers si vous souhaitez un diagnostic.',
+        ],
         'devis' => [
             'intro' => 'Nous avons bien reçu votre demande de devis.',
             'next'  => 'Un conseiller vous envoie une proposition détaillée sous 48 h ouvrées.',
