@@ -1,7 +1,5 @@
 @extends('layouts.golden')
 
-@section('title', $a['titre'] . ' — DC-KNOWING')
-
 @section('content')
 @php
   $estEvenement = $a['type'] === 'evenement';

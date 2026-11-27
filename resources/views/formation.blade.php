@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CI">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DC Formation × DC-KNOWING Academy — Formation Professionnelle</title>
-  <meta name="description" content="Formations certifiées FDFP : comptabilité, fiscalité, FNE, e-impôts, SYSCOHADA, paie CNPS. Devenez opérationnel en 2 mois avec DC-KNOWING Academy.">
+  @include('partials.seo.head', ['seo' => $seo ?? []])
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CI">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', "DC-KNOWING — Cabinet d'Accompagnement en Gestion d'Entreprise")</title>
+  @include('partials.seo.head', ['seo' => $seo ?? []])
   
   <!-- Tailwind CSS (nécessaire pour les sous-pages existantes) -->
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>

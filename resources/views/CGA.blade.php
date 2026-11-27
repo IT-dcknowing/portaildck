@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CI">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DC-KNOWING — Centre de Gestion Agréé (CGA)</title>
-  <meta name="description" content="Adhérez au CGA DC-KNOWING et économisez jusqu'à 40% sur vos charges fiscales. Cabinet agréé MBPE & FDFP en Côte d'Ivoire.">
+  @include('partials.seo.head', ['seo' => $seo ?? []])
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

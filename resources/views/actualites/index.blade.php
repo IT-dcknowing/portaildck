@@ -1,7 +1,5 @@
 @extends('layouts.golden')
 
-@section('title', 'Actualités & événements — DC-KNOWING')
-
 @section('content')
 <section class="actu-page">
   <header class="actu-head">
