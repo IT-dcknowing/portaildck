@@ -2,15 +2,54 @@
 
 @section('title', $a['titre'] . ' — DC-KNOWING')
 
+@section('styles')
+<link rel="stylesheet" href="{{ asset('css/ressources.css') }}">
+@endsection
+
 @section('content')
 @php
   $estEvenement = $a['type'] === 'evenement';
   $ouvert = $estEvenement && $a['statut'] !== 'termine';
+  $base = rtrim(config('seo.base_url', 'https://portaildck.dc-knowing.com'), '/');
+  $urlPage = $base . '/actualites/' . $a['slug'];
+  $ville = $a['ville'] ?? 'Abidjan';
+  $pays = $a['pays'] ?? "Côte d'Ivoire";
+
+  // JSON-LD Event : uniquement les informations affichées sur la page (dates au fuseau d'Abidjan, +00:00).
+  $eventLd = $estEvenement ? [
+    '@context'            => 'https://schema.org',
+    '@type'               => 'Event',
+    '@id'                 => $urlPage . '#event',
+    'name'                => $a['titre'],
+    'description'         => $a['accroche'],
+    'url'                 => $urlPage,
+    'startDate'           => \Illuminate\Support\Carbon::parse($a['debut'], \App\Support\Actualites::FUSEAU)->toIso8601String(),
+    'endDate'             => \Illuminate\Support\Carbon::parse($a['fin'], \App\Support\Actualites::FUSEAU)->toIso8601String(),
+    'eventStatus'         => 'https://schema.org/EventScheduled',
+    'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+    'location'            => [
+      '@type'   => 'Place',
+      'name'    => $a['lieu'],
+      'address' => [
+        '@type'           => 'PostalAddress',
+        'streetAddress'   => $a['adresse'],
+        'addressLocality' => $ville,
+        'addressCountry'  => $a['code_pays'] ?? 'CI',
+      ],
+    ],
+    'image'               => collect($a['affiches'] ?? [])->map(fn ($img) => $base . '/' . ltrim($img['src'], '/'))->all(),
+    'organizer'           => ['@id' => $base . '/#organization'],
+    'isAccessibleForFree' => true,
+    'inLanguage'          => 'fr-CI',
+  ] : null;
+  if ($eventLd && empty($eventLd['image'])) unset($eventLd['image']);
 @endphp
 <article class="actu-page actu-detail">
-  <nav class="actu-crumb" aria-label="Fil d'Ariane">
-    <a href="{{ route('actualites.index') }}">← Actualités &amp; événements</a>
-  </nav>
+  @include('partials.ressources.fil-ariane', ['items' => [
+    ['nom' => 'Accueil', 'url' => url('/')],
+    ['nom' => 'Actualités', 'url' => route('actualites.index')],
+    ['nom' => $a['titre'], 'url' => route('actualites.show', $a['slug'])],
+  ]])
 
   <section class="jpo" aria-labelledby="actu-title">
     <div class="jpo-inner">
@@ -45,7 +84,7 @@
 
         <p class="jpo-place">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#000"/><circle cx="12" cy="10" r="2.6" fill="#FFD700"/></svg>
-          <span><strong>{{ $a['lieu'] }}</strong><br>{{ $a['adresse'] }}</span>
+          <span><strong>{{ $a['lieu'] }}</strong><br>{{ $a['adresse'] }}, {{ $ville }}, {{ $pays }}</span>
         </p>
         @endif
 
@@ -74,6 +113,8 @@
       @endif
     </div>
   </section>
+
+  @include('partials.ressources.partage', ['titre' => $a['titre'], 'url' => $urlPage, 'resume' => $a['accroche'], 'nature' => $estEvenement ? 'evenement' : 'article'])
 
   @if($ouvert)
   <section class="actu-register dck-band-dark dck-diagonal" id="inscription" aria-labelledby="inscription-title">
@@ -124,6 +165,15 @@
     </a>
     @endforeach
   </section>
+  @endif
+
+  <p class="actu-more-links">
+    <a href="{{ route('actualites.index') }}">Toutes les actualités</a>
+    <a href="{{ route('ressources.index') }}">Centre de ressources du cabinet</a>
+  </p>
+
+  @if($eventLd)
+  <script type="application/ld+json">@json($eventLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)</script>
   @endif
 </article>
 @endsection
