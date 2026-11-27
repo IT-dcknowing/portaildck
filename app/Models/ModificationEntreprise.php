@@ -28,6 +28,11 @@ class ModificationEntreprise extends Model
         'commentaire_rejet',
         'user_id',
         'admin_id',
+        'nom_demandeur',
+        'email',
+        'telephone',
+        'type_modification',
+        'description',
     ];
 
     // Conversion des types

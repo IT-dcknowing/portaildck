@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class client_CGA extends Model
+class Client_CGA extends Model
 {
     use HasFactory;
 
@@ -41,7 +41,14 @@ class client_CGA extends Model
         'qualite_representant',
         'message',
         'attachment',
-        'newsletter'
+        'newsletter',
+        'tva',
+        'exercice',
+        'cabinet_compta',
+        'email_compta',
+        'tel_compta',
+        'cnps',
+        'cnps_num'
     ];
 
     protected $casts = [

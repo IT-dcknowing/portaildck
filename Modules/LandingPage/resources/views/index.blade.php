@@ -4722,7 +4722,7 @@
       <p class="section-intro reveal reveal-d2">Prenez rendez-vous pour une consultation offerte de 30 minutes.</p>
     </div>
     <div class="contact-content">
-      <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+      <form class="contact-form" id="contactForm">
         <div class="form-row">
           <div class="form-group">
             <label>Nom complet</label>
@@ -6336,15 +6336,6 @@ function initTarifMobileStory() {
     }
 
     // ════════════════════════════════════════════
-    // CONTACT
-    // ════════════════════════════════════════════
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      showNotification('Message envoyé ! Nous vous répondrons sous 24h.', 'success');
-      e.target.reset();
-    }
-
-    // ════════════════════════════════════════════
     // NOTIFICATIONS
     // ════════════════════════════════════════════
     function showNotification(message, type = 'info') {
@@ -7134,25 +7125,11 @@ function initTarifMobileStory() {
           return { error: 'Formulaire de contact introuvable sur cette page.' };
         }
 
-        const inputs = form.querySelectorAll('input, textarea');
-
-        // Mapping des champs (ordre dans le formulaire)
-        if (inputs.length >= 4) {
-          if (inputs[0]) inputs[0].value = nom || '';
-          if (inputs[1]) inputs[1].value = email || '';
-          if (inputs[2]) inputs[2].value = telephone || '';
-          if (inputs[3]) inputs[3].value = entreprise || '';
-          if (inputs[4]) inputs[4].value = message || '';
-        }
-
-        // Déclencher la soumission
-        if (typeof handleContactSubmit === 'function') {
-          handleContactSubmit(new Event('submit'));
-        }
-
-        if (typeof showNotification === 'function') {
-          showNotification(' Demande envoyée ! Réponse sous 24h.', 'success');
-        }
+        // Remplit les champs par leur nom puis déclenche l'envoi réel (AJAX).
+        const set = (name, value) => { const f = form.querySelector(`[name="${name}"]`); if (f) f.value = value || ''; };
+        set('nom', nom); set('email', email); set('telephone', telephone);
+        set('entreprise', entreprise); set('besoin', message);
+        form.requestSubmit();
 
         return {
           success: true,

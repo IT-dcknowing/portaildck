@@ -70,12 +70,7 @@
     
     <div class="container mx-auto px-4 py-12">
         
-        <!-- Flash Messages -->
-        @if(session('success'))
-            <div class="mb-8 p-4 bg-green-500/20 border border-green-500 text-green-500 rounded-lg text-center">
-                {{ session('success') }}
-            </div>
-        @endif
+        @include('partials.form-feedback')
 
         <!-- Hero Section -->
         <div class="text-center mb-16">
@@ -90,14 +85,13 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <!-- Multi-step Form -->
-            <form method="POST" action="{{ route('storeSociete') }}" id="creationForm">
+            <form method="POST" action="{{ route('storeSociete') }}" id="creationForm" data-dck-form>
                 @csrf
-                <input type="hidden" name="gjj" value="creation_entreprise">
 
-                <div x-data="{ step: 1 }" class="bg-[#111] border border-[#2a2a2a] rounded-xl shadow-lg p-8">
+                <div x-data="{ step: 1 }" id="creationSteps" class="bg-[#111] border border-[#2a2a2a] rounded-xl shadow-lg p-8">
                     
                     <!-- Étape 1 -->
-                    <div x-show="step === 1" x-transition>
+                    <div x-show="step === 1" x-transition data-step="1">
                         <div class="flex items-center justify-between mb-6">
                             <span class="text-sm font-semibold text-gray-400">Étape 1 sur 3</span>
                             <div class="flex space-x-2">
@@ -140,7 +134,7 @@
                             </div>
                             
                             <div class="pt-4">
-                                <button type="button" @click="step = 2" class="w-full bg-yellow-500 text-black font-bold py-3 rounded-lg hover:brightness-110 transition flex items-center justify-center">
+                                <button type="button" @click="if (DckForms.validateStep($el.closest('[data-step]'))) step = 2" class="w-full bg-yellow-500 text-black font-bold py-3 rounded-lg hover:brightness-110 transition flex items-center justify-center">
                                     Continuer vers l'étape 2
                                     <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </button>
@@ -149,7 +143,7 @@
                     </div>
 
                     <!-- Étape 2 -->
-                    <div x-show="step === 2" x-transition x-cloak>
+                    <div x-show="step === 2" x-transition x-cloak data-step="2">
                         <div class="flex items-center justify-between mb-6">
                             <span class="text-sm font-semibold text-gray-400">Étape 2 sur 3</span>
                             <div class="flex space-x-2">
@@ -181,13 +175,13 @@
                             </div>
                             <div class="flex space-x-4 pt-4">
                                 <button type="button" @click="step = 1" class="flex-1 border border-[#2a2a2a] text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition">Retour</button>
-                                <button type="button" @click="step = 3" class="flex-2 bg-yellow-500 text-black font-bold py-3 px-6 rounded-lg hover:brightness-110 transition">Étape finale</button>
+                                <button type="button" @click="if (DckForms.validateStep($el.closest('[data-step]'))) step = 3" class="flex-2 bg-yellow-500 text-black font-bold py-3 px-6 rounded-lg hover:brightness-110 transition">Étape finale</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- Étape 3 -->
-                    <div x-show="step === 3" x-transition x-cloak>
+                    <div x-show="step === 3" x-transition x-cloak data-step="3">
                         <div class="flex items-center justify-between mb-6">
                             <span class="text-sm font-semibold text-gray-400">Étape 3 sur 3</span>
                             <div class="flex space-x-2">
@@ -209,7 +203,7 @@
                             </div>
                             <div>
                                 <label class="flex items-start text-sm text-gray-400 cursor-pointer">
-                                    <input type="checkbox" required class="mt-1 mr-3">
+                                    <input type="checkbox" name="certification" value="1" required class="mt-1 mr-3">
                                     <span>Je certifie l'exactitude des informations et accepte d'être recontacté pour la rédaction de mes statuts.</span>
                                 </label>
                             </div>
@@ -319,6 +313,12 @@
   <script src="{{ asset('js/cursor.js') }}"></script>
   <script src="{{ asset('js/navbar.js') }}"></script>
   <script src="{{ asset('js/notifications.js') }}"></script>
+  <script src="{{ asset('js/forms.js') }}"></script>
+  <script>
+    document.getElementById('creationForm').dckShowStep = (n) => {
+      Alpine.$data(document.getElementById('creationSteps')).step = parseInt(n, 10);
+    };
+  </script>
   <script src="//unpkg.com/alpinejs" defer></script>
 
   <script>

@@ -2,58 +2,76 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Radiation;
-use Illuminate\Support\Facades\Log;
+use App\Services\FormSubmission;
+use Illuminate\Http\Request;
 
 class RadiationController extends Controller
 {
-    /**
-     * Afficher le formulaire de radiation d'entreprise.
-     */
     public function index()
     {
         return view('Radiation-Form');
     }
 
-    /**
-     * Enregistrer une demande de radiation d'entreprise.
-     */
-    public function store(Request $request)
+    public function store(Request $request, FormSubmission $forms)
     {
-        $validated = $request->validate([
-            'company_name'   => 'required|string|max:255',
-            'siret'          => 'required|string|max:50',
-            'legal_form'     => 'nullable|string|max:50',
-            'custom_legal_form' => 'nullable|string|max:100',
-            'reason'         => 'required|string',
-            'date_radiation' => 'required|date',
-            'contact_email'  => 'nullable|email|max:255',
+        $data = $request->validate([
+            'company_name'      => 'required|string|max:255',
+            'siret'             => 'required|string|max:50',
+            'legal_form'        => 'required|string|max:50',
+            'custom_legal_form' => 'nullable|required_if:legal_form,other|string|max:100',
+            'reason'            => 'required|string|max:5000',
+            'date_radiation'    => 'required|date',
+            'contact_name'      => 'required|string|max:255',
+            'contact_email'     => 'required|email|max:255',
+            'contact_phone'     => 'required|string|max:30',
+        ], [], [
+            'company_name' => "nom de l'entreprise", 'siret' => 'numéro RCCM', 'legal_form' => 'forme juridique',
+            'custom_legal_form' => 'forme juridique (précision)', 'reason' => 'motif',
+            'date_radiation' => 'date souhaitée', 'contact_name' => 'nom', 'contact_email' => 'e-mail',
+            'contact_phone' => 'téléphone',
         ]);
 
-        // Si "Autre" est sélectionné, utiliser la valeur personnalisée
-        $legalForm = $validated['legal_form'] === 'other'
-            ? ($validated['custom_legal_form'] ?? 'Autre')
-            : ($validated['legal_form'] ?? null);
+        $data['legal_form'] = $data['legal_form'] === 'other'
+            ? ($data['custom_legal_form'] ?? 'Autre')
+            : $data['legal_form'];
 
-        try {
-            Radiation::create([
-                'company_name'   => $validated['company_name'],
-                'siret'          => $validated['siret'],
-                'legal_form'     => $legalForm,
-                'reason'         => $validated['reason'],
-                'date_radiation' => $validated['date_radiation'],
-                'contact_email'  => $validated['contact_email'] ?? null,
+        $sections = [
+            'Entreprise' => FormSubmission::fields($data, [
+                'company_name' => 'Entreprise', 'siret' => 'N° RCCM', 'legal_form' => 'Forme juridique',
+                'date_radiation' => 'Date souhaitée', 'reason' => 'Motif',
+            ]),
+            'Contact' => FormSubmission::fields($data, [
+                'contact_name' => 'Nom', 'contact_email' => 'E-mail', 'contact_phone' => 'Téléphone',
+            ]),
+        ];
+
+        $result = $forms->handle(
+            type: 'radiation',
+            data: $data,
+            teamView: 'emails.team_notification',
+            teamViewData: ['label' => FormSubmission::TYPES['radiation'], 'sections' => $sections],
+            subject: 'Nouvelle demande de radiation — ' . $data['company_name'],
+            persist: fn () => Radiation::create([
+                'company_name'   => $data['company_name'],
+                'siret'          => $data['siret'],
+                'legal_form'     => $data['legal_form'],
+                'reason'         => $data['reason'],
+                'date_radiation' => $data['date_radiation'],
+                'contact_name'   => $data['contact_name'],
+                'contact_email'  => $data['contact_email'],
+                'contact_phone'  => $data['contact_phone'],
                 'user_id'        => auth()->id(),
-            ]);
+            ]),
+            clientEmail: $data['contact_email'],
+            clientName: $data['contact_name'],
+            summary: $sections['Entreprise'],
+        );
 
-            return redirect()->back()->with('success', 'Votre demande de radiation a bien été enregistrée ! Notre équipe vous contactera sous 48h.');
-        } catch (\Exception $e) {
-            Log::error('Erreur radiation entreprise : ' . $e->getMessage());
-
-            return redirect()->back()
-                ->with('error', 'Une erreur est survenue lors de l\'enregistrement. Veuillez réessayer.')
-                ->withInput();
+        if (! $result->received()) {
+            return back()->withInput()->with('error', "Votre demande n'a pas pu être transmise. Réessayez dans quelques minutes ou appelez-nous.");
         }
+
+        return back()->with('success', 'Votre demande de radiation est bien reçue. Un e-mail de confirmation vous a été envoyé ; nous vous contactons sous 48 h.');
     }
 }

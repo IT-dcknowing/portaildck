@@ -69,12 +69,7 @@
     
     <div class="container mx-auto px-4 py-12">
         
-        <!-- Flash Messages -->
-        @if(session('success'))
-            <div class="mb-8 p-4 bg-green-500/20 border border-green-500 text-green-500 rounded-lg text-center">
-                {{ session('success') }}
-            </div>
-        @endif
+        @include('partials.form-feedback')
 
         <div class="text-center mb-16">
             <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white">
@@ -87,7 +82,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <!-- Form -->
-            <form method="POST" action="{{ route('storeRadiation') }}">
+            <form method="POST" action="{{ route('storeRadiation') }}" data-dck-form>
                 @csrf
                 <div x-data="{ legal_form: '' }" class="bg-[#111] border border-[#2a2a2a] rounded-xl shadow-lg p-8">
                     <h2 class="text-2xl font-bold text-white mb-8">Informations de radiation</h2>
@@ -112,21 +107,32 @@
                                 <option value="other">Autre (préciser)</option>
                             </select>
                             <div x-show="legal_form === 'other'" class="mt-4" x-cloak>
-                                <input name="custom_legal_form" type="text" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="Quelle est la forme juridique ?">
+                                <input name="custom_legal_form" type="text" :required="legal_form === 'other'" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="Quelle est la forme juridique ?">
                             </div>
                         </div>
                         <div>
                             <label class="block text-gray-400 text-sm font-medium mb-2">Motif de la radiation *</label>
                             <textarea name="reason" rows="3" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="Raisons de la fermeture..." required></textarea>
                         </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm font-medium mb-2">Date souhaitée *</label>
+                            <input name="date_radiation" type="date" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
+                        </div>
+                        <div class="pt-2 border-t border-[#2a2a2a]">
+                            <p class="text-sm font-semibold text-yellow-500 uppercase tracking-widest pt-4">Vos coordonnées</p>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm font-medium mb-2">Nom &amp; prénoms *</label>
+                            <input name="contact_name" type="text" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-gray-400 text-sm font-medium mb-2">Date souhaitée *</label>
-                                <input name="date_radiation" type="date" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
+                                <label class="block text-gray-400 text-sm font-medium mb-2">E-mail *</label>
+                                <input name="contact_email" type="email" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="vous@entreprise.com" required>
                             </div>
                             <div>
-                                <label class="block text-gray-400 text-sm font-medium mb-2">Email de contact *</label>
-                                <input name="contact_email" type="email" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
+                                <label class="block text-gray-400 text-sm font-medium mb-2">Téléphone *</label>
+                                <input name="contact_phone" type="tel" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="+225 XX XX XX XX XX" required>
                             </div>
                         </div>
 
@@ -180,6 +186,7 @@
 
   <script src="{{ asset('js/cursor.js') }}"></script>
   <script src="{{ asset('js/navbar.js') }}"></script>
+  <script src="{{ asset('js/forms.js') }}"></script>
   <script src="//unpkg.com/alpinejs" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {

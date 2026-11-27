@@ -2,50 +2,37 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\FormSubmission;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Log;
 
 class ContactController extends Controller
 {
-    public function submit(Request $request)
+    public function submit(Request $request, FormSubmission $forms)
     {
-        Log::info('Contact form received.', $request->all());
+        $data = $this->validateJson($request, [
+            'nom'        => 'required|string|max:255',
+            'email'      => 'required|email|max:255',
+            'telephone'  => 'nullable|string|max:50',
+            'entreprise' => 'nullable|string|max:255',
+            'besoin'     => 'nullable|string|max:5000',
+        ], ['nom' => 'nom', 'email' => 'e-mail', 'besoin' => 'besoin']);
 
-        try {
-            $validated = $request->validate([
-                'nom'       => 'required|string|max:255',
-                'email'     => 'required|email|max:255',
-                'telephone' => 'nullable|string|max:50',
-                'entreprise'=> 'nullable|string|max:255',
-                'besoin'    => 'nullable|string|max:2000',
-            ]);
+        $rows = FormSubmission::fields($data, [
+            'nom' => 'Nom', 'email' => 'E-mail', 'telephone' => 'Téléphone',
+            'entreprise' => 'Entreprise', 'besoin' => 'Besoin',
+        ]);
 
-            $recipients = [
-                'infos@dc-knowing.com',
-                'williamskouassi525@gmail.com',
-                'alexkoffi@dc-knowing.com',
-                'dc-knowing@gmail.com'
-            ];
+        $result = $forms->handle(
+            type: 'contact',
+            data: $data,
+            teamView: 'emails.team_notification',
+            teamViewData: ['label' => FormSubmission::TYPES['contact'], 'sections' => ['Demande' => $rows]],
+            subject: 'Nouvelle demande de contact — ' . $data['nom'],
+            clientEmail: $data['email'],
+            clientName: $data['nom'],
+            summary: FormSubmission::fields($data, ['entreprise' => 'Entreprise', 'besoin' => 'Votre message']),
+        );
 
-            Mail::send('emails.contact_demande', ['data' => $validated], function ($mail) use ($recipients, $validated) {
-                $mail->to($recipients)
-                     ->subject('Nouvelle Demande de Contact — ' . $validated['nom']);
-            });
-
-            Log::info('Contact email sent for: ' . $validated['nom']);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Votre demande a été envoyée avec succès.',
-            ]);
-
-        } catch (\Exception $e) {
-            Log::error('Contact Mail Error: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Erreur lors de l\'envoi : ' . $e->getMessage(),
-            ], 500);
-        }
+        return $this->jsonResult($result->received(), 'Votre demande a été envoyée avec succès.');
     }
 }

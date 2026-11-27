@@ -608,7 +608,7 @@
           <div class="progress-step" data-step="8"><span class="step-num">8</span><span class="step-label">Validation</span></div>
         </div>
 
-        <form id="cgaForm" action="{{ route('storeCGA') }}" method="POST">
+        <form id="cgaForm" action="{{ route('storeCGA') }}" method="POST" data-dck-form>
           @csrf
           <!-- ÉTAPE 1 : Entreprise -->
           <div class="form-step active visible" data-step="1">
@@ -901,33 +901,12 @@
     <div class="notification-text" id="notificationText"></div>
   </div>
 
-  @if(session('success'))
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (typeof showNotification === 'function') {
-        showNotification("{{ session('success') }}", 'success');
-      } else {
-        alert("{{ session('success') }}");
-      }
-    });
-  </script>
-  @endif
-
-  @if(session('error'))
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (typeof showNotification === 'function') {
-        showNotification("{{ session('error') }}", 'error');
-      } else {
-        alert("{{ session('error') }}");
-      }
-    });
-  </script>
-  @endif
+  @include('partials.form-feedback')
 
   <script src="{{ asset('js/cursor.js') }}"></script>
   <script src="{{ asset('js/navbar.js') }}"></script>
   <script src="{{ asset('js/notifications.js') }}"></script>
+  <script src="{{ asset('js/forms.js') }}"></script>
 
   <script>
   // ── MULTI-STEP FORM ──
@@ -969,16 +948,8 @@
   function nextStep() {
     // Basic validation for required fields in current step
     const current = document.querySelector(`.form-step[data-step="${currentStep}"]`);
-    const requiredFields = current.querySelectorAll('[required]');
-    let valid = true;
-    requiredFields.forEach(f => {
-      if (!f.value.trim()) {
-        f.style.borderColor = '#E74C3C';
-        f.style.animation = 'shake 0.3s ease';
-        setTimeout(() => { f.style.borderColor = ''; f.style.animation = ''; }, 600);
-        valid = false;
-      }
-    });
+    // Vérifie tous les champs de l'étape (vides ET formats : e-mail, nombres…)
+    const valid = window.DckForms ? DckForms.validateStep(current) : current.querySelectorAll(':invalid').length === 0;
     if (!valid) {
       if (typeof showNotification === 'function') {
         showNotification('Veuillez remplir les champs obligatoires', 'error');
@@ -1021,6 +992,13 @@
       </div>
     `).join('');
   }
+
+  // Appelé par forms.js quand un champ d'une autre étape doit être corrigé.
+  document.getElementById('cgaForm').dckShowStep = (n) => {
+    currentStep = parseInt(n, 10);
+    if (currentStep === TOTAL_STEPS) buildRecap();
+    showStep(currentStep);
+  };
 
   // ── INIT ──
   document.addEventListener('DOMContentLoaded', () => {

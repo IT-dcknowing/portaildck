@@ -68,18 +68,7 @@
     
     <div class="container mx-auto px-4 py-12">
         
-        <!-- Flash Messages -->
-        @if(session('success'))
-            <div class="mb-8 p-4 bg-green-500/20 border border-green-500 text-green-500 rounded-lg text-center">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="mb-8 p-4 bg-red-500/20 border border-red-500 text-red-500 rounded-lg text-center">
-                {{ session('error') }}
-            </div>
-        @endif
+        @include('partials.form-feedback')
 
         <div class="text-center mb-16">
             <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white">
@@ -92,12 +81,21 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <!-- Form -->
-            <form method="POST" action="{{ route('storeModification') }}">
+            <form method="POST" action="{{ route('storeModification') }}" data-dck-form>
                 @csrf
                 <div class="bg-[#111] border border-[#2a2a2a] rounded-xl shadow-lg p-8">
                     <h2 class="text-2xl font-bold text-white mb-8">Détails de la modification</h2>
                     
                     <div class="space-y-6">
+                        <div>
+                            <label class="block text-gray-400 text-sm font-medium mb-2">Type de modification *</label>
+                            <select name="type_modification" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
+                                <option value="">Sélectionner</option>
+                                @foreach($types as $value => $label)
+                                <option value="{{ $value }}">{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         <div>
                             <label class="block text-gray-400 text-sm font-medium mb-2">Forme juridique *</label>
                             <select name="forme_juridique" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
@@ -124,7 +122,7 @@
                             </div>
                         </div>
                         <div>
-                            <label class="block text-gray-400 text-sm font-medium mb-2">Nature de la modification *</label>
+                            <label class="block text-gray-400 text-sm font-medium mb-2">Description de la modification *</label>
                             <textarea name="objet" rows="3" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="Ex: Changement de gérant, transfert de siège..." required></textarea>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -135,6 +133,24 @@
                             <div>
                                 <label class="block text-gray-400 text-sm font-medium mb-2">Siège social *</label>
                                 <input name="siege" type="text" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-[#2a2a2a]">
+                            <p class="text-sm font-semibold text-yellow-500 uppercase tracking-widest pt-4">Vos coordonnées</p>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm font-medium mb-2">Nom &amp; prénoms *</label>
+                            <input name="nom" type="text" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" required>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-400 text-sm font-medium mb-2">E-mail *</label>
+                                <input name="email" type="email" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="vous@entreprise.com" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 text-sm font-medium mb-2">Téléphone *</label>
+                                <input name="telephone" type="tel" class="w-full px-4 py-3 rounded-lg bg-[#000] border border-[#2a2a2a] text-white focus:border-yellow-500 outline-none" placeholder="+225 XX XX XX XX XX" required>
                             </div>
                         </div>
 
@@ -198,6 +214,7 @@
   <script src="{{ asset('js/cursor.js') }}"></script>
   <script src="{{ asset('js/navbar.js') }}"></script>
   <script src="{{ asset('js/notifications.js') }}"></script>
+  <script src="{{ asset('js/forms.js') }}"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (typeof initCursor === 'function') initCursor();

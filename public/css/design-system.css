@@ -411,3 +411,46 @@ ul.service-list li::before {
 
 .dck-dark .rounded-button,
 .dck-dark .\!rounded-button { border-radius: var(--dck-radius) !important; }
+
+/* --------------------------------------------------------------------------
+   6. RETOURS DE FORMULAIRE (partials/form-feedback + js/forms.js)
+   -------------------------------------------------------------------------- */
+.dck-flash {
+  position: fixed;
+  top: 104px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  width: min(560px, calc(100% - 32px));
+  display: flex;
+  gap: var(--dck-space-4);
+  align-items: flex-start;
+  padding: var(--dck-space-5);
+  background: var(--dck-surface-1);
+  border: 1px solid var(--dck-line-strong);
+  border-left: 3px solid var(--dck-gold);
+  box-shadow: var(--dck-shadow);
+  color: var(--dck-text);
+  font-family: var(--dck-font);
+  font-size: 14px;
+  line-height: 1.6;
+  animation: dck-flash-in 0.4s var(--dck-ease);
+}
+.dck-flash--error { border-left-color: var(--dck-danger); }
+.dck-flash__body { flex: 1; }
+.dck-flash__title { display: block; font-weight: 800; margin-bottom: 4px; color: var(--dck-gold); }
+.dck-flash--error .dck-flash__title { color: #FF8A7D; }
+.dck-flash p { margin: 0 0 6px; color: var(--dck-text-muted); }
+.dck-flash ul { margin: 4px 0 0 18px; padding: 0; color: var(--dck-text); }
+.dck-flash__close {
+  background: none; border: 0; color: var(--dck-text-subtle);
+  font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px;
+}
+.dck-flash__close:hover { color: var(--dck-gold); }
+@keyframes dck-flash-in { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.dck-field-error,
+.dck-field-error:focus {
+  border-color: var(--dck-danger) !important;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.18) !important;
+}

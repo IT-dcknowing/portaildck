@@ -16,6 +16,8 @@ class Radiation extends Model
         'reason',
         'date_radiation',
         'contact_email',
+        'contact_name',
+        'contact_phone',
         'user_id',
     ];
 }

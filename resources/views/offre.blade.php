@@ -238,6 +238,11 @@
         <input type="email" name="email" class="w-full bg-black/50 border border-yellow-500/20 rounded px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition" required>
     </div>
 
+    <div class="mb-6">
+        <label class="block text-gray-400 text-sm font-medium mb-2 uppercase tracking-wider">Téléphone *</label>
+        <input type="tel" name="tel" placeholder="+225 XX XX XX XX XX" class="w-full bg-black/50 border border-yellow-500/20 rounded px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition" required>
+    </div>
+
     <button type="submit" id="offreSubmitBtn" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black py-4 px-6 rounded font-bold uppercase tracking-widest transition transform hover:-translate-y-1">Confirmer la demande</button>
 </form>
     </div>
