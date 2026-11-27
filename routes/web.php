@@ -26,6 +26,8 @@ use Modules\LandingPage\Http\Controllers\LandingPageController;
 
 // ── Pages ──────────────────────────────────────────────────────────────
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
+// Ancienne copie de l'accueil, accessible en production avant la refonte : 301 vers l'équivalent exact.
+Route::permanentRedirect('/test-landing', '/');
 
 Route::get('/nos-offres', fn () => view('offre', [
     'plans' => Plan::where('is_active', 1)->get(),

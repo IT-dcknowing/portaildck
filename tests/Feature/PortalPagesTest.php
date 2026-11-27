@@ -95,8 +95,10 @@ class PortalPagesTest extends TestCase
 
     public function test_les_anciennes_adresses_mortes_ne_repondent_plus(): void
     {
-        foreach (['/simulateur', '/test-mail', '/test-landing', '/faq', '/about'] as $url) {
+        foreach (['/simulateur', '/test-mail', '/faq', '/about'] as $url) {
             $this->get($url)->assertNotFound();
         }
+        // Ancienne copie de l'accueil : redirection permanente vers l'équivalent exact (docs/seo/inventaire-urls.md).
+        $this->get('/test-landing')->assertStatus(301)->assertRedirect('/');
     }
 }

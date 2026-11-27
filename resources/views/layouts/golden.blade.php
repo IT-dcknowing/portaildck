@@ -464,6 +464,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
             navbar.classList.toggle('is-scrolled', window.scrollY > 50); // couleurs : portal.css
         });
     </script>
+    <script src="{{ asset('js/navbar.js') }}"></script>
     @yield('scripts')
     @include('partials.analytics')
 </body>

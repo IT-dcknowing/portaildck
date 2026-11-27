@@ -858,3 +858,45 @@ body .dropdown-demo { color: var(--dck-text-subtle); font-size: 12px; }
   body #navbar .nav-shell .nav-burger { display: flex; margin-left: auto; }
   body .nav-mobile-menu { top: 84px; }
 }
+
+/* ── Menu mobile des pages de services / golden (js/navbar.js) ───────── */
+.nav-toggle { display: none; }
+@media (max-width: 1024px) {
+  body #navbar.has-toggle .nav-links { display: none !important; }
+  body #navbar.has-toggle .nav-toggle {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-left: auto; margin-right: 12px; padding: 10px 14px;
+    background: #FFFFFF; color: #000000; border: 1.5px solid #000000;
+    font: 800 13px/1 var(--dck-font-body); text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;
+  }
+  body #navbar.has-toggle .nav-toggle-bars,
+  body #navbar.has-toggle .nav-toggle-bars::before,
+  body #navbar.has-toggle .nav-toggle-bars::after { display: block; width: 18px; height: 2px; background: #000; position: relative; content: ""; }
+  body #navbar.has-toggle .nav-toggle-bars::before { position: absolute; top: -6px; }
+  body #navbar.has-toggle .nav-toggle-bars::after { position: absolute; top: 6px; }
+  body #navbar.has-toggle.nav-open .nav-toggle { background: #000; color: #FFF; }
+  body #navbar.has-toggle.nav-open .nav-toggle-bars,
+  body #navbar.has-toggle.nav-open .nav-toggle-bars::before,
+  body #navbar.has-toggle.nav-open .nav-toggle-bars::after { background: #FFF; }
+  body #navbar.has-toggle.nav-open .nav-links {
+    display: flex !important; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: #FFFFFF; border-bottom: 2px solid #000000; box-shadow: var(--dck-sh-md);
+    padding: 8px 24px 16px; margin: 0; max-height: calc(100vh - 80px); overflow-y: auto;
+  }
+  body #navbar.has-toggle.nav-open .nav-links > li { width: 100%; }
+  body #navbar.has-toggle.nav-open .nav-links a { display: block; padding: 14px 0; border-bottom: 1px solid var(--dck-line); font-size: 15px; }
+  body #navbar.has-toggle.nav-open .dropdown-menu {
+    display: block !important; position: static !important; border: 0 !important;
+    box-shadow: none !important; padding: 0 0 0 14px !important; background: transparent !important; min-width: 0 !important;
+  }
+  body #navbar.has-toggle.nav-open .dropdown-menu li { padding: 0 !important; }
+}
+@media (max-width: 560px) {
+  body #navbar.has-toggle .nav-cta { display: none; }
+}
+
+/* Tableaux larges (CGA « livrables ») : défilement horizontal sur mobile, jamais de débordement de page */
+@media (max-width: 640px) {
+  body .dossier-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
