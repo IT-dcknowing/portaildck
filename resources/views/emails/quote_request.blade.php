@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <title>Nouvelle Demande de Devis</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0d0d0d; color: #f5f5f5; margin: 0; padding: 0; }
-        .container { max-width: 600px; margin: 20px auto; background-color: #1a1a1a; border: 1px solid #c5a059; padding: 30px; }
-        .header { text-align: center; border-bottom: 2px solid #c5a059; padding-bottom: 20px; margin-bottom: 30px; }
-        .logo { font-size: 24px; font-weight: bold; color: #c5a059; text-transform: uppercase; letter-spacing: 2px; }
-        .title { font-size: 20px; margin: 10px 0 0 0; color: #ffffff; }
-        .section { margin-bottom: 25px; background: #262626; padding: 20px; border-radius: 4px; }
-        .section-title { font-size: 14px; text-transform: uppercase; color: #c5a059; margin-bottom: 15px; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 5px; }
-        .detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #333; padding-bottom: 5px; }
-        .label { color: #888; font-size: 13px; }
-        .value { color: #fff; font-weight: 600; font-size: 14px; }
-        .total-box { background: linear-gradient(135deg, #c5a059 0%, #9a7b41 100%); color: #000; padding: 20px; text-align: right; margin-top: 20px; }
+        body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; background-color: #F4F4F0; color: #000000; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 20px auto; background-color: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 24px; padding: 30px; }
+        .header { text-align: center; border-bottom: 3px solid #FFD700; padding-bottom: 20px; margin-bottom: 30px; }
+        .logo { display: inline-block; font-size: 22px; font-weight: 800; color: #000000; background: #FFD700; padding: 2px 10px; border-radius: 6px; letter-spacing: 1px; }
+        .title { font-size: 20px; margin: 12px 0 0 0; color: #000000; font-weight: 800; }
+        .section { margin-bottom: 25px; background: #FAFAF7; border: 1px solid #E0E0E0; padding: 20px; border-radius: 12px; }
+        .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #785C03; margin-bottom: 15px; font-weight: bold; border-bottom: 1px solid #E0E0E0; padding-bottom: 5px; }
+        .detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #E0E0E0; padding-bottom: 5px; }
+        .label { color: #525252; font-size: 13px; }
+        .value { color: #000000; font-weight: 600; font-size: 14px; }
+        .total-box { background: #FFD700; color: #000000; padding: 20px; text-align: right; margin-top: 20px; border-radius: 12px; }
         .total-label { font-size: 12px; text-transform: uppercase; font-weight: bold; }
         .total-value { font-size: 24px; font-weight: 800; }
-        .footer { text-align: center; margin-top: 40px; font-size: 12px; color: #666; border-top: 1px solid #333; padding-top: 20px; }
+        .footer { text-align: center; margin-top: 40px; font-size: 12px; color: #6B6B6B; border-top: 1px solid #E0E0E0; padding-top: 20px; }
     </style>
 </head>
 <body>
@@ -101,7 +101,7 @@
                 <div class="total-value">Total TTC : {{ number_format($ttc, 0, ',', ' ') }} FCFA</div>
             </div>
             @else
-            <div class="section" style="text-align: center; color: #c5a059; font-weight: bold;">
+            <div class="section" style="text-align: center; color: #785C03; font-weight: bold;">
                 Tarif sur devis personnalisé
             </div>
             @endif

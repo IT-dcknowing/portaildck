@@ -8,19 +8,19 @@
   <title>DC-KNOWING — Cabinet d'Accompagnement en Gestion d'Entreprise</title>
   <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-dc-knowing.jpeg') }}">
 
-  <!-- Google Fonts : Montserrat uniquement (100-900 + italiques) -->
+  <!-- Google Fonts : charte v2 (Sora, Plus Jakarta Sans, Caveat, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Sora:wght@600;700;800&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
   <style>
     /* ========================================
    DC-KNOWING — Styles Principaux
-   Or Métallique (Dégradé #7D4E00, #FFD700, #A06000)
-   Typographie : Montserrat exclusive
+   Charte v2 noir / blanc / jaune (design-system.css)
+   Typographie : Sora + Plus Jakarta Sans (design-system.css)
    ======================================== */
 
     /* Tokens : voir public/css/design-system.css */
@@ -42,7 +42,7 @@
     body {
       background: var(--noir);
       color: var(--blanc);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-weight: 300;
       line-height: 1.6;
       min-height: 100vh;
@@ -120,7 +120,7 @@
       left: 0;
       right: 0;
       height: 84px;
-      background: rgba(10, 10, 10, 0.98);
+      background: rgb(255 255 255 / 0.98);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--ligne);
@@ -161,7 +161,7 @@
     }
 
     .nav-links a {
-      color: rgba(250, 248, 244, 0.7);
+      color: var(--dck-text-muted);
       text-decoration: none;
       font-size: 13px;
       /* Réduction légère */
@@ -174,7 +174,7 @@
     }
 
     .nav-links a:hover {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .nav-cta {
@@ -222,7 +222,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255, 215, 0, 0.03) 0%, rgba(10, 10, 10, 0) 50%);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.03) 0%, rgb(255 255 255 / 0) 50%);
       pointer-events: none;
     }
 
@@ -298,7 +298,7 @@
       font-size: 14px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
     }
 
@@ -320,13 +320,13 @@
     .ht-thin {
       font-style: italic;
       font-weight: 300;
-      color: #bdbdbd;
+      color: var(--dck-text-muted);
     }
 
     .ht-gold {
       font-style: normal;
       font-weight: 800;
-      background: var(--gold);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -335,13 +335,13 @@
     .ht-white {
       font-style: normal;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--dck-text);
     }
 
     .ht-premium {
       font-style: italic;
       font-weight: 300;
-      background: var(--gold);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -350,8 +350,7 @@
     /* ── Reflet dore en boucle sur « Cabinet » (4s, sans saut) ── */
     .shine {
       background-image:
-        linear-gradient(105deg, transparent 40%, rgba(255, 245, 180, .95) 50%, transparent 60%),
-        linear-gradient(90deg, #b8860b 0%, #ffd700 60%, #c9970c 100%);
+        var(--dck-accent-text-gradient);
       background-size: 250% 100%, 100% 100%;
       background-repeat: no-repeat;
       background-position: 100% 0, 0 0;
@@ -375,7 +374,7 @@
 
     @supports not (background-clip:text) {
       .shine {
-        color: #ffd000;
+        color: var(--dck-accent-text);
         background: none;
       }
     }
@@ -389,7 +388,7 @@
     .hero-subtitle {
       font-size: 16px;
       max-width: 520px;
-      color: #b4b4b4;
+      color: var(--dck-text-muted);
       line-height: 1.65;
       margin-top: 20px;
       margin-bottom: 0;
@@ -435,14 +434,14 @@
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.5px;
-      border: 1px solid rgba(250, 248, 244, 0.2);
+      border: 1px solid var(--dck-line);
       transition: all 0.3s var(--transition);
       display: inline-block;
     }
 
     .btn-secondary:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .hero-stats {
@@ -461,7 +460,7 @@
     .stat-number {
       font-size: 36px;
       font-weight: 700;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -475,7 +474,7 @@
 
     .stat-label {
       font-size: 12px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       text-transform: uppercase;
       letter-spacing: 1px;
       font-weight: 400;
@@ -553,7 +552,7 @@
     .scard {
       position: absolute;
       inset: 0;
-      background: #161616;
+      background: var(--dck-surface);
       border: 1px solid rgba(255, 208, 0, .24);
       padding: 28px 32px;
       display: flex;
@@ -616,7 +615,7 @@
     .scard h2 {
       font-size: 24px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--dck-text);
       line-height: 1.25;
       margin-bottom: 8px;
     }
@@ -624,14 +623,14 @@
     .scard-sub {
       font-size: 14px;
       font-weight: 600;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       margin-bottom: 10px;
     }
 
     .scard-desc {
       font-size: 14px;
       font-weight: 300;
-      color: #b4b4b4;
+      color: var(--dck-text-muted);
       line-height: 1.55;
     }
 
@@ -643,7 +642,7 @@
     .metric-label {
       font-size: 14px;
       font-weight: 500;
-      color: #aaaaaa;
+      color: var(--dck-text-muted);
       margin-bottom: 8px;
     }
 
@@ -653,14 +652,14 @@
       gap: 12px;
       font-size: 44px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--dck-text);
       line-height: 1;
     }
 
     .metric-value .unit {
       font-size: 16px;
       font-weight: 600;
-      color: #ffd000;
+      color: var(--dck-accent-text);
       letter-spacing: .14em;
     }
 
@@ -670,17 +669,17 @@
       align-items: baseline;
       font-size: 14px;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--dck-text);
       margin-bottom: 10px;
     }
 
     .metric-bar-row .pct {
-      color: #ffd000;
+      color: var(--dck-accent-text);
     }
 
     .metric-bar {
       height: 6px;
-      background: rgba(255, 255, 255, .14);
+      background: rgba(0, 0, 0, 0.08);
       overflow: hidden;
     }
 
@@ -702,8 +701,8 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: .12em;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, .16);
+      color: var(--dck-text);
+      border: 1px solid var(--dck-line);
       padding: 7px 11px;
     }
 
@@ -770,8 +769,8 @@
       25%,
       100% {
         background: transparent;
-        color: #ffffff;
-        border-color: rgba(255, 255, 255, .16);
+        color: var(--dck-text);
+        border-color: var(--dck-line);
       }
     }
 
@@ -789,8 +788,8 @@
       padding: 0;
       text-align: left;
       cursor: pointer;
-      color: #8a8a8a;
-      font-family: 'Montserrat', sans-serif;
+      color: var(--dck-text-subtle);
+      font-family: var(--dck-font-body);
     }
 
     .stack-tab .tab-label {
@@ -801,7 +800,7 @@
     }
 
     .stack-tab[aria-selected="true"] {
-      color: #ffffff;
+      color: var(--dck-text);
     }
 
     .stack-tab:focus-visible {
@@ -812,7 +811,7 @@
     .tab-track {
       display: block;
       height: 3px;
-      background: rgba(255, 255, 255, .14);
+      background: rgba(0, 0, 0, 0.08);
       margin-bottom: 10px;
       overflow: hidden;
     }
@@ -1002,7 +1001,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 500;
       margin-bottom: 16px;
     }
@@ -1015,7 +1014,7 @@
 
     .card-desc {
       font-size: 14px;
-      color: rgba(250, 248, 244, 0.5);
+      color: var(--dck-text-muted);
       line-height: 1.7;
       margin-bottom: 28px;
     }
@@ -1029,13 +1028,13 @@
     }
 
     .progress-percent {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .card-progress-bar {
       width: 100%;
       height: 6px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(0, 0, 0, 0.04);
       border-radius: 3px;
       overflow: hidden;
       margin-bottom: 24px;
@@ -1056,7 +1055,7 @@
 
     .card-meta-item {
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.6);
+      color: var(--dck-text-muted);
     }
 
     .card-meta-item strong {
@@ -1080,7 +1079,7 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
     }
 
@@ -1106,7 +1105,7 @@
 
     .agrement-text {
       font-size: 12px;
-      color: rgba(250, 248, 244, 0.5);
+      color: var(--dck-text-muted);
       font-weight: 400;
     }
 
@@ -1124,7 +1123,7 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 500;
       margin-bottom: 16px;
       display: flex;
@@ -1148,7 +1147,7 @@
 
     .section-title em {
       font-style: italic;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -1162,7 +1161,7 @@
 
     .section-intro {
       font-size: 16px;
-      color: rgba(250, 248, 244, 0.5);
+      color: var(--dck-text-muted);
       line-height: 1.8;
       max-width: 600px;
     }
@@ -1194,7 +1193,7 @@
       text-transform: uppercase;
       background: rgba(255, 215, 0, 0.06);
       border: 1px solid var(--ligne);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 500;
     }
 
@@ -1237,7 +1236,7 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(255, 215, 0, 0.5);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 12px;
     }
@@ -1267,14 +1266,14 @@
 
     .service-desc {
       font-size: 14px;
-      color: rgba(250, 248, 244, 0.5);
+      color: var(--dck-text-muted);
       line-height: 1.7;
       margin-bottom: 20px;
     }
 
     .service-note {
       font-size: 12px;
-      color: rgba(255, 215, 0, 0.65);
+      color: var(--dck-accent-text);
       padding: 12px;
       background: rgba(255, 215, 0, 0.04);
       border-left: 2px solid var(--or-base);
@@ -1286,7 +1285,7 @@
     }
 
     .service-link {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
@@ -1301,7 +1300,7 @@
     }
 
     .service-card-featured {
-      background: linear-gradient(135deg, rgba(255, 215, 0, 0.06) 0%, rgba(10, 10, 10, 0) 100%);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.06) 0%, rgb(255 255 255 / 0) 100%);
       border: 1px solid rgba(255, 215, 0, 0.2);
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1316,9 +1315,9 @@
 
     .service-detail-item {
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.6);
+      color: var(--dck-text-muted);
       padding: 12px 16px;
-      background: rgba(10, 10, 10, 0.4);
+      background: rgb(255 255 255 / 0.4);
       border-left: 2px solid var(--or-base);
     }
 
@@ -1351,10 +1350,10 @@
       text-transform: uppercase;
       background: transparent;
       border: none;
-      color: rgba(250, 248, 244, 0.5);
+      color: var(--dck-text-muted);
       cursor: none;
       transition: all 0.3s var(--transition);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-weight: 500;
     }
 
@@ -1365,13 +1364,13 @@
     }
 
     .offre-tab:hover:not(.active) {
-      color: rgba(250, 248, 244, 0.8);
+      color: var(--dck-text-soft);
     }
 
     .offres-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2px;
+      gap: var(--dck-space-4);
     }
 
     .offre-card {
@@ -1413,7 +1412,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(255, 215, 0, 0.55);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 16px;
     }
@@ -1426,7 +1425,7 @@
 
     .offre-tagline {
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.45);
+      color: var(--dck-text-subtle);
       margin-bottom: 32px;
       font-style: italic;
       line-height: 1.6;
@@ -1442,7 +1441,7 @@
     .price-value {
       font-size: 40px;
       font-weight: 700;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -1451,7 +1450,7 @@
 
     .price-unit {
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       margin-left: 8px;
       font-weight: 300;
     }
@@ -1464,9 +1463,9 @@
 
     .offre-features li {
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.6);
+      color: var(--dck-text-muted);
       padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--dck-line);
       display: flex;
       gap: 12px;
       align-items: flex-start;
@@ -1474,7 +1473,7 @@
     }
 
     .offre-features li .icon {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       margin-top: 2px;
     }
     .btn-souscrire {
@@ -1487,17 +1486,17 @@
       font-weight: 500;
       cursor: none;
       transition: all 0.4s var(--transition);
-      font-family: 'Montserrat', sans-serif;
-      border: 1px solid rgba(250, 248, 244, 0.2);
+      font-family: var(--dck-font-body);
+      border: 1px solid var(--dck-line);
       background: transparent;
-      color: rgba(250, 248, 244, 0.7);
+      color: var(--dck-text-muted);
       text-align: center;
       text-decoration: none;
     }
 
     .btn-souscrire:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .btn-souscrire.primary {
@@ -1522,7 +1521,7 @@
       font-weight: 600;
       cursor: none;
       transition: all 0.4s var(--transition);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       border: none;
       background: var(--or-degrade);
       color: #1A1000;
@@ -1554,7 +1553,7 @@
 
     .offre-cible {
       font-size: 11px;
-      color: rgba(255, 215, 0, 0.6);
+      color: var(--dck-accent-text);
       text-transform: uppercase;
       letter-spacing: 1px;
       margin-bottom: 16px;
@@ -1563,7 +1562,7 @@
 
     .offre-features .prefixe-item {
       font-style: italic;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       border-bottom: 1px solid var(--ligne);
       font-size: 12px;
     }
@@ -1573,7 +1572,7 @@
       text-align: center;
       padding: 60px 20px;
       font-size: 15px;
-      color: rgba(250, 248, 244, 0.35);
+      color: var(--dck-text-subtle);
     }
 
     /* ── GRILLE TARIFAIRE ── */
@@ -1590,7 +1589,7 @@
       font-weight: 600;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       margin-bottom: 20px;
     }
 
@@ -1608,7 +1607,7 @@
       text-align: left;
       padding: 12px 16px;
       background: rgba(255, 215, 0, 0.07);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       font-size: 11px;
       letter-spacing: 1px;
@@ -1619,8 +1618,8 @@
 
     .grille-table td {
       padding: 14px 16px;
-      color: rgba(250, 248, 244, 0.65);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--dck-text-muted);
+      border-bottom: 1px solid var(--dck-line);
       vertical-align: top;
     }
 
@@ -1636,7 +1635,7 @@
     .grille-note {
       margin-top: 16px;
       font-size: 11px;
-      color: rgba(250, 248, 244, 0.35);
+      color: var(--dck-text-subtle);
       font-style: italic;
     }
 
@@ -1663,11 +1662,11 @@
       background: rgba(255, 215, 0, 0.06);
       border: 1px solid rgba(255, 215, 0, 0.15);
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.75);
+      color: var(--dck-text-soft);
     }
 
     .fidelite-card strong {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .fidelite-icon {
@@ -1692,7 +1691,7 @@
 
     .empty-text {
       font-size: 16px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       margin-bottom: 32px;
     }
 
@@ -1722,7 +1721,7 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(255, 215, 0, 0.65);
+      color: var(--dck-accent-text);
       font-weight: 600;
     }
 
@@ -1739,7 +1738,7 @@
 
     .devis-details {
       font-size: 12px;
-      color: rgba(250, 248, 244, 0.5);
+      color: var(--dck-text-muted);
     }
 
     .devis-status {
@@ -1799,7 +1798,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       font-weight: 500;
     }
 
@@ -1810,7 +1809,7 @@
       border: 1px solid var(--ligne);
       padding: 14px 16px;
       color: var(--blanc);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-size: 14px;
       font-weight: 300;
       outline: none;
@@ -1826,7 +1825,7 @@
 
     .form-group input::placeholder,
     .form-group textarea::placeholder {
-      color: rgba(250, 248, 244, 0.25);
+      color: var(--dck-text-subtle);
     }
 
     .contact-info {
@@ -1858,14 +1857,14 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 6px;
     }
 
     .contact-value {
       font-size: 14px;
-      color: rgba(250, 248, 244, 0.7);
+      color: var(--dck-text-muted);
       line-height: 1.6;
     }
 
@@ -1889,7 +1888,7 @@
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 2px;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -1898,7 +1897,7 @@
 
     .footer-desc {
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       line-height: 1.8;
       max-width: 300px;
     }
@@ -1907,7 +1906,7 @@
       font-size: 10px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 20px;
     }
@@ -1915,14 +1914,14 @@
     .footer-col a {
       display: block;
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       text-decoration: none;
       margin-bottom: 12px;
       transition: color 0.3s;
     }
 
     .footer-col a:hover {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .footer-bottom {
@@ -1932,7 +1931,7 @@
       flex-wrap: wrap;
       gap: 16px;
       font-size: 11px;
-      color: rgba(250, 248, 244, 0.25);
+      color: var(--dck-text-subtle);
     }
 
     /* ── CHATBOT ── */
@@ -2038,7 +2037,7 @@
       height: 32px;
       background: transparent;
       border: 1px solid var(--ligne);
-      color: rgba(250, 248, 244, 0.6);
+      color: var(--dck-text-muted);
       font-size: 24px;
       cursor: none;
       display: flex;
@@ -2051,7 +2050,7 @@
 
     .chatbot-close:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .chatbot-messages {
@@ -2101,7 +2100,7 @@
       border: 1px solid var(--ligne);
       padding: 10px 12px;
       color: var(--blanc);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-size: 13px;
       outline: none;
     }
@@ -2111,7 +2110,7 @@
     }
 
     .chatbot-input::placeholder {
-      color: rgba(250, 248, 244, 0.25);
+      color: var(--dck-text-subtle);
     }
 
     .chatbot-send {
@@ -2141,7 +2140,7 @@
       background: var(--gris2);
       border-top: 1px solid var(--ligne);
       font-size: 10px;
-      color: rgba(250, 248, 244, 0.3);
+      color: var(--dck-text-subtle);
       text-align: center;
       font-style: italic;
     }
@@ -2154,7 +2153,7 @@
     }
 
     .chatbot-message-content a {
-      color: #ffd000 !important;
+      color: var(--dck-accent-text) !important;
       text-decoration: underline;
     }
 
@@ -2163,7 +2162,7 @@
       height: 32px;
       background: transparent;
       border: 1px solid var(--ligne);
-      color: rgba(250, 248, 244, 0.6);
+      color: var(--dck-text-muted);
       font-size: 16px;
       cursor: pointer;
       display: flex;
@@ -2177,7 +2176,7 @@
 
     .chatbot-new:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .chat-header-actions {
@@ -2195,11 +2194,11 @@
     .chat-suggest button {
       background: transparent;
       border: 1px solid rgba(255, 215, 0, 0.35);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-size: 12px;
       padding: 8px 12px;
       cursor: pointer;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       transition: background 0.3s, color 0.3s;
     }
 
@@ -2218,12 +2217,12 @@
 
     .chat-card-title {
       font-weight: 700;
-      color: #ffffff;
+      color: var(--dck-text);
       margin-bottom: 4px;
     }
 
     .chat-card-price {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 10px;
     }
@@ -2238,12 +2237,12 @@
     .chat-card .chat-link-btn {
       background: transparent;
       border: 1px solid rgba(255, 215, 0, 0.4);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-size: 12px;
       font-weight: 600;
       padding: 8px 12px;
       cursor: pointer;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       text-decoration: none;
       display: inline-block;
     }
@@ -2262,7 +2261,7 @@
     .chat-card label {
       display: block;
       font-size: 11px;
-      color: rgba(250, 248, 244, 0.5);
+      color: var(--dck-text-muted);
       margin: 8px 0 4px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -2275,7 +2274,7 @@
       padding: 10px 12px;
       color: var(--blanc);
       font-size: 13px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       outline: none;
       box-sizing: border-box;
     }
@@ -2289,7 +2288,7 @@
     }
 
     .chat-card-error {
-      color: #E74C3C;
+      color: var(--dck-danger);
       font-size: 12px;
       margin-top: 8px;
     }
@@ -2305,7 +2304,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgb(255 255 255 / 0.9);
       backdrop-filter: blur(8px);
       z-index: 2000;
       display: none;
@@ -2358,7 +2357,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 8px;
     }
@@ -2376,7 +2375,7 @@
       height: 40px;
       background: transparent;
       border: 1px solid var(--ligne);
-      color: rgba(250, 248, 244, 0.6);
+      color: var(--dck-text-muted);
       font-size: 28px;
       cursor: none;
       display: flex;
@@ -2389,7 +2388,7 @@
 
     .modal-close:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .modal-steps {
@@ -2431,7 +2430,7 @@
       align-items: center;
       justify-content: center;
       font-size: 12px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       position: relative;
       z-index: 1;
       transition: all 0.4s;
@@ -2440,7 +2439,7 @@
 
     .step.active .step-dot {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       background: rgba(255, 215, 0, 0.08);
     }
 
@@ -2453,14 +2452,14 @@
     .step-label {
       font-size: 10px;
       letter-spacing: 1px;
-      color: rgba(250, 248, 244, 0.3);
+      color: var(--dck-text-subtle);
       margin-top: 8px;
       text-transform: uppercase;
       font-weight: 500;
     }
 
     .step.active .step-label {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .modal-body {
@@ -2486,19 +2485,19 @@
       font-weight: 600;
       cursor: none;
       transition: all 0.3s var(--transition);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       border: none;
     }
 
     .modal-btn-secondary {
       background: transparent;
       border: 1px solid var(--ligne);
-      color: rgba(250, 248, 244, 0.6);
+      color: var(--dck-text-muted);
     }
 
     .modal-btn-secondary:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .modal-btn-primary {
@@ -2650,7 +2649,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       font-weight: 700;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .app-dots {
@@ -2662,7 +2661,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: rgba(250, 248, 244, 0.15);
+      background: rgba(0, 0, 0, 0.08);
     }
 
     .app-dot:first-child {
@@ -2698,7 +2697,7 @@
 
     .app-metric {
       padding: 9px 11px;
-      background: rgba(10, 10, 10, 0.5);
+      background: rgb(255 255 255 / 0.5);
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
@@ -2708,13 +2707,13 @@
 
     .app-metric-label {
       font-size: 9px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
     }
 
     .app-metric-value {
       font-size: 11px;
       font-weight: 600;
-      color: var(--or-clair);
+      color: var(--dck-accent-text);
     }
 
     /* ── FLOWS LIST ── */
@@ -2762,7 +2761,7 @@
     }
 
     .flow-item-featured {
-      background: linear-gradient(135deg, rgba(255, 215, 0, 0.06) 0%, rgba(10, 10, 10, 0) 100%);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.06) 0%, rgb(255 255 255 / 0) 100%);
       border-color: rgba(255, 215, 0, 0.25);
     }
 
@@ -2791,7 +2790,7 @@
     }
 
     .flow-name span {
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -2800,13 +2799,13 @@
 
     .flow-desc {
       font-size: 12px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       line-height: 1.6;
     }
 
     .flow-arrow {
       font-size: 18px;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       opacity: 0.4;
       transition: opacity 0.3s, transform 0.3s var(--transition);
       flex-shrink: 0;
@@ -2849,13 +2848,13 @@
 
     .flow-btn-primary:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .flow-btn-secondary {
       background: rgba(255, 215, 0, 0.08);
       border: 1px solid rgba(255, 215, 0, 0.2);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .flow-btn-secondary:hover {
@@ -2888,7 +2887,7 @@
 
     .flow-feature {
       font-size: 13px;
-      color: rgba(250, 248, 244, 0.7);
+      color: var(--dck-text-muted);
       line-height: 1.5;
     }
 
@@ -2905,7 +2904,7 @@
 
     .experts .section-title em {
       font-style: italic;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 300;
     }
 
@@ -2917,7 +2916,7 @@
     .experts-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
+      gap: var(--dck-space-4);
       margin-top: 64px;
     }
 
@@ -2996,7 +2995,7 @@
       justify-content: center;
       font-size: 26px;
       font-weight: 700;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       letter-spacing: 1px;
     }
 
@@ -3012,7 +3011,7 @@
       font-size: 10px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 500;
       margin-bottom: 20px;
       display: block;
@@ -3021,7 +3020,7 @@
     .expert-bio {
       font-size: 13px;
       line-height: 1.75;
-      color: rgba(250, 248, 244, 0.45);
+      color: var(--dck-text-subtle);
       margin-bottom: 24px;
     }
 
@@ -3031,7 +3030,7 @@
       border: 1px solid var(--ligne);
       font-size: 10px;
       letter-spacing: 1.5px;
-      color: rgba(250, 248, 244, 0.4);
+      color: var(--dck-text-subtle);
       text-transform: uppercase;
       font-weight: 400;
       line-height: 1.4;
@@ -3046,14 +3045,14 @@
 
     .testimonials .section-title em {
       font-style: italic;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 300;
     }
 
     .testimonials-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
+      gap: var(--dck-space-4);
       margin-top: 64px;
     }
 
@@ -3078,7 +3077,7 @@
       font-size: 56px;
       font-weight: 700;
       line-height: 1;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -3093,7 +3092,7 @@
       font-size: 14px;
       line-height: 1.8;
       font-style: italic;
-      color: rgba(250, 248, 244, 0.7);
+      color: var(--dck-text-muted);
       font-weight: 300;
       margin-bottom: 32px;
       flex: 1;
@@ -3118,7 +3117,7 @@
       justify-content: center;
       font-size: 13px;
       font-weight: 700;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       letter-spacing: 0.5px;
       flex-shrink: 0;
     }
@@ -3132,7 +3131,7 @@
 
     .testimonial-company {
       font-size: 11px;
-      color: rgba(250, 248, 244, 0.35);
+      color: var(--dck-text-subtle);
       margin-top: 3px;
       line-height: 1.3;
     }
@@ -3142,7 +3141,7 @@
       font-size: 9px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       background: rgba(255, 215, 0, 0.05);
       border: 1px solid rgba(255, 215, 0, 0.15);
       padding: 5px 12px;
@@ -3170,7 +3169,7 @@
 
     .nav-burger:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     /* Drawer menu mobile */
@@ -3180,7 +3179,7 @@
       top: 64px;
       left: 0;
       right: 0;
-      background: rgba(10, 10, 10, 0.98);
+      background: rgb(255 255 255 / 0.98);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--ligne);
@@ -3195,7 +3194,7 @@
     }
 
     .nav-mobile-menu a {
-      color: rgba(250, 248, 244, 0.75);
+      color: var(--dck-text-soft);
       text-decoration: none;
       font-size: 15px;
       font-weight: 500;
@@ -3212,7 +3211,7 @@
     }
 
     .nav-mobile-menu a:hover {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .nav-mobile-cta {
@@ -3612,7 +3611,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 8px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        border-bottom: 1px solid var(--dck-line);
         font-size: 11px;
         text-align: right;
       }
@@ -3626,7 +3625,7 @@
         font-size: 9px;
         letter-spacing: 1px;
         text-transform: uppercase;
-        color: var(--or-base);
+        color: var(--dck-accent-text);
         font-weight: 600;
         text-align: left;
         padding-right: 12px;
@@ -3817,7 +3816,7 @@
   */
     .flow-arrow {
       font-size: 20px;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       opacity: 0.5;
       transition: opacity 0.3s, transform 0.3s var(--transition);
       flex-shrink: 0;
@@ -3886,7 +3885,7 @@
 
       .tarif-mobile-intro {
         margin: 0 0 18px;
-        color: rgba(250, 248, 244, 0.45);
+        color: var(--dck-text-subtle);
         font-size: 11px;
         line-height: 1.55;
       }
@@ -3905,7 +3904,7 @@
         top: 76px;
         z-index: 3;
         padding: 16px;
-        background: linear-gradient(135deg, rgba(38, 33, 11, 0.98), rgba(28, 28, 26, 0.98));
+        background: linear-gradient(135deg, rgba(38, 33, 11, 0.98), rgb(255 255 255 / 0.98));
         border: 1px solid rgba(255, 215, 0, 0.28);
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
       }
@@ -3913,7 +3912,7 @@
       .tarif-profile-index {
         display: block;
         margin-bottom: 6px;
-        color: var(--or-base);
+        color: var(--dck-accent-text);
         font-size: 10px;
         font-weight: 600;
         letter-spacing: 1.5px;
@@ -3929,7 +3928,7 @@
 
       .tarif-profile-ca {
         margin: 0;
-        color: rgba(250, 248, 244, 0.58);
+        color: var(--dck-text-muted);
         font-size: 13px;
       }
 
@@ -3983,7 +3982,7 @@
 
       .tarif-formule-eyebrow {
         margin-bottom: 10px;
-        color: var(--or-base);
+        color: var(--dck-accent-text);
         font-size: 10px;
         font-weight: 600;
         letter-spacing: 1.6px;
@@ -3998,20 +3997,20 @@
       }
 
       .tarif-formule-price {
-        color: rgba(250, 248, 244, 0.78);
+        color: var(--dck-text-soft);
         font-size: 20px;
         font-weight: 400;
         line-height: 1.35;
       }
 
       .tarif-formule.is-unavailable .tarif-formule-price {
-        color: rgba(250, 248, 244, 0.52);
+        color: var(--dck-text-muted);
         font-size: 15px;
       }
 
       .tarif-formule-description {
         margin: 12px 0 0;
-        color: rgba(250, 248, 244, 0.4);
+        color: var(--dck-text-subtle);
         font-size: 12px;
         line-height: 1.55;
       }
@@ -4059,7 +4058,7 @@
 
   .tarif-mobile-intro {
     margin: 0 0 18px;
-    color: rgba(250, 248, 244, 0.45);
+    color: var(--dck-text-subtle);
     font-size: 11px;
     line-height: 1.55;
   }
@@ -4078,7 +4077,7 @@
     top: 76px;
     z-index: 3;
     padding: 16px;
-    background: linear-gradient(135deg, rgba(38, 33, 11, 0.98), rgba(28, 28, 26, 0.98));
+    background: linear-gradient(135deg, rgba(38, 33, 11, 0.98), rgb(255 255 255 / 0.98));
     border: 1px solid rgba(255, 215, 0, 0.28);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
   }
@@ -4086,7 +4085,7 @@
   .tarif-profile-index {
     display: block;
     margin-bottom: 6px;
-    color: var(--or-base);
+    color: var(--dck-accent-text);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -4102,7 +4101,7 @@
 
   .tarif-profile-ca {
     margin: 0;
-    color: rgba(250, 248, 244, 0.58);
+    color: var(--dck-text-muted);
     font-size: 13px;
   }
 
@@ -4158,7 +4157,7 @@
 
   .tarif-formule-eyebrow {
     margin-bottom: 10px;
-    color: var(--or-base);
+    color: var(--dck-accent-text);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.6px;
@@ -4173,29 +4172,30 @@
   }
 
   .tarif-formule-price {
-    color: rgba(250, 248, 244, 0.78);
+    color: var(--dck-text-soft);
     font-size: 20px;
     font-weight: 400;
     line-height: 1.35;
   }
 
   .tarif-formule.is-unavailable .tarif-formule-price {
-    color: rgba(250, 248, 244, 0.52);
+    color: var(--dck-text-muted);
     font-size: 15px;
   }
 
   .tarif-formule-description {
     margin: 12px 0 0;
-    color: rgba(250, 248, 244, 0.4);
+    color: var(--dck-text-subtle);
     font-size: 12px;
     line-height: 1.55;
   }
 }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
 </head>
 
-<body class="dck-dark">
+<body>
   <!-- Sprite d'icônes SVG local : aucun émoji ni dépendance externe. -->
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
@@ -4225,7 +4225,7 @@
   <nav id="navbar">
     <div class="shell nav-shell">
     <a href="#" class="nav-logo">
-      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" class="nav-logo-mark" width="600" height="196">
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
@@ -4235,15 +4235,15 @@
         onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
         <a href="{{ url('/') }}#digital">Solutions digitales</a>
         <ul class="dropdown-menu"
-          style="display:none; position:absolute; top:100%; left:0; background:#111; padding:10px 0; border:1px solid #2a2a2a; border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
+          style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
           <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: #fff; font-size: 13px;">RH Flow</a></li>
+              style="text-transform: none; color: var(--dck-text); font-size: 13px;">RH Flow</a></li>
           <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: #fff; font-size: 13px;">Compta Flow</a></li>
+              style="text-transform: none; color: var(--dck-text); font-size: 13px;">Compta Flow</a></li>
           <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: #fff; font-size: 13px;">Sell Flow</a></li>
+              style="text-transform: none; color: var(--dck-text); font-size: 13px;">Sell Flow</a></li>
           <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital"
-              style="text-transform: none; color: #fff; font-size: 13px;">Legal Flow</a></li>
+              style="text-transform: none; color: var(--dck-text); font-size: 13px;">Legal Flow</a></li>
         </ul>
       </li>
       <li><a href="{{ route('services.formation') }}">Formation</a></li>
@@ -4278,7 +4278,7 @@
         <span class="hero-badge-text">Cabinet Agréé MBPE & FDFP — Côte d'Ivoire</span>
       </div>
       <h1 class="hero-title">
-        <span class="ht-line nowrap"><em class="ht-thin">Votre</em> <strong class="ht-gold">Cabinet</strong> <em class="ht-thin">de</em></span>
+        <span class="ht-line nowrap"><span class="dck-script ht-script">Votre</span> <strong class="dck-hl ht-gold">Cabinet</strong> <em class="ht-thin">de</em></span>
         <span class="ht-line nowrap"><strong class="ht-white">Gestion &amp;</strong> <em class="ht-thin">de</em></span>
         <span class="ht-line nowrap"><strong class="ht-white">Conseil</strong> <em class="ht-premium">Premium</em></span>
       </h1>
@@ -4502,7 +4502,7 @@
 
   <!-- Section Digital -->
 
-  <section class="digital" id="digital">
+  <section class="digital dck-band-dark" id="digital">
     <div class="digital-layout">
 
       <!-- Colonne gauche : Mockups d'applications -->
@@ -4523,15 +4523,15 @@
           </div>
           <div class="app-metric">
             <span class="app-metric-label">Paie du mois</span>
-            <span class="app-metric-value" style="color:#4CAF50"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> Validée</span>
+            <span class="app-metric-value" style="color:var(--dck-success)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> Validée</span>
           </div>
           <div class="app-metric">
             <span class="app-metric-label">Déclaration CNPS</span>
-            <span class="app-metric-value" style="color:#4CAF50"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> Envoyée</span>
+            <span class="app-metric-value" style="color:var(--dck-success)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> Envoyée</span>
           </div>
           <div class="app-metric" style="margin-top:8px">
             <span class="app-metric-label">Alertes sociales</span>
-            <span class="app-metric-value" style="color:var(--or-base)">0 en attente</span>
+            <span class="app-metric-value" style="color:var(--dck-accent-text)">0 en attente</span>
           </div>
         </div>
 
@@ -4559,7 +4559,7 @@
           </div>
           <div class="app-metric">
             <span class="app-metric-label">Marge nette</span>
-            <span class="app-metric-value" style="color:#4CAF50">+23.4%</span>
+            <span class="app-metric-value" style="color:var(--dck-success)">+23.4%</span>
           </div>
           <div class="app-metric">
             <span class="app-metric-label">TVA à déclarer</span>
@@ -4567,7 +4567,7 @@
           </div>
           <div class="app-metric">
             <span class="app-metric-label">Conformité OHADA</span>
-            <span class="app-metric-value" style="color:#4CAF50"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> 100%</span>
+            <span class="app-metric-value" style="color:var(--dck-success)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> 100%</span>
           </div>
         </div>
 
@@ -4594,7 +4594,7 @@
           </div>
           <div class="app-metric" style="margin-top:8px">
             <span class="app-metric-label">Taux de conversion</span>
-            <span class="app-metric-value" style="color:var(--or-base)">72%</span>
+            <span class="app-metric-value" style="color:var(--dck-accent-text)">72%</span>
           </div>
         </div>
 
@@ -4776,7 +4776,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer dck-band-dark">
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>
@@ -5893,12 +5893,12 @@ function initTarifMobileStory() {
 
       const inputStyle = `
     background:var(--noir);border:1px solid var(--ligne);padding:12px;
-    color:var(--blanc);font-family:'Montserrat',sans-serif;font-size:14px;
+    color:var(--blanc);font-family:var(--dck-font-body);font-size:14px;
     outline:none;width:100%;transition:border-color .3s;
   `;
       const labelStyle = `
     font-size:11px;letter-spacing:1px;text-transform:uppercase;
-    color:rgba(250,248,244,0.5);font-weight:500;margin-bottom:6px;display:block;
+    color:var(--dck-text-muted);font-weight:500;margin-bottom:6px;display:block;
   `;
 
       switch (currentModalStep) {
@@ -5906,14 +5906,14 @@ function initTarifMobileStory() {
           body.innerHTML = `
         <h4 style="font-size:18px;font-weight:600;margin-bottom:16px;">Offre sélectionnée</h4>
         <div style="background:rgba(255,215,0,0.05);border:1px solid var(--ligne);padding:24px;margin-bottom:24px;">
-          <div style="font-size:14px;color:var(--or-base);font-weight:600;margin-bottom:8px;">${currentOffreData.nom}</div>
-          <div style="font-size:13px;color:rgba(250,248,244,0.5);margin-bottom:16px;">${currentOffreData.tagline}</div>
-          <div style="font-size:28px;font-weight:700;background:var(--or-degrade);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+          <div style="font-size:14px;color:var(--dck-accent-text);font-weight:600;margin-bottom:8px;">${currentOffreData.nom}</div>
+          <div style="font-size:13px;color:var(--dck-text-muted);margin-bottom:16px;">${currentOffreData.tagline}</div>
+          <div style="font-size:28px;font-weight:700;background:var(--dck-accent-text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
             ${currentOffreData.prix > 0 ? currentOffreData.prix.toLocaleString('fr-FR') + ' FCFA' : 'Sur devis'}
-            ${currentOffreData.prix > 0 ? `<span style="font-size:12px;font-weight:400;color:rgba(250,248,244,0.4);margin-left:8px;">${currentOffreData.unite}</span>` : ''}
+            ${currentOffreData.prix > 0 ? `<span style="font-size:12px;font-weight:400;color:var(--dck-text-subtle);margin-left:8px;">${currentOffreData.unite}</span>` : ''}
           </div>
         </div>
-        <p style="font-size:14px;color:rgba(250,248,244,0.5);line-height:1.7;">
+        <p style="font-size:14px;color:var(--dck-text-muted);line-height:1.7;">
           Vous êtes sur le point de souscrire à cette offre. Remplissez les informations suivantes pour générer votre devis personnalisé.
         </p>`;
           footer.innerHTML = `
@@ -5975,32 +5975,32 @@ function initTarifMobileStory() {
           body.innerHTML = `
         <h4 style="font-size:18px;font-weight:600;margin-bottom:20px;">Récapitulatif</h4>
         <div style="background:var(--noir);border:1px solid var(--ligne);padding:24px;margin-bottom:24px;">
-          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--or-base);font-weight:600;margin-bottom:16px;">Détails du devis</div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dck-accent-text);font-weight:600;margin-bottom:16px;">Détails du devis</div>
           ${[
               ['Offre', currentOffreData.nom],
               ['Client', formData.nom],
               ['Entreprise', `${formData.entreprise} (${formData.forme})`],
             ].map(([k, v]) => `
-            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;">
-              <span style="color:rgba(250,248,244,0.6);">${k}</span>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--dck-line);font-size:13px;">
+              <span style="color:var(--dck-text-muted);">${k}</span>
               <span style="font-weight:600;">${v}</span>
             </div>`).join('')}
           ${currentOffreData.prix > 0 ? `
             <div style="display:flex;justify-content:space-between;padding:12px 0 8px;font-size:13px;margin-top:16px;">
-              <span style="color:rgba(250,248,244,0.6);">Montant HT</span>
+              <span style="color:var(--dck-text-muted);">Montant HT</span>
               <span style="font-weight:600;">${currentOffreData.prix.toLocaleString('fr-FR')} FCFA</span>
             </div>
-            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;">
-              <span style="color:rgba(250,248,244,0.6);">TVA 18%</span>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--dck-line);font-size:13px;">
+              <span style="color:var(--dck-text-muted);">TVA 18%</span>
               <span style="font-weight:600;">${tva.toLocaleString('fr-FR')} FCFA</span>
             </div>
             <div style="display:flex;justify-content:space-between;padding:12px 0 0;font-size:20px;font-weight:700;">
               <span>Total TTC</span>
-              <span style="background:var(--or-degrade);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${ttc.toLocaleString('fr-FR')} FCFA</span>
+              <span style="background:var(--dck-accent-text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${ttc.toLocaleString('fr-FR')} FCFA</span>
             </div>` : `
-            <div style="padding:12px 0;margin-top:16px;text-align:center;color:var(--or-base);font-weight:600;">Tarif sur devis personnalisé</div>`}
+            <div style="padding:12px 0;margin-top:16px;text-align:center;color:var(--dck-accent-text);font-weight:600;">Tarif sur devis personnalisé</div>`}
         </div>
-        <p style="font-size:12px;color:rgba(250,248,244,0.4);line-height:1.7;font-style:italic;">
+        <p style="font-size:12px;color:var(--dck-text-subtle);line-height:1.7;font-style:italic;">
           En validant ce devis, vous confirmez les informations fournies. Un membre de l'équipe DC-KNOWING vous contactera sous 24h.
         </p>`;
           footer.innerHTML = `
@@ -6190,7 +6190,7 @@ function initTarifMobileStory() {
 
       const inputStyle = `
     width:100%;background:var(--noir);border:1px solid var(--ligne);
-    padding:12px;color:var(--blanc);font-family:'Montserrat',sans-serif;
+    padding:12px;color:var(--blanc);font-family:var(--dck-font-body);
     font-size:14px;outline:none;margin-bottom:8px;transition:border-color .3s;
   `;
 
@@ -6199,8 +6199,8 @@ function initTarifMobileStory() {
       <!-- En-tête -->
       <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--ligne);">
         <div>
-          <div style="font-size:28px;font-weight:700;letter-spacing:2px;background:var(--or-degrade);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;display:inline-block;">DC-KNOWING</div>
-          <div style="font-size:12px;color:rgba(250,248,244,0.4);line-height:1.7;">
+          <div style="font-size:28px;font-weight:700;letter-spacing:2px;background:var(--dck-accent-text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;display:inline-block;">DC-KNOWING</div>
+          <div style="font-size:12px;color:var(--dck-text-subtle);line-height:1.7;">
             Riviera Bonoumin, Abidjan<br>
             support@dc-knowing.com<br>
             +225 07 67 13 19 93
@@ -6208,9 +6208,9 @@ function initTarifMobileStory() {
         </div>
         <div style="text-align:right;">
           <div style="font-size:24px;font-weight:700;margin-bottom:8px;">${devis.statut === 'signed' ? 'FACTURE' : 'DEVIS'}</div>
-          <div style="font-size:12px;color:rgba(250,248,244,0.5);">N° ${devis.id}</div>
-          <div style="font-size:12px;color:rgba(250,248,244,0.5);">Date : ${devis.date}</div>
-          <div style="font-size:12px;color:rgba(250,248,244,0.5);margin-bottom:12px;">Validité : 30 jours</div>
+          <div style="font-size:12px;color:var(--dck-text-muted);">N° ${devis.id}</div>
+          <div style="font-size:12px;color:var(--dck-text-muted);">Date : ${devis.date}</div>
+          <div style="font-size:12px;color:var(--dck-text-muted);margin-bottom:12px;">Validité : 30 jours</div>
           <div class="devis-status ${devis.statut}">${devis.statut === 'pending' ? 'En attente' : devis.statut === 'signed' ? 'Signé' : 'Annulé'}</div>
         </div>
       </div>
@@ -6218,16 +6218,16 @@ function initTarifMobileStory() {
       <!-- Émetteur / Client -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--ligne);">
         <div>
-          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,248,244,0.4);margin-bottom:8px;">Émetteur</div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dck-text-subtle);margin-bottom:8px;">Émetteur</div>
           <div style="font-size:16px;font-weight:600;margin-bottom:6px;">DC-KNOWING</div>
-          <div style="font-size:12px;color:rgba(250,248,244,0.5);line-height:1.6;">
+          <div style="font-size:12px;color:var(--dck-text-muted);line-height:1.6;">
             Cabinet agréé MBPE & FDFP<br>Riviera Bonoumin, Abidjan CI<br>support@dc-knowing.com
           </div>
         </div>
         <div>
-          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,248,244,0.4);margin-bottom:8px;">Client</div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dck-text-subtle);margin-bottom:8px;">Client</div>
           <div style="font-size:16px;font-weight:600;margin-bottom:6px;">${devis.client}</div>
-          <div style="font-size:12px;color:rgba(250,248,244,0.5);line-height:1.6;">
+          <div style="font-size:12px;color:var(--dck-text-muted);line-height:1.6;">
             ${devis.entreprise}<br>Forme : ${devis.forme}<br>${devis.email}<br>${devis.tel}
           </div>
         </div>
@@ -6240,15 +6240,15 @@ function initTarifMobileStory() {
             ${['Désignation', 'Qté', 'Prix HT', 'Total HT'].map((h, i) => `
               <th style="text-align:${i === 0 ? 'left' : i === 1 ? 'center' : 'right'};padding:12px 0;
                 font-size:11px;letter-spacing:1px;text-transform:uppercase;
-                color:rgba(250,248,244,0.5);font-weight:600;">${h}</th>`).join('')}
+                color:var(--dck-text-muted);font-weight:600;">${h}</th>`).join('')}
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <tr style="border-bottom:1px solid var(--dck-line);">
             <td style="padding:16px 0;">
               <div style="font-weight:600;margin-bottom:4px;">${devis.offre}</div>
-              <div style="font-size:11px;color:rgba(250,248,244,0.4);">${catLabel}</div>
-              ${devis.objet ? `<div style="font-size:11px;color:rgba(250,248,244,0.3);margin-top:4px;">${devis.objet}</div>` : ''}
+              <div style="font-size:11px;color:var(--dck-text-subtle);">${catLabel}</div>
+              ${devis.objet ? `<div style="font-size:11px;color:var(--dck-text-subtle);margin-top:4px;">${devis.objet}</div>` : ''}
             </td>
             <td style="text-align:center;padding:16px 0;">1</td>
             <td style="text-align:right;padding:16px 0;">${devis.montant > 0 ? devis.montant.toLocaleString('fr-FR') + ' FCFA' : 'Sur devis'}</td>
@@ -6265,18 +6265,18 @@ function initTarifMobileStory() {
             ['TVA 18%', tva.toLocaleString('fr-FR') + ' FCFA'],
           ].map(([k, v]) => `
             <div style="display:flex;justify-content:space-between;width:300px;font-size:13px;">
-              <span style="color:rgba(250,248,244,0.6);">${k}</span>
+              <span style="color:var(--dck-text-muted);">${k}</span>
               <span style="font-weight:600;">${v}</span>
             </div>`).join('')}
           <div style="display:flex;justify-content:space-between;width:300px;font-size:20px;font-weight:700;padding-top:8px;border-top:1px solid var(--ligne);">
             <span>Total TTC</span>
-            <span style="background:var(--or-degrade);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${ttc.toLocaleString('fr-FR')} FCFA</span>
+            <span style="background:var(--dck-accent-text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${ttc.toLocaleString('fr-FR')} FCFA</span>
           </div>
         </div>` : ''}
 
       <!-- Conditions -->
-      <div style="margin-top:32px;padding:16px;background:rgba(255,215,0,0.05);border:1px solid var(--ligne);font-size:11px;color:rgba(250,248,244,0.5);line-height:1.7;">
-        <strong style="color:var(--or-base);">Conditions :</strong>
+      <div style="margin-top:32px;padding:16px;background:rgba(255,215,0,0.05);border:1px solid var(--ligne);font-size:11px;color:var(--dck-text-muted);line-height:1.7;">
+        <strong style="color:var(--dck-accent-text);">Conditions :</strong>
         Règlement par virement bancaire ou Mobile Money (Orange / MTN / Wave) à réception du devis signé.
         Validité 30 jours. DC-KNOWING — Cabinet agréé MBPE & FDFP — Abidjan, Côte d'Ivoire.
       </div>
@@ -6284,15 +6284,15 @@ function initTarifMobileStory() {
       <!-- Signature -->
       ${canSign ? `
         <div style="margin-top:24px;padding:20px;background:var(--gris2);border:1px solid var(--ligne);">
-          <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--or-base);font-weight:600;margin-bottom:8px;">
+          <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dck-accent-text);font-weight:600;margin-bottom:8px;">
             Signature électronique du client
           </div>
-          <div style="font-size:11px;color:rgba(250,248,244,0.4);margin-bottom:12px;">
+          <div style="font-size:11px;color:var(--dck-text-subtle);margin-bottom:12px;">
             En signant, vous acceptez les conditions générales et validez la commande.
           </div>
           <input type="text" id="signatureInput" placeholder="Tapez votre nom complet pour signer..."
             style="${inputStyle}">
-          <div style="font-size:10px;color:rgba(250,248,244,0.3);font-style:italic;">
+          <div style="font-size:10px;color:var(--dck-text-subtle);font-style:italic;">
             Date : ${new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
           </div>
         </div>
@@ -7603,7 +7603,7 @@ function initTarifMobileStory() {
                             card.className = 'chat-card';
                             card.innerHTML =
                               '<div class="chat-card-title">Être rappelé par un expert ?</div>' +
-                              '<div style="font-size:12px;color:rgba(250,248,244,.55)">Laissez votre nom et votre numéro, on vous rappelle sous 24h.</div>' +
+                              '<div style="font-size:12px;color:var(--dck-text-muted)">Laissez votre nom et votre numéro, on vous rappelle sous 24h.</div>' +
                               '<label>Nom</label><input data-cb="nom" placeholder="Votre nom">' +
                               '<label>Téléphone</label><input data-cb="tel" placeholder="+225 ...">' +
                               '<div class="chat-card-error" hidden></div>' +

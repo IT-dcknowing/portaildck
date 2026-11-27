@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{{ asset('css/main.css') }}">
   <style>
@@ -24,14 +24,14 @@
     }
     .jur-hero h1 em {
       font-style: italic;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .jur-hero p {
       font-size: 15px;
-      color: rgba(250,248,244,0.5);
+      color: var(--dck-text-muted);
       max-width: 600px;
       margin: 0 auto;
       line-height: 1.7;
@@ -41,7 +41,7 @@
     .tiles-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
+      gap: var(--dck-space-4);
       max-width: 1100px;
       margin: 0 auto;
       padding: 0 24px 80px;
@@ -77,7 +77,7 @@
       font-size: 48px;
       margin-bottom: 20px;
       display: block;
-      color: #FFD700;
+      color: var(--dck-accent-text);
     }
     .tile-title {
       font-size: 20px;
@@ -87,7 +87,7 @@
     }
     .tile-subtitle {
       font-size: 13px;
-      color: rgba(250,248,244,0.4);
+      color: var(--dck-text-subtle);
       line-height: 1.6;
       max-width: 260px;
       margin: 0 auto 20px;
@@ -135,7 +135,7 @@
       padding: 10px 20px;
       font-size: 13px;
       font-weight: 600;
-      color: rgba(250,248,244,0.6);
+      color: var(--dck-text-muted);
       border: 1px solid var(--ligne);
       background: transparent;
       cursor: none;
@@ -144,7 +144,7 @@
     }
     .back-btn:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     .form-panel-header {
@@ -156,14 +156,14 @@
       margin-bottom: 8px;
     }
     .form-panel-header h2 span {
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .form-panel-header p {
       font-size: 14px;
-      color: rgba(250,248,244,0.45);
+      color: var(--dck-text-subtle);
       line-height: 1.6;
     }
 
@@ -183,7 +183,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 24px;
     }
@@ -195,7 +195,7 @@
       display: block;
       font-size: 12px;
       letter-spacing: 0.5px;
-      color: rgba(250,248,244,0.5);
+      color: var(--dck-text-muted);
       font-weight: 500;
       margin-bottom: 6px;
     }
@@ -207,7 +207,7 @@
       border: 1px solid var(--ligne);
       padding: 12px;
       color: var(--blanc);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-size: 14px;
       outline: none;
       transition: border-color 0.3s;
@@ -234,7 +234,7 @@
       padding: 14px;
       background: var(--or-degrade);
       color: #1A1000;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.5px;
@@ -258,7 +258,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 16px;
     }
@@ -272,7 +272,7 @@
       align-items: flex-start;
       gap: 10px;
       font-size: 13px;
-      color: rgba(250,248,244,0.55);
+      color: var(--dck-text-muted);
       line-height: 1.6;
       margin-bottom: 10px;
     }
@@ -295,7 +295,7 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 16px;
     }
@@ -303,7 +303,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      color: rgba(250,248,244,0.6);
+      color: var(--dck-text-muted);
       padding: 8px 0;
     }
     .price-row strong {
@@ -320,7 +320,7 @@
       border-top: 1px solid var(--ligne);
     }
     .price-total .amount {
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -334,6 +334,7 @@
       .field-row { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
 </head>
 <body>
 
@@ -346,18 +347,18 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" class="nav-logo-mark" width="600" height="196">
     </a>
     <ul class="nav-links">
-      <li><a href="{{ route('services.juridique') }}" style="color:var(--or-base);">Services</a></li>
+      <li><a href="{{ route('services.juridique') }}" style="color:var(--dck-accent-text);">Services</a></li>
       <li><a href="{{ url('/') }}#offres">Offres</a></li>
       <li class="nav-dropdown" style="position:relative;" onmouseenter="this.querySelector('.dropdown-menu').style.display='block'" onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
         <a href="{{ url('/') }}#digital">Solutions digitales</a>
-        <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:#111; padding:10px 0; border:1px solid #2a2a2a; border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">RH Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">Compta Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">Sell Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">Legal Flow</a></li>
+        <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">RH Flow</a></li>
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Compta Flow</a></li>
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Sell Flow</a></li>
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Legal Flow</a></li>
         </ul>
       </li>
       <li><a href="{{ route('services.formation') }}">Formation</a></li>
@@ -372,12 +373,12 @@
     <!-- Messages -->
     <div style="max-width: 800px; margin: 0 auto; padding: 0 24px;">
         @if(session('success'))
-            <div style="background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: #2ecc71; padding: 15px; margin-bottom: 20px; text-align: center;">
+            <div style="background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: var(--dck-success); padding: 15px; margin-bottom: 20px; text-align: center;">
                 {{ session('success') }}
             </div>
         @endif
         @if(session('error'))
-            <div style="background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #e74c3c; padding: 15px; margin-bottom: 20px; text-align: center;">
+            <div style="background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: var(--dck-danger); padding: 15px; margin-bottom: 20px; text-align: center;">
                 {{ session('error') }}
             </div>
         @endif
@@ -719,7 +720,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer dck-band-dark">
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>

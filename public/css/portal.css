@@ -1,0 +1,386 @@
+/* ==========================================================================
+   DC-KNOWING — HABILLAGE DU PORTAIL (charte v2 noir / blanc / jaune)
+   --------------------------------------------------------------------------
+   Chargé APRÈS les styles propres à chaque page : applique la charte aux
+   composants communs (en-tête, boutons, cartes, champs, titres, pied de
+   page) sans réécrire chaque page. Les couleurs viennent des tokens de
+   design-system.css ; ce fichier ne fait que la forme et la hiérarchie.
+   ========================================================================== */
+
+/* ── En-tête : verre blanc, filet gris ────────────────────────────────── */
+body #navbar {
+  background: rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--dck-line);
+}
+body #navbar .nav-links a,
+body #navbar .nav-link {
+  color: var(--dck-ink);
+  font-family: var(--dck-font-body);
+  font-weight: 600;
+}
+body #navbar .nav-links a:hover { color: var(--dck-ink); background: var(--dck-gold-light); }
+body .nav-logo-mark { border-radius: var(--dck-r-md); }
+
+/* ── Boutons d'action (jaune / texte noir) ───────────────────────────── */
+body .nav-cta,
+body .nav-mobile-cta,
+body .btn-primary,
+body .cta-primary,
+body .offre-cta,
+body .submit-btn,
+body .tile-cta,
+body .btn-submit,
+body .modal-btn-primary,
+body .flow-btn-highlight {
+  background: var(--dck-gold);
+  color: #000000;
+  border: 1px solid transparent;
+  border-radius: var(--dck-r-input);
+  font-family: var(--dck-font-body);
+  font-weight: 700;
+  filter: none;
+  box-shadow: none;
+}
+body .nav-cta:hover,
+body .nav-mobile-cta:hover,
+body .btn-primary:hover,
+body .cta-primary:hover,
+body .offre-cta:hover,
+body .submit-btn:hover,
+body .tile-cta:hover,
+body .btn-submit:hover,
+body .modal-btn-primary:hover,
+body .flow-btn-highlight:hover {
+  background: var(--dck-gold-hover);
+  color: #000000;
+  filter: none;
+  box-shadow: var(--dck-sh-sm);
+}
+
+/* Boutons de structure (noir / texte blanc) */
+body .btn-next,
+body .flow-btn-primary {
+  background: var(--dck-ink);
+  color: #FFFFFF;
+  border: 1px solid var(--dck-ink);
+  border-radius: var(--dck-r-input);
+  font-family: var(--dck-font-body);
+  font-weight: 700;
+}
+body .btn-next:hover,
+body .flow-btn-primary:hover { background: var(--dck-ink-soft); box-shadow: var(--dck-sh-sm); }
+
+/* Boutons secondaires (contour) */
+body .btn-secondary,
+body .cta-secondary,
+body .btn-prev,
+body .modal-btn-secondary {
+  background: #FFFFFF;
+  color: var(--dck-ink);
+  border: 1px solid var(--dck-line);
+  border-radius: var(--dck-r-input);
+  font-family: var(--dck-font-body);
+  font-weight: 700;
+}
+body .btn-secondary:hover,
+body .cta-secondary:hover,
+body .btn-prev:hover,
+body .modal-btn-secondary:hover {
+  background: var(--dck-gold-light);
+  border-color: var(--dck-ink);
+  color: var(--dck-ink);
+}
+
+/* ── Cartes : blanc, filet gris, ombre douce, rayon 24 ────────────────── */
+body .hero-card,
+body .offre-card,
+body .formule-card,
+body .service-card,
+body .benefit-card,
+body .trust-card,
+body .testimonial-card,
+body .session-card,
+body .capg-card,
+body .scard,
+body .tile,
+body .info-block,
+body .form-card,
+body .fm-form-card,
+body .form-section,
+body .grille-tarifaire,
+body .agrements,
+body .experts,
+body .devis-item,
+body .app-mockup,
+body .service-cga-card,
+body .flow-item,
+body .modal-container,
+body .chatbot-window {
+  border-radius: var(--dck-r-card);
+  border-color: var(--dck-line);
+  box-shadow: var(--dck-sh-sm);
+}
+body .modal-container,
+body .chatbot-window { box-shadow: var(--dck-sh-lg); overflow: hidden; }
+
+body .offre-card:hover,
+body .formule-card:hover,
+body .service-card:hover,
+body .benefit-card:hover,
+body .trust-card:hover,
+body .testimonial-card:hover,
+body .session-card:hover,
+body .scard:hover,
+body .tile:hover,
+body .service-cga-card:hover,
+body .flow-item:hover {
+  border-color: var(--dck-ink);
+  box-shadow: var(--dck-sh-lg);
+}
+
+/* Carte mise en avant (« Recommandé ») : filet noir + étiquette jaune */
+body .offre-card.recommended,
+body .formule-card.recommended { border: 2px solid var(--dck-ink); }
+
+/* Pastilles / étiquettes */
+body .chip,
+body .hero-chip,
+body .offre-badge,
+body .formule-badge,
+body .dossier-badge,
+body .fm-tag,
+body .testimonial-tag,
+body .offre-tab {
+  border-radius: var(--dck-r-full);
+}
+body .offre-tab.active { background: var(--dck-ink); color: #FFFFFF; border-color: var(--dck-ink); }
+
+/* Icônes encadrées */
+body [class*="-icon"]:not(svg):not(i) { border-radius: var(--dck-r-md); }
+
+/* ── Titres ───────────────────────────────────────────────────────────── */
+body .section-title,
+body .section-title-cga,
+body .fm-title,
+body .hero-title {
+  color: var(--dck-text);
+  font-family: var(--dck-font-display);
+  font-weight: 800;
+}
+
+/* Mot d'accent des titres : texte noir surligné de jaune (charte) */
+body .section-title em,
+body .section-title-cga em,
+body .fm-title em,
+body .page-title em,
+body [class*="title"] em {
+  font-style: normal;
+  color: var(--dck-text);
+  -webkit-text-fill-color: currentColor;
+  background: linear-gradient(transparent 58%, var(--dck-gold) 58%, var(--dck-gold) 90%, transparent 90%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  padding: 0 0.08em;
+}
+.dck-band-dark [class*="title"] em {
+  background: none;
+  color: var(--dck-gold);
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Sur-titres : micro-label noir, filet jaune */
+body .section-tag,
+body .section-tag-cga,
+body .hero-badge-text,
+body .tarif-formule-eyebrow {
+  color: var(--dck-text);
+  font-family: var(--dck-font-body);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+body .section-tag::before,
+body .section-tag-cga::before,
+body .hero-badge-line { background: var(--dck-gold); height: 3px; border-radius: 2px; }
+
+/* ── Hero de l'accueil ───────────────────────────────────────────────── */
+body .hero-title { font-weight: 800; letter-spacing: -0.03em; }
+body .hero-title .ht-script {
+  font-size: 1.15em;
+  line-height: 1;
+  vertical-align: -0.05em;
+}
+body .hero-title .ht-gold.dck-hl {
+  background: var(--dck-gold);
+  color: #000000;
+  -webkit-text-fill-color: #000000;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  border-radius: 10px;
+  padding: 0 0.18em;
+}
+body .hero-title .ht-thin {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--dck-text-muted);
+}
+body .hero-title .ht-premium {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--dck-text);
+  -webkit-text-fill-color: currentColor;
+  background: linear-gradient(transparent 60%, var(--dck-gold) 60%, var(--dck-gold) 90%, transparent 90%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+body .hero-subtitle { color: var(--dck-text-muted); }
+body .hero-stat-num,
+body .stat-num,
+body .stat-number { font-family: var(--dck-font-mono); color: var(--dck-text); -webkit-text-fill-color: currentColor; background: none; }
+
+/* Quadrillage du hero : on laisse parler le fond millimétré de la page */
+body .hero-grid { opacity: 0.35; }
+
+/* ── Champs de formulaire ────────────────────────────────────────────── */
+body .contact-form input,
+body .contact-form select,
+body .contact-form textarea,
+body .fg input,
+body .fg select,
+body .fg textarea,
+body .form-group input,
+body .form-group select,
+body .form-group textarea,
+body .field-group input,
+body .field-group select,
+body .field-group textarea,
+body .fm-form-card input,
+body .fm-form-card select,
+body .fm-form-card textarea,
+body .modal-body input,
+body .modal-body select,
+body .modal-body textarea {
+  background: #FFFFFF;
+  border: 1.5px solid var(--dck-line);
+  border-radius: var(--dck-r-input);
+  color: var(--dck-ink);
+  font-family: var(--dck-font-body);
+}
+body .contact-form :is(input, select, textarea):focus,
+body .fg :is(input, select, textarea):focus,
+body .form-group :is(input, select, textarea):focus,
+body .field-group :is(input, select, textarea):focus,
+body .fm-form-card :is(input, select, textarea):focus,
+body .modal-body :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--dck-ink);
+  box-shadow: var(--dck-focus);
+}
+body :is(input, textarea)::placeholder { color: var(--dck-text-subtle); }
+body label { color: var(--dck-text); }
+
+/* Étapes des formulaires multi-étapes (CGA) */
+body .progress-step.active .step-num,
+body .progress-step.done .step-num { background: var(--dck-gold); color: #000000; border-color: var(--dck-ink); }
+body .step-num { border-radius: var(--dck-r-full); }
+body .progress-fill { background: var(--dck-gold); }
+
+/* ── Notification (toast) & assistant ────────────────────────────────── */
+body .notification {
+  background: #FFFFFF;
+  border: 1px solid var(--dck-line);
+  border-radius: var(--dck-r-md);
+  box-shadow: var(--dck-sh-md);
+  color: var(--dck-ink);
+}
+body .chatbot-toggle,
+body .chat-fab { box-shadow: var(--dck-sh-md); }
+
+/* ── Bandeaux noirs (pied de page, La Suite Flow) ─────────────────────── */
+footer.dck-band-dark,
+section.dck-band-dark { background-color: #000000; background-image: none; }
+footer.dck-band-dark a { color: var(--dck-text-muted); }
+footer.dck-band-dark a:hover { color: var(--dck-gold); }
+footer.dck-band-dark .footer-logo { color: #FFFFFF; -webkit-text-fill-color: currentColor; background: none; }
+footer.dck-band-dark .footer-title { color: var(--dck-gold); }
+
+section.dck-band-dark .flow-item { background: #111111; border-color: rgba(255, 255, 255, 0.16); }
+section.dck-band-dark .flow-item:hover { border-color: var(--dck-gold); }
+
+/* ── Ajustements de l'accueil ────────────────────────────────────────── */
+body .hero-title .ht-thin { background: none; padding: 0; }
+body .agrements { border-radius: 0; box-shadow: none; border-left: 0; border-right: 0; }
+body .offres-grid { gap: var(--dck-space-4); }
+body .offre-card .offre-cta,
+body .formule-card .offre-cta { border-radius: var(--dck-r-input); }
+
+/* Écrans d'applications dans le bandeau noir : restent clairs (contraste) */
+section.dck-band-dark .app-mockup {
+  --dck-bg: #FFFFFF; --dck-surface: #FFFFFF; --dck-surface-subtle: #FAFAF7; --dck-track: #EDEDED;
+  --dck-text: #000000; --dck-text-soft: #262626; --dck-text-muted: #525252; --dck-text-subtle: #6B6B6B;
+  --dck-line: #E0E0E0; --dck-accent-text: #785C03;
+  --noir: var(--dck-bg); --blanc: var(--dck-text); --gris: var(--dck-surface); --gris2: var(--dck-surface-subtle);
+  --ligne: var(--dck-line);
+  background: #FFFFFF;
+  color: #000000;
+  border-color: transparent;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+}
+body #navbar.is-scrolled,
+body #navbar.scrolled { background: rgb(255 255 255 / 0.96); box-shadow: var(--dck-sh-md); }
+
+/* ── Logo : version noire sur fond clair (plus de pavé noir) ─────────── */
+body .nav-logo-mark {
+  height: 44px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  border-radius: 0;
+  background: none;
+}
+@media (max-width: 768px) {
+  body .nav-logo-mark { height: 34px; }
+}
+
+/* ── Curseur personnalisé : noir + anneau, jamais de mélange de couleurs
+   (le mode « difference » transformait le jaune en bleu sur fond blanc) ── */
+body .cursor,
+body .cursor-dot {
+  background: var(--dck-ink);
+  mix-blend-mode: normal;
+}
+body .cursor-ring {
+  border-color: rgba(0, 0, 0, 0.35);
+  mix-blend-mode: normal;
+}
+body .cursor-ring.hovered {
+  border-color: var(--dck-ink);
+  background: rgb(255 215 0 / 0.25);
+}
+
+/* ── Mot d'accent des grands titres (pages de services) ──────────────── */
+body h1 .gradient-text,
+body h1 em:not(.ht-thin),
+body h2 em:not(.ht-thin),
+body h2 .gradient-text,
+body .page-title .gradient-text {
+  font-style: normal;
+  color: var(--dck-text);
+  -webkit-text-fill-color: currentColor;
+  background: linear-gradient(transparent 58%, var(--dck-gold) 58%, var(--dck-gold) 90%, transparent 90%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  padding: 0 0.08em;
+}
+body .hero-title em.ht-thin { background: none; padding: 0; }
+
+/* ── Fenêtre de souscription ─────────────────────────────────────────── */
+body .modal-close { border-radius: var(--dck-r-md); border-color: var(--dck-line); }
+body .modal-close:hover { border-color: var(--dck-ink); background: var(--dck-gold-light); }
+body .step-dot { border-radius: var(--dck-r-full); }
+
+/* ── Mobile : gouttière de 16 px (charte) ─────────────────────────────── */
+@media (max-width: 640px) {
+  body .shell { width: calc(100% - 32px); }
+}

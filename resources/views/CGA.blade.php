@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 
@@ -25,7 +25,7 @@
       font-size: 10px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       margin-bottom: 16px;
     }
@@ -37,14 +37,14 @@
     }
     .section-title-cga em {
       font-style: italic;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .section-intro-cga {
       font-size: 15px;
-      color: rgba(250,248,244,0.5);
+      color: var(--dck-text-muted);
       max-width: 640px;
       line-height: 1.7;
     }
@@ -72,7 +72,7 @@
     .cga-hero-stat .stat-highlight {
       font-size: 28px;
       font-weight: 800;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -82,7 +82,7 @@
     .benefits-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
+      gap: var(--dck-space-4);
       margin-top: 40px;
     }
     .benefit-card {
@@ -107,7 +107,7 @@
     .benefit-number {
       font-size: 36px;
       font-weight: 800;
-      background: var(--or-degrade);
+      background: var(--dck-accent-text-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -121,7 +121,7 @@
     }
     .benefit-desc {
       font-size: 13px;
-      color: rgba(250,248,244,0.45);
+      color: var(--dck-text-subtle);
       line-height: 1.6;
     }
 
@@ -129,7 +129,7 @@
     .services-cga-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2px;
+      gap: var(--dck-space-4);
       margin-top: 40px;
     }
     .service-cga-card {
@@ -142,7 +142,7 @@
     .service-cga-icon {
       font-size: 32px;
       margin-bottom: 16px;
-      color: #FFD700;
+      color: var(--dck-accent-text);
     }
     .service-cga-name {
       font-size: 16px;
@@ -151,7 +151,7 @@
     }
     .service-cga-desc {
       font-size: 13px;
-      color: rgba(250,248,244,0.45);
+      color: var(--dck-text-subtle);
       line-height: 1.7;
     }
     .service-cga-list {
@@ -164,13 +164,13 @@
       align-items: flex-start;
       gap: 8px;
       font-size: 12px;
-      color: rgba(250,248,244,0.5);
+      color: var(--dck-text-muted);
       line-height: 1.5;
       padding: 4px 0;
     }
     .service-cga-list li::before {
       content: '→';
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -186,16 +186,16 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--or-base);
+      color: var(--dck-accent-text);
       font-weight: 600;
       padding: 14px 16px;
       border-bottom: 1px solid var(--ligne);
     }
     .dossier-table tbody td {
       font-size: 13px;
-      color: rgba(250,248,244,0.7);
+      color: var(--dck-text-muted);
       padding: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid var(--dck-line);
       vertical-align: top;
     }
     .dossier-table tbody tr:hover td {
@@ -212,7 +212,7 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       border: 1px solid rgba(255,215,0,0.2);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
 
     /* ── 5. FORMULAIRE MULTI-ÉTAPES ── */
@@ -243,7 +243,7 @@
       font-size: 12px;
       font-weight: 700;
       border: 2px solid var(--ligne);
-      color: rgba(250,248,244,0.3);
+      color: var(--dck-text-subtle);
       background: var(--noir);
       position: relative;
       z-index: 2;
@@ -263,13 +263,13 @@
       display: block;
       font-size: 10px;
       letter-spacing: 0.5px;
-      color: rgba(250,248,244,0.3);
+      color: var(--dck-text-subtle);
       margin-top: 6px;
       transition: color 0.3s;
     }
     .progress-step.active .step-label,
     .progress-step.done .step-label {
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
     .progress-line {
       position: absolute;
@@ -312,18 +312,18 @@
       font-size: 11px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: rgba(250,248,244,0.5);
+      color: var(--dck-text-muted);
       font-weight: 500;
       margin-bottom: 6px;
     }
-    .fg label .req { color: var(--or-base); }
+    .fg label .req { color: var(--dck-accent-text); }
     .fg input, .fg select, .fg textarea {
       width: 100%;
       background: var(--noir);
       border: 1px solid var(--ligne);
       padding: 12px;
       color: var(--blanc);
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-size: 14px;
       outline: none;
       transition: border-color 0.3s;
@@ -346,7 +346,7 @@
     }
     .btn-prev, .btn-next, .btn-submit {
       padding: 12px 28px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--dck-font-body);
       font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.5px;
@@ -356,11 +356,11 @@
     .btn-prev {
       background: transparent;
       border: 1px solid var(--ligne);
-      color: rgba(250,248,244,0.6);
+      color: var(--dck-text-muted);
     }
     .btn-prev:hover {
       border-color: var(--or-base);
-      color: var(--or-base);
+      color: var(--dck-accent-text);
     }
     .btn-next, .btn-submit {
       background: var(--or-degrade);
@@ -377,7 +377,7 @@
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
+      gap: var(--dck-space-4);
       margin-top: 40px;
     }
     .trust-card {
@@ -389,7 +389,7 @@
     .trust-icon {
       font-size: 36px;
       margin-bottom: 16px;
-      color: #FFD700;
+      color: var(--dck-accent-text);
     }
     .trust-title {
       font-size: 14px;
@@ -398,7 +398,7 @@
     }
     .trust-desc {
       font-size: 12px;
-      color: rgba(250,248,244,0.4);
+      color: var(--dck-text-subtle);
       line-height: 1.6;
     }
 
@@ -412,6 +412,7 @@
       .progress-step .step-label { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
 </head>
 <body>
 
@@ -424,18 +425,18 @@
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" class="nav-logo-mark" width="600" height="196">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
       <li><a href="{{ url('/') }}#offres">Offres</a></li>
       <li class="nav-dropdown" style="position:relative;" onmouseenter="this.querySelector('.dropdown-menu').style.display='block'" onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
         <a href="{{ url('/') }}#digital">Solutions digitales</a>
-        <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:#111; padding:10px 0; border:1px solid #2a2a2a; border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">RH Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">Compta Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">Sell Flow</a></li>
-          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: #fff; font-size: 13px;">Legal Flow</a></li>
+        <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">RH Flow</a></li>
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Compta Flow</a></li>
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Sell Flow</a></li>
+          <li style="padding: 5px 20px;"><a href="{{ url('/') }}#digital" style="text-transform: none; color: var(--dck-text); font-size: 13px;">Legal Flow</a></li>
         </ul>
       </li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
@@ -459,7 +460,7 @@
       </p>
       <div class="cga-hero-stat">
         <span class="stat-highlight">−40%</span>
-        <span style="color:rgba(250,248,244,0.7);font-size:14px;">d'économie potentielle<br>sur vos charges fiscales</span>
+        <span style="color:var(--dck-text-muted);font-size:14px;">d'économie potentielle<br>sur vos charges fiscales</span>
       </div>
     </div>
 
@@ -698,7 +699,7 @@
                 <input type="tel" name="tel_compta" placeholder="+225 XX XX XX XX XX">
               </div>
             </div>
-            <p style="font-size:12px;color:rgba(250,248,244,0.35);margin-top:8px;font-style:italic;">
+            <p style="font-size:12px;color:var(--dck-text-subtle);margin-top:8px;font-style:italic;">
               Si DC-KNOWING est votre expert-comptable, laissez ces champs vides.
             </p>
           </div>
@@ -798,7 +799,7 @@
           <!-- ÉTAPE 7 : Documents -->
           <div class="form-step" data-step="7">
             <h3>Documents à préparer</h3>
-            <p style="font-size:13px;color:rgba(250,248,244,0.5);line-height:1.7;margin-bottom:20px;">
+            <p style="font-size:13px;color:var(--dck-text-muted);line-height:1.7;margin-bottom:20px;">
               Pour finaliser votre adhésion, nous vous demanderons :
             </p>
             <ul class="service-cga-list" style="margin-bottom:20px;">
@@ -820,8 +821,8 @@
             <div id="recapContent" style="background:var(--noir);border:1px solid var(--ligne);padding:24px;margin-bottom:20px;">
               <!-- Rempli dynamiquement -->
             </div>
-            <p style="font-size:12px;color:rgba(250,248,244,0.4);line-height:1.7;font-style:italic;">
-              En validant, vous confirmez les informations fournies et acceptez d'être recontacté par DC-KNOWING pour finaliser votre adhésion au CGA. Cotisation annuelle à partir de <strong style="color:var(--or-base);">120 000 FCFA HT</strong>.
+            <p style="font-size:12px;color:var(--dck-text-subtle);line-height:1.7;font-style:italic;">
+              En validant, vous confirmez les informations fournies et acceptez d'être recontacté par DC-KNOWING pour finaliser votre adhésion au CGA. Cotisation annuelle à partir de <strong style="color:var(--dck-accent-text);">120 000 FCFA HT</strong>.
             </p>
           </div>
 
@@ -864,7 +865,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer dck-band-dark">
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>
@@ -986,8 +987,8 @@
       ['Effectif', fd.get('effectif') || '0'],
     ];
     document.getElementById('recapContent').innerHTML = fields.map(([k, v]) => `
-      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;">
-        <span style="color:rgba(250,248,244,0.5);">${k}</span>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--dck-line);font-size:13px;">
+        <span style="color:var(--dck-text-muted);">${k}</span>
         <span style="font-weight:600;">${v || '—'}</span>
       </div>
     `).join('');

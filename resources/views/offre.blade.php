@@ -41,13 +41,13 @@
         justify-content: center;
         font-size: 24px;
         margin-bottom: 30px;
-        color: var(--or-base);
+        color: var(--dck-accent-text);
     }
     .offre-title {
         font-size: 24px;
         font-weight: 600;
         margin-bottom: 10px;
-        background: var(--or-degrade);
+        background: var(--dck-accent-text-gradient);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -69,16 +69,16 @@
         align-items: flex-start;
         gap: 12px;
         font-size: 14px;
-        color: rgba(250, 248, 244, 0.6);
+        color: var(--dck-text-muted);
         margin-bottom: 12px;
     }
     .offre-feature-item .icon {
-        color: var(--or-base);
+        color: var(--dck-accent-text);
         margin-top: 4px;
     }
     .offre-adh-note {
         font-size: 11px;
-        color: rgba(250, 248, 244, 0.3);
+        color: var(--dck-text-subtle);
         font-style: italic;
         margin-top: auto;
         padding-top: 20px;
@@ -105,13 +105,13 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: rgba(250, 248, 244, 0.5);
+        color: var(--dck-text-muted);
         text-decoration: none;
         font-size: 14px;
         margin-bottom: 40px;
         transition: color 0.3s;
     }
-    .return-link:hover { color: var(--or-base); }
+    .return-link:hover { color: var(--dck-accent-text); }
 </style>
 
 <section class="offres-page-section py-20">
@@ -137,7 +137,7 @@
                 <div class="offre-badge">Offre 1</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calculator"></use></svg></div>
                 <h3 class="offre-title">TEE</h3>
-                <div class="offre-price">60.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(5.000 F/mois)</span></div>
+                <div class="offre-price">60.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(5.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
                     <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : CA ≤ 15 millions</span></li>
@@ -154,7 +154,7 @@
                 <div class="offre-badge">Offre 2</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-briefcase"></use></svg></div>
                 <h3 class="offre-title">TEE</h3>
-                <div class="offre-price">360.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(30.000 F/mois)</span></div>
+                <div class="offre-price">360.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(30.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
                     <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : 15M < CA ≤ 30 millions</span></li>
@@ -172,7 +172,7 @@
                 <div class="offre-badge">Offre 3</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg></div>
                 <h3 class="offre-title">TEE</h3>
-                <div class="offre-price">504.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(42.000 F/mois)</span></div>
+                <div class="offre-price">504.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(42.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
                     <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : 30M < CA ≤ 50 millions</span></li>
@@ -190,7 +190,7 @@
                 <div class="offre-badge">RME</div>
                 <div class="offre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg></div>
                 <h3 class="offre-title">Micro-Entreprise</h3>
-                <div class="offre-price">1.020.000 F / an <span style="font-size:12px; font-weight:400; color:rgba(255,255,255,0.4)">(85.000 F/mois)</span></div>
+                <div class="offre-price">1.020.000 F / an <span style="font-size:12px; font-weight:400; color:var(--dck-text-subtle)">(85.000 F/mois)</span></div>
                 
                 <ul class="offre-feature-list">
                     <li class="offre-feature-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg><span>Critère : CA > 50 millions</span></li>
@@ -208,42 +208,42 @@
 </section>
 
 <!-- MODAL FORMULAIRE -->
-<div id="offre-form-modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-[2000] p-4">
-    <div class="bg-gray-900 border border-yellow-500/30 rounded-lg p-8 w-full max-w-lg relative shadow-2xl">
-        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+<div id="offre-form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-[2000] p-4">
+    <div class="bg-white border border-[#E0E0E0] rounded-[14px] p-8 w-full max-w-lg relative shadow-2xl">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-neutral-600 hover:text-black transition">
             <svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
         </button>
-        <h2 class="text-2xl font-bold mb-6 text-white">Souscription : <span id="offre_title_display" class="text-yellow-500"></span></h2>
+        <h2 class="text-2xl font-bold mb-6 text-black">Souscription : <span id="offre_title_display" class="text-[#785C03]"></span></h2>
      <form id="offreForm" onsubmit="handleOffreSubmit(event)">
     @csrf
     <input type="hidden" name="offre" id="offre_type">
 
     <div class="mb-5">
-        <label class="block text-gray-400 text-sm font-medium mb-2 uppercase tracking-wider">Nom du contact *</label>
-        <input type="text" name="client" class="w-full bg-black/50 border border-yellow-500/20 rounded px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition" required>
+        <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Nom du contact *</label>
+        <input type="text" name="client" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
     <div class="mb-5">
-        <label class="block text-gray-400 text-sm font-medium mb-2 uppercase tracking-wider">Nom de l'entreprise *</label>
-        <input type="text" name="entreprise" class="w-full bg-black/50 border border-yellow-500/20 rounded px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition" required>
+        <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Nom de l'entreprise *</label>
+        <input type="text" name="entreprise" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
     <div class="mb-5">
-        <label class="block text-gray-400 text-sm font-medium mb-2 uppercase tracking-wider">Numéro SIRET / RCCM</label>
-        <input type="text" name="siret" class="w-full bg-black/50 border border-yellow-500/20 rounded px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition">
+        <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Numéro SIRET / RCCM</label>
+        <input type="text" name="siret" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition">
     </div>
 
     <div class="mb-6">
-        <label class="block text-gray-400 text-sm font-medium mb-2 uppercase tracking-wider">Email de contact *</label>
-        <input type="email" name="email" class="w-full bg-black/50 border border-yellow-500/20 rounded px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition" required>
+        <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Email de contact *</label>
+        <input type="email" name="email" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
     <div class="mb-6">
-        <label class="block text-gray-400 text-sm font-medium mb-2 uppercase tracking-wider">Téléphone *</label>
-        <input type="tel" name="tel" placeholder="+225 XX XX XX XX XX" class="w-full bg-black/50 border border-yellow-500/20 rounded px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition" required>
+        <label class="block text-neutral-600 text-sm font-medium mb-2 uppercase tracking-wider">Téléphone *</label>
+        <input type="tel" name="tel" placeholder="+225 XX XX XX XX XX" class="w-full bg-white border border-[#E0E0E0] rounded-[14px] px-4 py-3 text-black focus:outline-none focus:border-black transition" required>
     </div>
 
-    <button type="submit" id="offreSubmitBtn" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black py-4 px-6 rounded font-bold uppercase tracking-widest transition transform hover:-translate-y-1">Confirmer la demande</button>
+    <button type="submit" id="offreSubmitBtn" class="w-full bg-[#FFD700] hover:bg-[#F2C200] text-black py-4 px-6 rounded-[14px] font-bold uppercase tracking-widest transition transform hover:-translate-y-1">Confirmer la demande</button>
 </form>
     </div>
 </div>

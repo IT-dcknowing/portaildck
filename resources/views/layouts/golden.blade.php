@@ -7,12 +7,12 @@
   
   <!-- Tailwind CSS (nécessaire pour les sous-pages existantes) -->
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD700',secondary:'#C9970C',ink:'#0A0A0A',surface:'#1C1C1A'},fontFamily:{sans:['Montserrat','sans-serif']},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD700',secondary:'#785C03',ink:'#000000',surface:'#FFFFFF'},fontFamily:{sans:['"Plus Jakarta Sans"','sans-serif'],display:['Sora','sans-serif']},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
 
-  <!-- Google Fonts : Montserrat uniquement (100-900 + italiques) -->
+  <!-- Google Fonts : charte v2 (Sora, Plus Jakarta Sans, Caveat, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Design system unique : Noir & Or -->
   <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
@@ -20,8 +20,8 @@
   <style>
 /* ========================================
    DC-KNOWING — Styles Principaux
-   Or Métallique (Dégradé #7D4E00, #FFD700, #A06000)
-   Typographie : Montserrat exclusive
+   Charte v2 noir / blanc / jaune (design-system.css)
+   Typographie : Sora + Plus Jakarta Sans (design-system.css)
    ======================================== */
 
 /* Tokens : voir public/css/design-system.css */
@@ -41,7 +41,7 @@ html {
 body {
   background: var(--noir);
   color: var(--blanc);
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--dck-font-body);
   font-weight: 300;
   line-height: 1.6;
   min-height: 100vh;
@@ -95,7 +95,7 @@ body {
   left: 0;
   right: 0;
   height: 90px; /* Légère augmentation pour plus respirer */
-  background: rgba(10, 10, 10, 0.98);
+  background: rgb(255 255 255 / 0.98);
   backdrop-filter: blur(15px);
   border-bottom: 1px solid var(--ligne);
   padding: 0 40px;
@@ -128,7 +128,7 @@ body {
 }
 
 .nav-links a {
-  color: rgba(250, 248, 244, 0.7);
+  color: var(--dck-text-muted);
   text-decoration: none;
   font-size: 13px; /* Réduction légère */
   font-weight: 500;
@@ -139,7 +139,7 @@ body {
 }
 
 .nav-links a:hover {
-  color: var(--or-base);
+  color: var(--dck-accent-text);
 }
 
 .nav-cta {
@@ -170,7 +170,7 @@ body {
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--or-base);
+  color: var(--dck-accent-text);
   font-weight: 500;
   margin-bottom: 16px;
   display: flex;
@@ -194,7 +194,7 @@ body {
 
 .section-title em {
   font-style: italic;
-  background: var(--or-degrade);
+  background: var(--dck-accent-text-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -208,7 +208,7 @@ body {
 
 .section-intro {
   font-size: 16px;
-  color: rgba(250, 248, 244, 0.5);
+  color: var(--dck-text-muted);
   line-height: 1.8;
   max-width: 600px;
 }
@@ -234,7 +234,7 @@ body {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 2px;
-  background: var(--or-degrade);
+  background: var(--dck-accent-text-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -243,7 +243,7 @@ body {
 
 .footer-desc {
   font-size: 13px;
-  color: rgba(250, 248, 244, 0.4);
+  color: var(--dck-text-subtle);
   line-height: 1.8;
   max-width: 300px;
 }
@@ -252,7 +252,7 @@ body {
   font-size: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--or-base);
+  color: var(--dck-accent-text);
   font-weight: 600;
   margin-bottom: 20px;
 }
@@ -260,13 +260,13 @@ body {
 .footer-col a {
   display: block;
   font-size: 13px;
-  color: rgba(250, 248, 244, 0.4);
+  color: var(--dck-text-subtle);
   text-decoration: none;
   margin-bottom: 12px;
   transition: color 0.3s;
 }
 
-.footer-col a:hover { color: var(--or-base); }
+.footer-col a:hover { color: var(--dck-accent-text); }
 
 .footer-bottom {
   display: flex;
@@ -275,7 +275,7 @@ body {
   flex-wrap: wrap;
   gap: 16px;
   font-size: 11px;
-  color: rgba(250, 248, 244, 0.25);
+  color: var(--dck-text-subtle);
 }
 
 
@@ -351,8 +351,9 @@ html:not(.cursor-custom) .cursor,
 html:not(.cursor-custom) .cursor-ring { display: none !important; }
 </style>
   @yield('styles')
+  <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
 </head>
-<body class="dck-dark">
+<body>
   
   <!-- Curseur Custom -->
   <div class="cursor" id="cursor"></div>
@@ -363,7 +364,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
   <!-- Navigation -->
   <nav id="navbar">
     <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/logo-dc-knowing.jpeg') }}" alt="DC-KNOWING" class="nav-logo-mark">
+      <img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" class="nav-logo-mark" width="600" height="196">
     </a>
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
@@ -380,7 +381,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
   </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer dck-band-dark">
         <div class="footer-content">
         <div class="footer-col">
             <div class="footer-logo">DC-KNOWING</div>
@@ -405,8 +406,8 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
         </div>
         <div class="footer-col">
             <div class="footer-title">Contact & Légal</div>
-            <a href="#">Cocody Angré, Abidjan</a>
-            <a href="#">+225 07 00 00 00 00</a>
+            <a href="#">Riviera Bonoumin, Abidjan</a>
+            <a href="tel:+2250767131993">+225 07 67 13 19 93</a>
             <a href="#">contact@dc-knowing.com</a>
             <br>
             <a href="#">Mentions légales</a>

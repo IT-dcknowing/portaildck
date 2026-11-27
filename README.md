@@ -29,11 +29,22 @@ Côté navigateur, `public/js/forms.js` valide chaque étape, ramène à l'étap
 corriger et évite le double envoi ; `partials/form-feedback` affiche le
 résultat et restaure la saisie en cas d'erreur.
 
-## Design system
+## Design system (charte v2 — noir / blanc / jaune)
 
-`public/css/design-system.css` est la source unique des couleurs (noir & or),
-de la typographie (Montserrat) et des composants. Ne pas redéfinir `:root`
-dans les pages.
+Référence : *Design System JPO DC-KNOWING v2.0*.
+
+- `public/css/design-system.css` : tokens (fond blanc millimétré, encre `#000`,
+  jaune `#FFD700` pour l'action, or foncé `#785C03` pour le texte doré, Sora /
+  Plus Jakarta Sans / Caveat / JetBrains Mono, rayons 14/24, ombres) et
+  composants de la charte (`dck-btn`, `dck-card`, `dck-in`, `dck-bdg`,
+  `dck-ring`…). Les anciens noms (`--noir`, `--blanc`, `--gris`, `--ligne`,
+  `--or-*`) sont des alias définis par rôle : fond, texte, carte, filet.
+- `.dck-band-dark` : bandeau noir (pied de page, La Suite Flow) qui inverse
+  tous les tokens dans son périmètre.
+- `public/css/portal.css` : habillage des composants communs (en-tête,
+  boutons, cartes, champs, titres), chargé après les styles de chaque page.
+- Règles : jamais de jaune en texte sur fond blanc (or foncé ou surlignage),
+  jamais de bleu, un seul mot manuscrit (Caveat) à la fois.
 
 ## Mise en production
 

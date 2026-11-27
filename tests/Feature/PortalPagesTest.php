@@ -39,8 +39,15 @@ class PortalPagesTest extends TestCase
             str_contains($html, 'design-system.css') || str_contains($html, 'css/main.css'),
             "La page {$url} ne charge pas le design system."
         );
-        $this->assertStringNotContainsString('branding.css', $html);
-        $this->assertStringNotContainsString('Poppins', $html);
+        // Charte v2 : habillage commun, polices Sora / Plus Jakarta Sans, logo pour fond clair.
+        $this->assertStringContainsString('css/portal.css', $html);
+        $this->assertStringContainsString('family=Sora', $html);
+        $this->assertStringContainsString('Plus+Jakarta+Sans', $html);
+        $this->assertStringContainsString('logo-dc-knowing-noir.png', $html);
+        $this->assertStringContainsString('dck-band-dark', $html, 'Le pied de page doit être un bandeau noir.');
+        foreach (['branding.css', 'Poppins', 'Montserrat', '#1e3a8a', '07 00 00 00 00'] as $interdit) {
+            $this->assertStringNotContainsString($interdit, $html, "« {$interdit} » ne doit plus apparaître sur {$url}.");
+        }
     }
 
     public function test_les_anciennes_adresses_mortes_ne_repondent_plus(): void

@@ -2,7 +2,8 @@
    DC-KNOWING — Barre de navigation
    --------------------------------------------------------------------------
    Fichier référencé par les sous-pages mais absent du projet. Reprend le
-   comportement de la page d'accueil : opacité et ombre de la navbar au scroll.
+   comportement de la page d'accueil : ombre de la navbar au scroll.
+   Couleurs : voir #navbar dans portal.css (charte v2, verre blanc).
    ========================================================================== */
 (function (window, document) {
   'use strict';
@@ -12,13 +13,8 @@
     if (!navbar) return;
 
     function update() {
-      if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(10, 10, 10, 0.98)';
-        navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
-      } else {
-        navbar.style.background = 'rgba(10, 10, 10, 0.8)';
-        navbar.style.boxShadow = 'none';
-      }
+      // Le fond (verre blanc) vient du CSS ; on ajoute seulement l'ombre.
+      navbar.classList.toggle('is-scrolled', window.scrollY > 50);
     }
 
     window.addEventListener('scroll', update, { passive: true });

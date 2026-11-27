@@ -23,6 +23,6 @@ return [
     'reply_to' => env('DCK_REPLY_TO', 'infos@dc-knowing.com'),
 
     // Coordonnées affichées dans l'e-mail de confirmation envoyé au client.
-    'contact_phone' => env('DCK_CONTACT_PHONE', '+225 07 00 00 00 00'),
+    'contact_phone' => env('DCK_CONTACT_PHONE', '+225 07 67 13 19 93'),
     'contact_email' => env('DCK_CONTACT_EMAIL', 'infos@dc-knowing.com'),
 ];

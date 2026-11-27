@@ -1,419 +1,379 @@
 /* ==========================================================================
-   DC-KNOWING — DESIGN SYSTEM « NOIR & OR »
-   Source unique des couleurs, polices, espacements et composants du portail.
+   DC-KNOWING — DESIGN SYSTEM v2 « NOIR / BLANC / JAUNE »
+   Charte graphique : Design System JPO DC-KNOWING (v2.0).
 
    Règles :
-   - Une seule police : Montserrat (300 texte, 600 libellés, 800 titres,
-     200 italique pour les mots d'accent « Votre », « de », « Premium »).
-   - Fond toujours sombre. Pas de pages claires, pas de bleu.
-   - L'or est réservé aux accents : CTA, chiffres, filets, icônes, mots clés.
-   - Angles droits (rayon 0) : c'est la signature « cabinet premium ».
+   - Fond blanc pur avec quadrillage « papier millimétré » jaune pâle.
+   - Noir profond pour la structure et les titres ; Jaune/Or pour l'action.
+   - Le jaune n'est jamais une couleur de texte sur fond blanc (contraste
+     insuffisant) : on utilise alors l'or foncé #785C03 ou un surlignage jaune.
+   - Aucun bleu dans l'interface.
+   - Sora 800 (titres), Plus Jakarta Sans (texte), Caveat (accent manuscrit,
+     un mot à la fois), JetBrains Mono (chiffres, codes, horaires).
+   - Bandeaux noirs (pied de page, écosystème La Suite Flow) : classe
+     .dck-band-dark, qui inverse tous les tokens dans son périmètre.
 
-   Chargement : ce fichier est importé par main.css et lié directement par
-   la page d'accueil et les layouts. Les pages ne redéfinissent plus :root.
+   Ce fichier est importé par main.css et lié par l'accueil et le layout
+   golden. Les pages ne redéfinissent pas :root.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. TOKENS
+   1. TOKENS — fond clair (par défaut)
    -------------------------------------------------------------------------- */
 :root {
-  /* Surfaces (du plus profond au plus élevé) */
-  --dck-bg:            #0A0A0A;
-  --dck-surface:       #121211;
-  --dck-surface-1:     #1C1C1A;
-  --dck-surface-2:     #2A2A28;
-  --dck-overlay:       rgba(10, 10, 10, 0.92);
+  /* Fond millimétré */
+  --dck-bg:              #FFFFFF;
+  --dck-grid:            #F9F6E8;
+  --dck-grid-major:      #F3EED4;
+
+  /* Encre & surfaces */
+  --dck-ink:             #000000;
+  --dck-ink-soft:        #262626;
+  --dck-surface:         #FFFFFF;
+  --dck-surface-subtle:  #FAFAF7;
+  --dck-track:           #EDEDED;
+  --dck-glass:           rgba(255, 255, 255, 0.84);
+  --dck-overlay:         rgba(255, 255, 255, 0.92);
 
   /* Texte */
-  --dck-text:          #FAF8F4;
-  --dck-text-muted:    rgba(250, 248, 244, 0.62);
-  --dck-text-subtle:   rgba(250, 248, 244, 0.42);
-  --dck-on-gold:       #1A1000;
+  --dck-text:            #000000;
+  --dck-text-soft:       #262626;
+  --dck-text-muted:      #525252;
+  --dck-text-subtle:     #6B6B6B;
+  --dck-on-gold:         #000000;
+  --dck-on-ink:          #FFFFFF;
 
-  /* Or */
-  --dck-gold:          #FFD700;
-  --dck-gold-mid:      #C9970C;
-  --dck-gold-dark:     #B8860B;
-  --dck-gold-deep:     #7D4E00;
-  --dck-gold-gradient: linear-gradient(90deg, #B8860B 0%, #FFD700 60%, #C9970C 100%);
-  --dck-gold-tint:     rgba(255, 215, 0, 0.06);
-  --dck-gold-glow:     0 10px 30px rgba(255, 215, 0, 0.18);
+  /* Jaune / Or — action & urgence */
+  --dck-gold:            #FFD700;
+  --dck-gold-hover:      #F2C200;
+  --dck-gold-light:      #FEF9E7;
+  --dck-gold-dark:       #785C03;
+  --dck-gold-tint:       rgba(255, 215, 0, 0.12);
+  /* Or lisible en texte sur fond clair */
+  --dck-accent-text:     #785C03;
+  --dck-accent-text-gradient: linear-gradient(90deg, #785C03 0%, #9C7A06 100%);
 
-  /* Filets et bordures */
-  --dck-line:          rgba(255, 215, 0, 0.15);
-  --dck-line-strong:   rgba(255, 215, 0, 0.35);
-  --dck-line-neutral:  rgba(250, 248, 244, 0.10);
+  /* Lignes */
+  --dck-line:            #E0E0E0;
+  --dck-line-strong:     #000000;
+  --dck-line-neutral:    #E0E0E0;
 
-  /* États (jamais de bleu : l'état « en attente » est ambré) */
-  --dck-success:       #2ECC71;
-  --dck-danger:        #E74C3C;
-  --dck-warning:       #F0B429;
-  --dck-info:          #F0B429;
+  /* Sémantiques (jamais de bleu : « info » = encre) */
+  --dck-success:         #15803D;
+  --dck-success-bg:      #DCFCE7;
+  --dck-warning:         #92400E;
+  --dck-warning-bg:      #FEF3C7;
+  --dck-danger:          #DC2626;
+  --dck-danger-bg:       #FEE2E2;
+  --dck-info:            #000000;
 
   /* Typographie */
-  --dck-font:          'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --dck-fs-xs:         11px;
-  --dck-fs-sm:         13px;
-  --dck-fs-base:       15px;
-  --dck-fs-lg:         18px;
-  --dck-fs-xl:         clamp(22px, 2vw, 28px);
-  --dck-fs-2xl:        clamp(28px, 3vw, 42px);
-  --dck-fs-display:    clamp(40px, 4.4vw, 76px);
-  --dck-fw-light:      300;
-  --dck-fw-medium:     500;
-  --dck-fw-semibold:   600;
-  --dck-fw-bold:       800;
-  --dck-tracking-caps: 2px;
+  --dck-font-display:    "Sora", ui-sans-serif, system-ui, sans-serif;
+  --dck-font-body:       "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --dck-font-script:     "Caveat", cursive;
+  --dck-font-mono:       "JetBrains Mono", ui-monospace, monospace;
+  --dck-font:            var(--dck-font-body);
+  --dck-fs-dxl:          clamp(2.5rem, 6.5vw, 4.25rem);
+  --dck-fs-dl:           clamp(2rem, 4.5vw, 3rem);
+  --dck-fs-h1:           2.25rem;
+  --dck-fs-h2:           1.75rem;
+  --dck-fs-h3:           1.375rem;
+  --dck-fs-h4:           1.125rem;
+  --dck-fs-lead:         1.1875rem;
+  --dck-fs-body:         1rem;
+  --dck-fs-sm:           0.875rem;
+  --dck-fs-xs:           0.75rem;
+  --dck-fs-micro:        0.6875rem;
 
-  /* Espacements (base 4px) */
-  --dck-space-1: 4px;
-  --dck-space-2: 8px;
-  --dck-space-3: 12px;
-  --dck-space-4: 16px;
-  --dck-space-5: 24px;
-  --dck-space-6: 32px;
-  --dck-space-7: 48px;
-  --dck-space-8: 64px;
-  --dck-space-9: 96px;
+  /* Espacements (4 → 96px) */
+  --dck-space-1: 4px;  --dck-space-2: 8px;  --dck-space-3: 12px;
+  --dck-space-4: 16px; --dck-space-5: 24px; --dck-space-6: 32px;
+  --dck-space-7: 48px; --dck-space-8: 64px; --dck-space-9: 96px;
 
-  /* Formes et mouvement */
-  --dck-radius:        0;
-  --dck-radius-pill:   999px;
-  --dck-shadow:        0 20px 60px rgba(0, 0, 0, 0.45);
-  --dck-ease:          cubic-bezier(0.16, 1, 0.3, 1);
-  --dck-duration:      0.3s;
+  /* Rayons */
+  --dck-r-sm:    6px;
+  --dck-r-md:    12px;
+  --dck-r-lg:    20px;
+  --dck-r-xl:    28px;
+  --dck-r-full:  999px;
+  --dck-r-input: 14px;
+  --dck-r-card:  24px;
+  --dck-radius:  var(--dck-r-input);
 
-  /* ---- Alias historiques (ne pas utiliser dans le nouveau code) ---- */
-  --noir:       var(--dck-bg);
-  --blanc:      var(--dck-text);
-  --gris:       var(--dck-surface-1);
-  --gris2:      var(--dck-surface-2);
-  --or-base:    var(--dck-gold);
-  --or-clair:   var(--dck-gold);
-  --or-moyen:   var(--dck-gold-mid);
-  --or-fonce:   var(--dck-gold-deep);
-  --or-degrade: var(--dck-gold-gradient);
-  --gold:       var(--dck-gold-gradient);
-  --ligne:      var(--dck-line);
-  --vert:       var(--dck-success);
-  --rouge:      var(--dck-danger);
-  --bleu:       var(--dck-info);
-  --transition: var(--dck-ease);
+  /* Ombres & focus */
+  --dck-sh-sm:   0 2px 6px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --dck-sh-md:   0 12px 28px rgba(0, 0, 0, 0.08);
+  --dck-sh-lg:   0 24px 56px rgba(0, 0, 0, 0.14);
+  --dck-shadow:  var(--dck-sh-md);
+  --dck-focus:   0 0 0 3px #FFFFFF, 0 0 0 6px #000000;
 
-  /* Anciennes variables « Light Corporate » redirigées vers le sombre */
-  --jaune-base:       var(--dck-gold);
-  --jaune-clair:      var(--dck-gold);
-  --jaune-sombre:     var(--dck-gold-mid);
-  --jaune-degrade:    var(--dck-gold-gradient);
-  --fond:             var(--dck-bg);
-  --texte-principal:  var(--dck-text);
-  --gris-texte:       var(--dck-text-muted);
-  --gris-tres-clair:  var(--dck-surface);
-  --gris-clair:       var(--dck-line-neutral);
-  --gris-moyen:       var(--dck-text-subtle);
-  --ombre-douce:      var(--dck-shadow);
+  /* Mouvement & cibles */
+  --dck-ease:     cubic-bezier(0.16, 1, 0.3, 1);
+  --dck-t:        220ms ease;
+  --dck-duration: 220ms;
+  --dck-tap:      44px;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* --------------------------------------------------------------------------
-   2. BASE
+   2. BANDEAU NOIR — mêmes noms de tokens, valeurs inversées
+   (pied de page, écosystème La Suite Flow, cartes sombres)
+   -------------------------------------------------------------------------- */
+.dck-band-dark {
+  --dck-bg:              #000000;
+  --dck-surface:         #111111;
+  --dck-surface-subtle:  #1A1A1A;
+  --dck-track:           #262626;
+  --dck-glass:           rgba(17, 17, 17, 0.84);
+  --dck-overlay:         rgba(0, 0, 0, 0.92);
+  --dck-text:            #FFFFFF;
+  --dck-text-soft:       #E5E5E5;
+  --dck-text-muted:      #D4D4D4;
+  --dck-text-subtle:     #A3A3A3;
+  --dck-line:            rgba(255, 255, 255, 0.16);
+  --dck-line-strong:     #FFFFFF;
+  --dck-line-neutral:    rgba(255, 255, 255, 0.16);
+  --dck-accent-text:     #FFD700;
+  --dck-accent-text-gradient: linear-gradient(90deg, #FFD700, #FFD700);
+  --dck-gold-tint:       rgba(255, 215, 0, 0.10);
+  --dck-info:            #FFFFFF;
+  --dck-focus:           0 0 0 3px #000000, 0 0 0 6px #FFD700;
+  color-scheme: dark;
+  background-color: var(--dck-bg);
+  color: var(--dck-text);
+}
+
+/* --------------------------------------------------------------------------
+   3. ALIAS HISTORIQUES — noms utilisés par les pages, définis par RÔLE.
+   Redéclarés sur .dck-band-dark pour suivre l'inversion.
+   -------------------------------------------------------------------------- */
+:root,
+.dck-band-dark {
+  --noir:       var(--dck-bg);             /* fond de page             */
+  --blanc:      var(--dck-text);           /* texte principal          */
+  --gris:       var(--dck-surface);        /* fond de carte            */
+  --gris2:      var(--dck-surface-subtle); /* fond de carte secondaire */
+  --or-base:    var(--dck-gold);           /* accent (bordure, puce)   */
+  --or-clair:   var(--dck-gold);
+  --or-moyen:   var(--dck-gold-hover);
+  --or-fonce:   var(--dck-gold-dark);
+  --or-degrade: var(--dck-gold);           /* fond des boutons d'action */
+  --gold:       var(--dck-gold);
+  --ligne:      var(--dck-line);
+  --vert:       var(--dck-success);
+  --rouge:      var(--dck-danger);
+  --bleu:       var(--dck-warning);
+  --transition: var(--dck-ease);
+  --dck-gold-gradient: var(--dck-gold);
+}
+
+/* --------------------------------------------------------------------------
+   4. BASE & FOND MILLIMÉTRÉ
    -------------------------------------------------------------------------- */
 html { -webkit-text-size-adjust: 100%; }
 
 body {
   background-color: var(--dck-bg);
+  background-image:
+    linear-gradient(to right, var(--dck-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dck-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--dck-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dck-grid) 1px, transparent 1px),
+    linear-gradient(125deg, #FFF6C9 0%, #FFFDF0 28%, #FFFFFF 55%);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 100% 100%;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px, 0 0;
+  background-attachment: scroll, scroll, scroll, scroll, fixed;
   color: var(--dck-text);
-  font-family: var(--dck-font);
-  font-weight: var(--dck-fw-light);
+  font-family: var(--dck-font-body);
+  font-weight: 400;
 }
+
+/* Titres : Sora noir massif */
+h1, h2, h3, h4,
+[class*="title"],
+[class*="-titre"],
+.logo,
+.footer-logo {
+  font-family: var(--dck-font-display);
+  letter-spacing: -0.025em;
+}
+
+code, kbd, samp, .dck-mono { font-family: var(--dck-font-mono); }
 
 ::selection { background: var(--dck-gold); color: var(--dck-on-gold); }
 
 :focus-visible {
-  outline: 2px solid var(--dck-gold);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: var(--dck-focus);
 }
 
-* { scrollbar-color: var(--dck-surface-2) var(--dck-bg); }
+* { scrollbar-color: #C9C9C9 transparent; }
 
 /* --------------------------------------------------------------------------
-   3. TYPOGRAPHIE
+   5. TYPOGRAPHIE — utilitaires de la charte
    -------------------------------------------------------------------------- */
+.dck-micro,
 .dck-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dck-space-3);
-  font-size: var(--dck-fs-sm);
-  font-weight: var(--dck-fw-semibold);
-  letter-spacing: var(--dck-tracking-caps);
+  font-family: var(--dck-font-body);
+  font-size: var(--dck-fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--dck-gold);
-}
-.dck-eyebrow::before {
-  content: "";
-  width: 40px;
-  height: 1px;
-  background: var(--dck-gold-gradient);
-}
-
-.dck-display {
-  font-size: var(--dck-fs-display);
-  font-weight: var(--dck-fw-bold);
-  line-height: 1.06;
   color: var(--dck-text);
 }
-.dck-display em,
-.dck-accent-light {
-  font-style: italic;
-  font-weight: 200;
-  color: var(--dck-text-muted);
+
+/* Mot manuscrit (« Votre », « Journées »…) — un seul mot à la fois */
+.dck-script {
+  font-family: var(--dck-font-script);
+  font-weight: 700;
+  font-size: 1.25em;
+  font-style: normal;
+  display: inline-block;
+  transform: rotate(-2deg);
+  margin-right: 0.15em;
+  color: var(--dck-text);
+  letter-spacing: 0;
 }
 
-.gradient-text,
-.dck-gold-text {
-  background: var(--dck-gold-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+/* Surlignage jaune (« OUVERTES », « DC-KNOWING ») */
+.dck-hl {
+  display: inline-block;
+  background: var(--dck-gold);
+  color: var(--dck-on-gold);
+  padding: 0 0.22em;
+  border-radius: 8px;
+  font-style: normal;
+  -webkit-text-fill-color: currentColor;
+}
+
+.dck-gold-text,
+.gradient-text {
+  color: var(--dck-accent-text);
+  -webkit-text-fill-color: currentColor;
+  background: none;
 }
 
 .highlight-block {
-  background: var(--dck-gold-tint);
-  border-left: 2px solid var(--dck-gold);
-  color: var(--dck-gold);
-  padding: 0.2em 0.6em;
   display: inline-block;
+  background: var(--dck-gold);
+  color: var(--dck-on-gold);
+  padding: 0.2em 0.6em;
+  border-radius: var(--dck-r-sm);
   font-weight: 700;
   line-height: 1.4;
 }
 
 /* --------------------------------------------------------------------------
-   4. COMPOSANTS
+   6. COMPOSANTS DE LA CHARTE
    -------------------------------------------------------------------------- */
 
-/* Boutons */
-.dck-btn,
-.btn-primary,
-.btn-secondary {
+/* Boutons : primary = noir, accent = jaune, ghost = contour, light = sur noir */
+.dck-btn {
+  --h: var(--dck-tap);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--dck-space-2);
-  padding: 14px 28px;
-  border-radius: var(--dck-radius);
-  font-family: var(--dck-font);
-  font-size: var(--dck-fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  min-height: var(--h);
+  padding: 0 var(--dck-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--dck-r-input);
+  font: 700 var(--dck-fs-sm) var(--dck-font-body);
   text-decoration: none;
   cursor: pointer;
-  transition: filter var(--dck-duration), transform var(--dck-duration) var(--dck-ease),
-              border-color var(--dck-duration), color var(--dck-duration), background var(--dck-duration);
+  transition: background var(--dck-t), transform var(--dck-t), box-shadow var(--dck-t),
+              color var(--dck-t), border-color var(--dck-t);
 }
+.dck-btn--sm { --h: 36px; padding: 0 var(--dck-space-4); font-size: var(--dck-fs-xs); }
+.dck-btn--lg { --h: 52px; font-size: var(--dck-fs-body); }
+.dck-btn--block { display: flex; width: 100%; }
+.dck-btn:active { transform: scale(0.97); }
+.dck-btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-.dck-btn--gold,
-.btn-primary {
-  background: var(--dck-gold-gradient);
-  color: var(--dck-on-gold);
-  border: none;
-}
-.dck-btn--gold:hover,
-.btn-primary:hover {
-  filter: brightness(1.12);
-  transform: translateY(-2px);
-  box-shadow: var(--dck-gold-glow);
-}
+.dck-btn--primary { background: var(--dck-ink); color: #FFFFFF; }
+.dck-btn--primary:hover { background: var(--dck-ink-soft); box-shadow: var(--dck-sh-sm); }
 
-.dck-btn--ghost,
-.btn-secondary {
-  background: transparent;
-  color: var(--dck-text);
-  border: 1px solid var(--dck-line-neutral);
-}
-.dck-btn--ghost:hover,
-.btn-secondary:hover {
-  border-color: var(--dck-gold);
-  color: var(--dck-gold);
-  transform: translateY(-2px);
-}
+.dck-btn--accent { background: var(--dck-gold); color: #000000; }
+.dck-btn--accent:hover { background: var(--dck-gold-hover); box-shadow: var(--dck-sh-sm); }
+
+.dck-btn--ghost { background: #FFFFFF; border-color: var(--dck-line); color: var(--dck-ink); }
+.dck-btn--ghost:hover { background: var(--dck-gold-light); border-color: var(--dck-ink); }
+
+.dck-btn--light { background: transparent; border-color: rgba(255, 255, 255, 0.45); color: #FFFFFF; }
+.dck-btn--light:hover { background: rgba(255, 255, 255, 0.14); border-color: #FFFFFF; }
 
 /* Cartes */
-.dck-card,
-.service-card {
-  background: var(--dck-surface-1);
-  border: 1px solid var(--dck-line);
-  border-radius: var(--dck-radius);
-  padding: var(--dck-space-5);
-  color: var(--dck-text);
-  position: relative;
-  transition: border-color var(--dck-duration), transform var(--dck-duration) var(--dck-ease);
-}
-.dck-card:hover,
-.service-card:hover {
-  border-color: var(--dck-line-strong);
-  transform: translateY(-4px);
-}
-
-/* Pastilles / étiquettes (OHADA, DGI, CGA…) */
-.dck-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 12px;
-  border: 1px solid var(--dck-line-neutral);
-  font-size: var(--dck-fs-xs);
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--dck-text);
-}
-
-/* Icône encadrée or */
-.dck-icon-box,
-.icon-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--dck-gold);
-  background: var(--dck-gold-tint);
-  border-radius: var(--dck-radius);
-  color: var(--dck-gold);
-  transition: background var(--dck-duration), color var(--dck-duration);
-}
-.dck-icon-box:hover,
-.icon-box:hover {
-  background: var(--dck-gold);
-  color: var(--dck-on-gold);
-}
-.contact-icons { display: flex; gap: var(--dck-space-3); margin-top: var(--dck-space-4); }
-
-/* Barre de progression (« Conformité administrative 98 % ») */
-.dck-progress {
-  height: 4px;
-  background: var(--dck-surface-2);
-  overflow: hidden;
-}
-.dck-progress > span {
-  display: block;
-  height: 100%;
-  background: var(--dck-gold-gradient);
-}
-
-/* Listes à puces or */
-ul.service-list {
-  list-style: none;
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--dck-line-strong);
-}
-ul.service-list li {
-  position: relative;
-  margin-bottom: 0.8rem;
-  font-size: 14px;
-  color: var(--dck-text-muted);
-}
-ul.service-list li::before {
-  content: "";
-  position: absolute;
-  left: -1rem;
-  top: 0.6em;
-  width: 5px;
-  height: 5px;
-  background: var(--dck-gold);
-}
-
-/* Formulaires : sombres partout */
-.dck-input,
-.dck-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-.dck-dark select,
-.dck-dark textarea {
+.dck-card {
   background: var(--dck-surface);
-  border: 1px solid var(--dck-line-neutral);
-  color: var(--dck-text);
-  border-radius: var(--dck-radius);
-  font-family: var(--dck-font);
+  border: 1px solid var(--dck-line);
+  border-radius: var(--dck-r-card);
+  box-shadow: var(--dck-sh-sm);
+  padding: var(--dck-space-5);
+  transition: transform var(--dck-t), box-shadow var(--dck-t), border-color var(--dck-t);
 }
-.dck-input:focus,
-.dck-dark input:focus,
-.dck-dark select:focus,
-.dck-dark textarea:focus {
-  outline: none;
-  border-color: var(--dck-gold);
-  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.12);
+.dck-card--glass { background: var(--dck-glass); backdrop-filter: blur(14px); box-shadow: var(--dck-sh-md); }
+.dck-card--hover:hover { transform: translateY(-4px); box-shadow: var(--dck-sh-lg); border-color: var(--dck-ink); }
+
+/* Champs */
+.dck-in {
+  width: 100%;
+  min-height: var(--dck-tap);
+  padding: 0 var(--dck-space-4);
+  background: #FFFFFF;
+  border: 1.5px solid var(--dck-line);
+  border-radius: var(--dck-r-input);
+  font: 400 var(--dck-fs-sm) var(--dck-font-body);
+  color: var(--dck-ink);
+  transition: var(--dck-t);
 }
-.dck-dark input::placeholder,
-.dck-dark textarea::placeholder { color: var(--dck-text-subtle); opacity: 1; }
-.dck-dark input[type="checkbox"],
-.dck-dark input[type="radio"] { accent-color: var(--dck-gold); }
+textarea.dck-in { padding: var(--dck-space-3) var(--dck-space-4); min-height: 96px; }
+.dck-in::placeholder { color: var(--dck-text-muted); }
+.dck-in:focus { outline: none; border-color: var(--dck-ink); box-shadow: var(--dck-focus); }
+
+/* Badges & pastilles La Suite Flow */
+.dck-bdg {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px var(--dck-space-3);
+  border-radius: var(--dck-r-full);
+  font-size: var(--dck-fs-xs); font-weight: 700;
+  background: var(--dck-line); color: var(--dck-ink);
+}
+.dck-bdg--dark   { background: var(--dck-ink); color: #FFFFFF; }
+.dck-bdg--accent { background: var(--dck-gold); color: var(--dck-ink); }
+.dck-bdg--ok     { background: var(--dck-success-bg); color: var(--dck-success); }
+.dck-bdg--warn   { background: var(--dck-warning-bg); color: var(--dck-warning); }
+.dck-bdg--bad    { background: var(--dck-danger-bg); color: var(--dck-danger); }
+
+.dck-app-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: var(--dck-r-md);
+  font: 700 var(--dck-fs-xs) var(--dck-font-display);
+  letter-spacing: 0.02em; border: 1px solid transparent;
+}
+.dck-app-pill--sell   { background: #000000; color: #FFFFFF; }
+.dck-app-pill--rh     { background: var(--dck-gold); color: #000000; border-color: #000000; }
+.dck-app-pill--compta { background: #FFFFFF; color: #000000; border-color: #000000; }
+.dck-app-pill--legal  { background: var(--dck-ink-soft); color: #FFFFFF; }
+.dck-app-pill--task   { background: #000000; color: var(--dck-gold); }
+
+/* Score ring (conformité = noir, performance = jaune) */
+.dck-ring {
+  --sz: 96px; --c: var(--dck-ink); --track: var(--dck-track); --p: 0;
+  width: var(--sz); height: var(--sz); border-radius: 50%;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--track) 0);
+  display: grid; place-items: center; position: relative; flex: none;
+}
+.dck-ring::before { content: ""; position: absolute; inset: calc(var(--sz) * 0.13); background: var(--dck-surface); border-radius: 50%; }
+.dck-ring b { position: relative; font: 700 calc(var(--sz) * 0.3)/1 var(--dck-font-mono); color: var(--dck-text); }
+.dck-ring--gold { --c: var(--dck-gold); --track: var(--dck-gold-light); }
+
+/* Barre de progression */
+.dck-progress { height: 6px; background: var(--dck-track); border-radius: var(--dck-r-full); overflow: hidden; }
+.dck-progress > span { display: block; height: 100%; background: var(--dck-gold); border-radius: inherit; }
 
 /* --------------------------------------------------------------------------
-   5. PONT TAILWIND
-   Les pages qui utilisent encore des classes Tailwind claires (bg-white,
-   text-gray-900, bleu…) sont repeintes en noir & or. Actif uniquement sous
-   <body class="dck-dark">. Double classe = plus spécifique que Tailwind CDN.
-   -------------------------------------------------------------------------- */
-.dck-dark .bg-white,
-.dck-dark .bg-gray-50,
-.dck-dark .bg-gray-100,
-.dck-dark .bg-slate-50,
-.dck-dark .bg-slate-100 { background-color: var(--dck-surface-1) !important; }
-
-.dck-dark .bg-gray-200,
-.dck-dark .bg-gray-800,
-.dck-dark .bg-gray-900 { background-color: var(--dck-surface-2) !important; }
-
-.dck-dark .bg-blue-50,
-.dck-dark .bg-blue-100,
-.dck-dark .bg-indigo-50,
-.dck-dark .bg-indigo-100,
-.dck-dark .bg-primary\/10 { background-color: var(--dck-gold-tint) !important; }
-
-.dck-dark .bg-primary,
-.dck-dark .bg-blue-500,
-.dck-dark .bg-blue-600,
-.dck-dark .bg-blue-700,
-.dck-dark .bg-indigo-600 {
-  background: var(--dck-gold-gradient) !important;
-  color: var(--dck-on-gold) !important;
-}
-
-.dck-dark .text-gray-900,
-.dck-dark .text-gray-800,
-.dck-dark .text-black { color: var(--dck-text) !important; }
-
-.dck-dark .text-gray-700,
-.dck-dark .text-gray-600 { color: var(--dck-text-muted) !important; }
-
-.dck-dark .text-gray-500,
-.dck-dark .text-gray-400 { color: var(--dck-text-subtle) !important; }
-
-.dck-dark .text-primary,
-.dck-dark .text-blue-500,
-.dck-dark .text-blue-600,
-.dck-dark .text-blue-700,
-.dck-dark .text-indigo-600,
-.dck-dark .hover\:text-primary:hover { color: var(--dck-gold) !important; }
-
-.dck-dark .border-gray-100,
-.dck-dark .border-gray-200,
-.dck-dark .border-gray-300 { border-color: var(--dck-line-neutral) !important; }
-
-.dck-dark .border-primary,
-.dck-dark .border-blue-500,
-.dck-dark .border-blue-600 { border-color: var(--dck-gold) !important; }
-
-.dck-dark .shadow,
-.dck-dark .shadow-sm,
-.dck-dark .shadow-md,
-.dck-dark .shadow-lg { box-shadow: none !important; }
-
-.dck-dark .rounded-button,
-.dck-dark .\!rounded-button { border-radius: var(--dck-radius) !important; }
-
-/* --------------------------------------------------------------------------
-   6. RETOURS DE FORMULAIRE (partials/form-feedback + js/forms.js)
+   7. RETOURS DE FORMULAIRE (partials/form-feedback + js/forms.js)
    -------------------------------------------------------------------------- */
 .dck-flash {
   position: fixed;
@@ -425,32 +385,47 @@ ul.service-list li::before {
   display: flex;
   gap: var(--dck-space-4);
   align-items: flex-start;
-  padding: var(--dck-space-5);
-  background: var(--dck-surface-1);
-  border: 1px solid var(--dck-line-strong);
-  border-left: 3px solid var(--dck-gold);
-  box-shadow: var(--dck-shadow);
-  color: var(--dck-text);
-  font-family: var(--dck-font);
-  font-size: 14px;
+  padding: var(--dck-space-4) var(--dck-space-5);
+  background: color-mix(in srgb, var(--dck-success) 8%, #FFFFFF);
+  border: 1px solid color-mix(in srgb, var(--dck-success) 22%, #FFFFFF);
+  border-radius: var(--dck-r-md);
+  box-shadow: var(--dck-sh-md);
+  color: var(--dck-ink);
+  font-family: var(--dck-font-body);
+  font-size: var(--dck-fs-sm);
   line-height: 1.6;
   animation: dck-flash-in 0.4s var(--dck-ease);
 }
-.dck-flash--error { border-left-color: var(--dck-danger); }
-.dck-flash__body { flex: 1; }
-.dck-flash__title { display: block; font-weight: 800; margin-bottom: 4px; color: var(--dck-gold); }
-.dck-flash--error .dck-flash__title { color: #FF8A7D; }
-.dck-flash p { margin: 0 0 6px; color: var(--dck-text-muted); }
-.dck-flash ul { margin: 4px 0 0 18px; padding: 0; color: var(--dck-text); }
-.dck-flash__close {
-  background: none; border: 0; color: var(--dck-text-subtle);
-  font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px;
+.dck-flash--error {
+  background: color-mix(in srgb, var(--dck-danger) 8%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--dck-danger) 22%, #FFFFFF);
 }
-.dck-flash__close:hover { color: var(--dck-gold); }
+.dck-flash__body { flex: 1; }
+.dck-flash__title { display: block; font-weight: 800; margin-bottom: 2px; color: var(--dck-success); }
+.dck-flash--error .dck-flash__title { color: var(--dck-danger); }
+.dck-flash p { margin: 0 0 6px; color: var(--dck-text-muted); }
+.dck-flash ul { margin: 4px 0 0 18px; padding: 0; color: var(--dck-ink); }
+.dck-flash__close {
+  background: none; border: 0; color: var(--dck-text-muted);
+  font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; border-radius: var(--dck-r-sm);
+}
+.dck-flash__close:hover { color: var(--dck-ink); }
 @keyframes dck-flash-in { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 .dck-field-error,
 .dck-field-error:focus {
   border-color: var(--dck-danger) !important;
-  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.18) !important;
+  background-color: var(--dck-danger-bg) !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. PRÉFÉRENCES DE MOUVEMENT
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
