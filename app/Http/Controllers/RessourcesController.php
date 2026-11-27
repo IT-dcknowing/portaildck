@@ -23,7 +23,7 @@ class RessourcesController extends Controller
             // Aperçu local uniquement : contenus non publiés et alertes du registre.
             'registre' => Ressources::apercuAutorise() ? Ressources::registre()->where('visible', false)->values() : collect(),
             'seo'      => array_filter([
-                'title'       => 'Centre de ressources — DC-KNOWING',
+                'title'       => 'Centre de ressources',
                 'description' => 'Articles experts du cabinet DC-KNOWING : fiscalité, comptabilité OHADA, paie et RH, juridique.',
                 'canonical'   => $base . '/ressources',
                 'type'        => 'website',
@@ -46,7 +46,7 @@ class RessourcesController extends Controller
             'remplacant' => $a['remplace_par'] ? Ressources::articlesPublies()->firstWhere('slug', $a['remplace_par']) : null,
             'connexes'   => Ressources::articlesPublies()->where('axe', $a['axe'])->where('slug', '!=', $a['slug'])->take(3)->values(),
             'seo'  => array_filter([
-                'title'          => $a['titre'] . ' — DC-KNOWING',
+                'title'          => $a['titre'],
                 'description'    => Str::limit($a['resume'], 300),
                 'canonical'      => $a['url'],
                 'type'           => 'article',
@@ -67,7 +67,7 @@ class RessourcesController extends Controller
             'e'        => $e,
             'articles' => Ressources::articlesPublies()->filter(fn ($a) => $a['auteur'] === $slug || $a['relecteur'] === $slug)->values(),
             'seo'      => array_filter([
-                'title'       => $e['nom'] . ' — ' . $e['fonction'] . ' — DC-KNOWING',
+                'title'       => $e['nom'] . ' — ' . $e['fonction'],
                 'description' => Str::limit(trim(preg_replace('/\s+/', ' ', $e['biographie'])), 300),
                 'canonical'   => Ressources::urlExpert($slug),
                 'type'        => 'website',

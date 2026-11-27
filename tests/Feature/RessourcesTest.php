@@ -82,7 +82,10 @@ class RessourcesTest extends TestCase
         foreach ($m[1] as $json) {
             $data = json_decode($json, true);
             $this->assertIsArray($data, 'JSON-LD non décodable : ' . $json);
-            $blocs[$data['@type']] = $data;
+            // Le <head> (lot 1) publie un @graph (organisation + site) : on indexe chaque nœud.
+            foreach (isset($data['@graph']) ? $data['@graph'] : [$data] as $noeud) {
+                $blocs[$noeud['@type']] = $noeud;
+            }
         }
 
         return $blocs;
