@@ -198,6 +198,10 @@ class Ressources
             if (str_contains($a['titre'] . $a['resume'] . $a['corps'], '[À remplacer]')) {
                 $alertes[] = 'texte de remplissage « [À remplacer] » présent';
             }
+            $aValider = substr_count($a['titre'] . $a['resume'] . $a['corps'] . json_encode($a['faq'], JSON_UNESCAPED_UNICODE), '[À valider]');
+            if ($aValider > 0) {
+                $alertes[] = "{$aValider} point(s) « [À valider] » à lever avant publication";
+            }
 
             return [
                 'url'                   => $a['url'],

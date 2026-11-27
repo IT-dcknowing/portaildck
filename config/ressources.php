@@ -44,6 +44,22 @@ return [
                 ['libelle' => 'Formations du cabinet', 'route' => 'services.formation'],
             ],
         ],
+        'facturation-digitalisation' => [
+            'nom'         => 'Facturation & digitalisation',
+            'description' => 'Facture normalisée électronique, interconnexion des outils de gestion et protection des données.',
+            'liens'       => [
+                ['libelle' => 'Sell Flow, caisse et facturation de La Suite Flow', 'url' => '/#digital'],
+                ['libelle' => 'Nos offres d’accompagnement', 'route' => 'services.offres'],
+            ],
+        ],
+        'pilotage-financement' => [
+            'nom'         => 'Pilotage & financement',
+            'description' => 'Direction financière, dossier de financement bancaire, diagnostic d’entreprise et pilotage des équipes.',
+            'liens'       => [
+                ['libelle' => 'Nos offres d’accompagnement', 'route' => 'services.offres'],
+                ['libelle' => 'Task Flow, pilotage des tâches de La Suite Flow', 'url' => '/#digital'],
+            ],
+        ],
         'juridique' => [
             'nom'         => 'Juridique',
             'description' => 'Vie de la société : création, modifications statutaires, actes juridiques et radiation.',

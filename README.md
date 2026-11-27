@@ -40,6 +40,13 @@ tant qu'il n'est pas terminé, un bandeau l'annonce en haut de l'accueil, et
 sa page accepte les inscriptions (table `inscriptions_evenements`, e-mail à
 l'équipe + confirmation au participant).
 
+## Centre de ressources
+
+`/ressources` : articles experts en Markdown (`resources/content/ressources/`), regroupés en six axes
+(`config/ressources.php`). Les 18 articles du recueil d'articles piliers y sont intégrés au statut `a_verifier` :
+invisibles en production tant que leurs sources, calculs, promesses produit, auteur et relecteur ne sont pas validés
+(`docs/seo/recueil-points-a-valider.md`). `php artisan ressources:registre` liste l'état de chaque article.
+
 ## Design system (charte v2 — noir / blanc / jaune)
 
 Référence : *Design System JPO DC-KNOWING v2.0*.

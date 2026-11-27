@@ -83,5 +83,11 @@ php artisan ressources:registre --csv    # même registre au format CSV (à ouvr
 ```
 
 Le registre signale : auteur ou relecteur non publié, article publié sans source
-ou sans date de vérification, révision dépassée, texte `[À remplacer]` restant.
+ou sans date de vérification, révision dépassée, texte `[À remplacer]` restant et
+marques `[À valider]` (point de fond à confirmer, à lever avant publication).
 En environnement local, la page `/ressources` affiche aussi les contenus non publiés.
+
+## 6. Recueil des 18 articles piliers
+
+Les 18 articles du recueil (6 piliers) sont ici au statut `a_verifier`. La liste des points à valider, les
+incohérences relevées et la procédure de publication sont dans `docs/seo/recueil-points-a-valider.md`.
