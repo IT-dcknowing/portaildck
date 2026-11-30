@@ -4,7 +4,7 @@ slug: calendrier-echeances-fiscales-annexe-fiscale-2026
 resume: "Les déclarations mensuelles de TVA, d’ITS et de retenues à la source se déposent au plus tard le 10, le 15 ou le 20 du mois suivant selon l’activité. Calendrier, pénalités de retard et nouveautés de l’Annexe fiscale 2026."
 axe: fiscalite
 categorie: "Fiscalité ivoirienne"
-auteur: pole-veille-reglementaire
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

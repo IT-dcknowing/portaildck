@@ -4,7 +4,7 @@ slug: facture-normalisee-electronique-fne-dgi
 resume: "La facture normalisée électronique de la DGI impose des mentions précises (NCC, IDU, numéro séquentiel, QR Code fiscal). Liste des mentions, fonctionnement de l’interconnexion et du mode déconnecté, sanctions citées et conseil sur le NCC client."
 axe: facturation-digitalisation
 categorie: "Facturation, normalisation & digitalisation"
-auteur: pole-droit-fiscal-numerique
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

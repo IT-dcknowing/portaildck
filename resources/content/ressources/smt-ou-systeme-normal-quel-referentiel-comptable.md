@@ -4,7 +4,7 @@ slug: smt-ou-systeme-normal-quel-referentiel-comptable
 resume: "Le référentiel comptable d’une entreprise ivoirienne dépend de son chiffre d’affaires et de son régime fiscal. Tableau des régimes (TCE, TEE, RME, réel), exemple de changement de régime et délai d’anticipation conseillé."
 axe: comptabilite-ohada
 categorie: "Comptabilité & SYSCOHADA révisé"
-auteur: pole-conseil-audit
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

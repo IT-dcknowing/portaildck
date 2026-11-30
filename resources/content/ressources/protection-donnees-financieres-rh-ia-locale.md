@@ -4,7 +4,7 @@ slug: protection-donnees-financieres-rh-ia-locale
 resume: "Coller un bulletin de paie ou un fichier client dans une IA publique expose l’entreprise. Ce que prévoit la loi ivoirienne de 2013 sur la protection des données, et l’architecture hybride de DC-KNOWING AI (IA locale pour les données sensibles) à valider."
 axe: facturation-digitalisation
 categorie: "Facturation, normalisation & digitalisation"
-auteur: pole-cybersecurite-donnees
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

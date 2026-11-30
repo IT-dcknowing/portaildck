@@ -4,7 +4,7 @@ slug: rapprochement-bancaire-ocr-factures-compta-flow
 resume: "Le rapprochement bancaire manuel et la saisie des factures d’achat mobilisent plusieurs jours par mois. Cadre de conservation des pièces, comparatif avant/après et fonctions OCR de Compta Flow à valider."
 axe: comptabilite-ohada
 categorie: "Comptabilité & SYSCOHADA révisé"
-auteur: pole-transformation-digitale
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

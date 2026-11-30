@@ -4,7 +4,7 @@ slug: une-seule-saisie-sell-flow-comptabilite
 resume: "Dans une PME, la vente est souvent saisie trois fois : en caisse, dans Excel puis chez le comptable. Le principe de saisie unique à la source, l’écriture comptable générée pour une vente de 118 000 FCFA TTC et ses bénéfices, avec les points produit à valider."
 axe: facturation-digitalisation
 categorie: "Facturation, normalisation & digitalisation"
-auteur: pole-architecture-logicielle
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

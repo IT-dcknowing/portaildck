@@ -4,7 +4,7 @@ slug: beneficiaires-effectifs-sauvegardes-informatiques-10-ans
 resume: "Toute personne morale doit joindre à sa liasse fiscale le formulaire d’identification des bénéficiaires effectifs et conserver ses sauvegardes informatiques 10 ans. Définition, sanctions citées, cas pratique de contrôle informatique et bonnes pratiques d’archivage."
 axe: juridique
 categorie: "Droit des affaires & gouvernance"
-auteur: pole-conformite-lcb
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

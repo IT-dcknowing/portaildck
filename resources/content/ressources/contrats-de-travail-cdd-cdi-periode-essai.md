@@ -4,7 +4,7 @@ slug: contrats-de-travail-cdd-cdi-periode-essai
 resume: "Mentions obligatoires, période d’essai écrite (1, 2 ou 3 mois selon la catégorie), clause de non-concurrence et sanctions pécuniaires interdites : ce qu’un contrat de travail ivoirien doit contenir pour éviter la requalification et le licenciement abusif."
 axe: juridique
 categorie: "Droit des affaires & gouvernance"
-auteur: pole-droit-du-travail-contentieux
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

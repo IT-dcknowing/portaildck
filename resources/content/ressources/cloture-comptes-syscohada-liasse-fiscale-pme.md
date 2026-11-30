@@ -4,7 +4,7 @@ slug: cloture-comptes-syscohada-liasse-fiscale-pme
 resume: "Une PME ivoirienne arrête ses états financiers au 31 décembre et dépose sa liasse fiscale auprès de la DGI. Voici les états obligatoires du Système Normal, un exemple chiffré de dépréciation de créance client et le calendrier de contrôles qui évite la précipitation de fin d’année."
 axe: comptabilite-ohada
 categorie: "Comptabilité & SYSCOHADA révisé"
-auteur: pole-ingenierie-comptable
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

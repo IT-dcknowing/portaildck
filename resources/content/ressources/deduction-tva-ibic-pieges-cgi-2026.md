@@ -4,7 +4,7 @@ slug: deduction-tva-ibic-pieges-cgi-2026
 resume: "Dépenses dont la TVA n’est pas déductible, plafond de 250 000 FCFA pour les règlements en espèces, Mobile Money, redevances versées à l’étranger et intérêts d’associés : les points les plus souvent redressés, avec un cas chiffré."
 axe: fiscalite
 categorie: "Fiscalité ivoirienne"
-auteur: pole-conseil-fiscal
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

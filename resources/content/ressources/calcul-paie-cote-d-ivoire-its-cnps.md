@@ -4,7 +4,7 @@ slug: calcul-paie-cote-d-ivoire-its-cnps
 resume: "Barème progressif de l’ITS, réduction d’impôt pour charges de famille, cotisations CNPS et CMU : méthode de calcul d’un bulletin de paie ivoirien avec un exemple complet chiffré, à faire valider avant publication."
 axe: paie-rh
 categorie: "RH, paie & sécurité sociale"
-auteur: pole-audit-social-paie
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

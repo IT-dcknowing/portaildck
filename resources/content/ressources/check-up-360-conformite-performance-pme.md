@@ -4,7 +4,7 @@ slug: check-up-360-conformite-performance-pme
 resume: "Le CHECK-UP 360 examine une entreprise sur six pôles (fiscalité, droit des affaires, social, comptabilité, financement, digitalisation) et remet au dirigeant un carnet de santé avec scores et plan d’action à 90 jours. Présentation de la méthode."
 axe: pilotage-financement
 categorie: "Pilotage, direction financière & accompagnement PME"
-auteur: comite-check-up-360
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

@@ -4,7 +4,7 @@ slug: daf-temps-partage-dossier-financement-bancaire
 resume: "Un dossier de crédit se refuse souvent sur sa qualité plutôt que sur la rentabilité de l’entreprise. Les cinq pièces d’un dossier bancable et le rôle d’un directeur administratif et financier externalisé à temps partagé."
 axe: pilotage-financement
 categorie: "Pilotage, direction financière & accompagnement PME"
-auteur: pole-finance-entreprise
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

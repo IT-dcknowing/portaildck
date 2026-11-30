@@ -4,7 +4,7 @@ slug: obligations-juridiques-annuelles-sarl
 resume: "Approbation des comptes en assemblée générale dans les six mois de la clôture, rapport de gestion, affectation du résultat et dépôt au greffe : le calendrier juridique annuel d’une SARL et ses conséquences sur l’accès au crédit."
 axe: juridique
 categorie: "Droit des affaires & gouvernance"
-auteur: pole-droit-des-societes
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

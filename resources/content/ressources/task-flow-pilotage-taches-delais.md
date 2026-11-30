@@ -4,7 +4,7 @@ slug: task-flow-pilotage-taches-delais
 resume: "Une tâche efficace a un responsable, une échéance et un statut lisible. Comment Task Flow organise le travail d’une PME (tableau Kanban, rapport hebdomadaire, lien avec les autres logiciels de La Suite Flow) et quels effets mesurer."
 axe: pilotage-financement
 categorie: "Pilotage, direction financière & accompagnement PME"
-auteur: pole-organisation-management
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

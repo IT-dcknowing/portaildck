@@ -4,7 +4,7 @@ slug: tee-rme-seuils-calendrier-abattement-cga
 resume: "Taux de la TEE et du RME, nouveau paiement en quatre fractions (31 mars, 30 juin, 30 septembre, 30 novembre), réduction de 50 % de la TEE pour les adhérents d’un CGA et interdiction de facturer la TVA : le point sur les textes cités et un exemple chiffré."
 axe: fiscalite
 categorie: "Fiscalité ivoirienne"
-auteur: pole-fiscalite-contentieux
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

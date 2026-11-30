@@ -20,8 +20,9 @@ affirmations, calculs et promesses produit n'ont pas été validés.
 
 ## Procédure pour publier un article
 
-1. **Auteur** : dans `config/experts.php`, renseigner la `biographie` réelle de l'équipe (composition, missions). Une
-   équipe peut signer ; n'inscrire aucun nom, diplôme ou agrément qui ne soit pas vérifiable.
+1. **Auteur** : tous les articles sont signés `dc-knowing` (le cabinet, pas d'équipe distincte). Dans
+   `config/experts.php`, rédiger sa `biographie` réelle (activité, agréments en vigueur, création) : l'auteur n'est
+   publié qu'avec nom, fonction et biographie. N'inscrire aucune information non vérifiable.
 2. **Relecteur** : renseigner `directeur-general` (nom réel, fonction, qualifications vérifiables) **avec son accord**,
    ou le remplacer par la personne qui relit réellement l'article.
 3. **Sources** : pour chaque entrée `sources`, ajouter l'URL du texte officiel (Journal officiel, DGI, CNPS, OHADA,

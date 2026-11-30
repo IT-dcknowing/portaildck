@@ -27,12 +27,12 @@
 */
 
 /*
- * ─── Équipes de rédaction citées dans le recueil d'articles piliers ───────────
- * Chaque entrée porte le nom d'équipe tel qu'il figure dans le recueil. Elles
- * restent NON PUBLIÉES (biographie vide) : un article n'est donc pas visible
- * tant que la direction n'a pas rédigé une présentation réelle de l'équipe
- * (composition, missions) ET, pour le fond, désigné un relecteur nommé.
- * Ne rien inventer : ni nom de personne, ni diplôme, ni agrément.
+ * ─── Auteur des articles du recueil ───────────────────────────────────────────
+ * Il n'y a pas d'équipe de rédaction distincte : les articles sont rédigés par
+ * le cabinet DC-KNOWING (ingénierie comptable, fiscale, sociale et digitale).
+ * L'entrée reste NON PUBLIÉE tant que `biographie` est vide : à rédiger avec
+ * des informations réelles et vérifiables (activité, agréments en vigueur,
+ * date de création). Ne rien inventer.
  */
 return [
     'exemple-auteur' => [
@@ -46,8 +46,19 @@ return [
         'mis_a_jour'     => null,
     ],
 
-    // Relecteur métier des articles : à renseigner avec le nom réel, la fonction
-    // et les qualifications vérifiables de la personne qui relit réellement.
+    'dc-knowing' => [
+        'nom'            => 'DC-KNOWING',
+        'fonction'       => 'Cabinet d\'ingénierie comptable, fiscale, sociale et digitale',
+        'qualifications' => [],
+        'biographie'     => '', // à rédiger : présentation réelle du cabinet
+        'photo'          => null,
+        'linkedin'       => null,
+        'domaines'       => ['comptabilite-ohada', 'fiscalite', 'paie-rh', 'facturation-digitalisation', 'juridique', 'pilotage-financement'],
+        'mis_a_jour'     => null,
+    ],
+
+    // Relecteur métier : à renseigner avec le nom réel, la fonction et les
+    // qualifications vérifiables de la personne qui relit réellement.
     'directeur-general' => [
         'nom'            => '',
         'fonction'       => 'Directeur Général, Expert-Comptable Agréé',
@@ -56,204 +67,6 @@ return [
         'photo'          => null,
         'linkedin'       => null,
         'domaines'       => [],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-ingenierie-comptable' => [
-        'nom'            => "Équipe d'Ingénierie Comptable DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['comptabilite-ohada'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-conseil-audit' => [
-        'nom'            => "Pôle Conseil & Audit DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['comptabilite-ohada'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-transformation-digitale' => [
-        'nom'            => "Pôle Transformation Digitale DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['facturation-digitalisation'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-fiscalite-contentieux' => [
-        'nom'            => "Pôle Fiscalité & Contentieux DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['fiscalite'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-conseil-fiscal' => [
-        'nom'            => "Pôle Conseil Fiscal DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['fiscalite'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-veille-reglementaire' => [
-        'nom'            => "Pôle Veille Réglementaire DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['fiscalite'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-audit-social-paie' => [
-        'nom'            => "Pôle Audit Social & Paie DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['paie-rh'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-droit-social-paie' => [
-        'nom'            => "Pôle Droit Social & Paie DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['paie-rh'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-droit-du-travail' => [
-        'nom'            => "Pôle Droit du Travail DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['paie-rh'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-droit-du-travail-contentieux' => [
-        'nom'            => "Pôle Droit du Travail & Contentieux DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['juridique'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-droit-fiscal-numerique' => [
-        'nom'            => "Pôle Droit Fiscal Numérique DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['facturation-digitalisation'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-architecture-logicielle' => [
-        'nom'            => "Pôle Architecture Logicielle DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['facturation-digitalisation'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-cybersecurite-donnees' => [
-        'nom'            => "Pôle Cybersécurité & Données Personnelles DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['facturation-digitalisation'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-droit-des-societes' => [
-        'nom'            => "Pôle Droit des Sociétés DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['juridique'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-conformite-lcb' => [
-        'nom'            => "Pôle Conformité & Lutte contre le Blanchiment DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['juridique'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-finance-entreprise' => [
-        'nom'            => "Pôle Finance d'Entreprise & Ingénierie DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['pilotage-financement'],
-        'mis_a_jour'     => null,
-    ],
-
-    'comite-check-up-360' => [
-        'nom'            => "Comité d'Organisation CHECK-UP 360 & DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['pilotage-financement'],
-        'mis_a_jour'     => null,
-    ],
-
-    'pole-organisation-management' => [
-        'nom'            => "Pôle Organisation & Management DC-KNOWING",
-        'fonction'       => 'Équipe de rédaction du cabinet',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : composition et missions réelles de l'équipe
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => ['pilotage-financement'],
         'mis_a_jour'     => null,
     ],
 ];

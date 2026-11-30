@@ -4,7 +4,7 @@ slug: travailleurs-journaliers-occasionnels-gestion-sociale
 resume: "Un journalier doit recevoir un bulletin de paie, même pour une seule journée, avec indemnité de congé payé et gratification au prorata. Exemple chiffré d’une mission de 5 jours et solution de pointage GP Flow à valider."
 axe: paie-rh
 categorie: "RH, paie & sécurité sociale"
-auteur: pole-droit-du-travail
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27

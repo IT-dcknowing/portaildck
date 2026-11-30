@@ -4,7 +4,7 @@ slug: avantages-en-nature-primes-assiette-cnps-its
 resume: "Logement, véhicule, primes régulières, prime de transport et prime de représentation : quelles sommes entrent dans l’assiette des cotisations CNPS et de l’ITS, quelles exonérations s’appliquent et quelles preuves conserver."
 axe: paie-rh
 categorie: "RH, paie & sécurité sociale"
-auteur: pole-droit-social-paie
+auteur: dc-knowing
 relecteur: directeur-general
 publie_le: 2026-11-27
 mis_a_jour: 2026-11-27
