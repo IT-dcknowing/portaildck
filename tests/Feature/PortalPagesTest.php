@@ -40,13 +40,13 @@ class PortalPagesTest extends TestCase
             str_contains($html, 'design-system.css') || str_contains($html, 'css/main.css'),
             "La page {$url} ne charge pas le design system."
         );
-        // Charte v2 : habillage commun, polices Sora / Plus Jakarta Sans, logo pour fond clair.
-        $this->assertStringContainsString('css/portal.css', $html);
-        $this->assertStringContainsString('family=Sora', $html);
-        $this->assertStringContainsString('Plus+Jakarta+Sans', $html);
-        $this->assertStringContainsString('logo-dc-knowing-noir.png', $html);
-        $this->assertStringContainsString('dck-band-dark', $html, 'Le pied de page doit être un bandeau noir.');
-        foreach (['branding.css', 'Poppins', 'Montserrat', '#1e3a8a', '07 00 00 00 00'] as $interdit) {
+        // Design v3 : police Montserrat, animations du design, en-tête et pied de page communs, logo pour fond clair.
+        $this->assertStringContainsString('css/dk-design.css', $html);
+        $this->assertStringContainsString('family=Montserrat', $html);
+        $this->assertStringContainsString('images/dk/logo-dc-knowing.png', $html);
+        $this->assertStringContainsString('class="dk-header"', $html, 'Chaque page porte l\'en-tête commun.');
+        $this->assertStringContainsString('class="dk-foot"', $html, 'Le pied de page doit être un bandeau noir.');
+        foreach (['branding.css', 'Poppins', 'family=Sora', 'Plus+Jakarta+Sans', '#1e3a8a', '07 00 00 00 00'] as $interdit) {
             $this->assertStringNotContainsString($interdit, $html, "« {$interdit} » ne doit plus apparaître sur {$url}.");
         }
     }
@@ -56,13 +56,13 @@ class PortalPagesTest extends TestCase
         // Avant l'événement : « à venir », lien vers la page de l'événement, pas de section JPO sur l'accueil.
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-10 09:00', 'Africa/Abidjan'));
         $this->get('/')->assertOk()
-            ->assertSee('Événement à venir')
+            ->assertSee('À venir')
             ->assertSee(route('actualites.show', 'journees-portes-ouvertes-2026'), false)
             ->assertDontSee('id="portes-ouvertes"', false);
 
         // Pendant : « en cours ».
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-17 11:00', 'Africa/Abidjan'));
-        $this->get('/')->assertSee('Événement en cours');
+        $this->get('/')->assertSee('En cours');
 
         // Après : plus de bandeau, mais l'événement reste dans les actualités, marqué « Terminé ».
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-19 08:00', 'Africa/Abidjan'));

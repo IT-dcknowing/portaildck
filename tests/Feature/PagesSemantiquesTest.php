@@ -84,7 +84,7 @@ class PagesSemantiquesTest extends TestCase
     public function test_les_offres_sont_dans_le_html_serveur_avec_leurs_prix(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
-        preg_match('#<div class="offres-grid" id="offresGrid"[^>]*>(.*?)<!-- Section Mes Devis -->#s', $html, $grille);
+        preg_match('#<div class="offres-grid" id="offresGrid"[^>]*>(.*?)<!-- =+ MES DEVIS =+ -->#s', $html, $grille);
         $this->assertNotEmpty($grille, 'grille #offresGrid introuvable');
         $texte = $this->texteVisible($grille[1]);
 
@@ -121,12 +121,12 @@ class PagesSemantiquesTest extends TestCase
     {
         $html = $this->get('/')->getContent();
 
-        $this->assertMatchesRegularExpression('#<a href="https://rhflow\.dc-knowing\.com/" target="_blank" rel="noopener" class="flow-item[^"]*" data-dck-solution="RH Flow">#', $html);
-        foreach (['Compta Flow', 'Sell Flow', 'Legal Flow'] as $nom) {
-            $this->assertMatchesRegularExpression('#<a href="\#contact" class="flow-item[^"]*" data-dck-demo="flow-[a-z]+" data-dck-solution="' . $nom . '">#', $html, $nom);
+        $this->assertMatchesRegularExpression('#<a class="dk-flowrow dk-reveal" href="https://rhflow\.dc-knowing\.com/" target="_blank" rel="noopener" data-dck-solution="RH Flow">#', $html);
+        foreach (['Compta Flow', 'Sell Flow', 'Task Flow', 'Legal Flow'] as $nom) {
+            $this->assertMatchesRegularExpression('#<a class="dk-flowrow dk-reveal" href="\#contact" data-dck-demo="flow-[a-z]+" data-dck-solution="' . $nom . '">#', $html, $nom);
         }
-        $this->assertSame(3, substr_count($html, '<div class="flow-demo">Demander une démo</div>'));
-        $this->assertDoesNotMatchRegularExpression('#<div class="flow-item#', $html);
+        $this->assertSame(4, substr_count($html, '<em>Demander une démo</em>'));
+        $this->assertDoesNotMatchRegularExpression('#<div class="dk-flowrow#', $html);
     }
 
     public function test_une_url_flow_fournie_remplace_la_demande_de_demo(): void
@@ -134,8 +134,8 @@ class PagesSemantiquesTest extends TestCase
         config(['dck.flow.compta.url' => 'https://compta.example.test/']);
         $html = $this->get('/')->getContent();
 
-        $this->assertStringContainsString('<a href="https://compta.example.test/" target="_blank" rel="noopener" class="flow-item', $html);
-        $this->assertSame(2, substr_count($html, '<div class="flow-demo">Demander une démo</div>'));
+        $this->assertStringContainsString('<a class="dk-flowrow dk-reveal" href="https://compta.example.test/" target="_blank" rel="noopener"', $html);
+        $this->assertSame(3, substr_count($html, '<em>Demander une démo</em>'));
     }
 
     #[DataProvider('pages')]
@@ -148,7 +148,7 @@ class PagesSemantiquesTest extends TestCase
             return;
         }
         $this->assertStringContainsString('href="https://rhflow.dc-knowing.com/" target="_blank" rel="noopener"', $html);
-        $this->assertSame(3, substr_count($html, '— Demander une démo</span>'));
+        $this->assertSame(4, substr_count($html, '— Demander une démo</span>'));
         $this->assertDoesNotMatchRegularExpression('#\#digital"\s+style="text-transform: none#', $html);
     }
 
@@ -169,10 +169,7 @@ class PagesSemantiquesTest extends TestCase
         $html = $this->get($url)->getContent();
         $ressources = url('/ressources');
 
-        $this->assertMatchesRegularExpression('#>Actualités</a></li>\s*<li><a href="' . preg_quote($ressources, '#') . '">Ressources</a></li>#', $html);
-        if ($url === '/') {
-            $this->assertMatchesRegularExpression('#>Actualités</a>\s*<a href="' . preg_quote($ressources, '#') . '" onclick="closeMobileMenu\(\)">Ressources</a>#', $html);
-        }
+        $this->assertMatchesRegularExpression('#>Actualités</a>\s*<a class="dk-navlink" href="' . preg_quote($ressources, '#') . '">Ressources</a>#', $html);
     }
 
     #[DataProvider('pages')]
@@ -274,7 +271,7 @@ class PagesSemantiquesTest extends TestCase
         $apps = $this->noeuds($this->jsonLd($html), 'SoftwareApplication');
         $texte = $this->texteVisible($html);
 
-        $this->assertSame(['RH Flow', 'Compta Flow', 'Sell Flow', 'Legal Flow'], array_column($apps, 'name'));
+        $this->assertSame(['Compta Flow', 'RH Flow', 'Sell Flow', 'Task Flow', 'Legal Flow'], array_column($apps, 'name'));
         foreach ($apps as $app) {
             $this->assertSame('Suite Flow', $app['applicationSuite']);
             $this->assertSame('BusinessApplication', $app['applicationCategory']);
@@ -283,9 +280,12 @@ class PagesSemantiquesTest extends TestCase
             $this->assertStringContainsString($app['description'], $texte);
             $this->assertNotEmpty($app['featureList']);
         }
-        $this->assertSame('https://rhflow.dc-knowing.com/', $apps[0]['url']);
-        foreach (array_slice($apps, 1) as $app) {
-            $this->assertArrayNotHasKey('url', $app, "{$app['name']} : URL inconnue, non balisée");
+        foreach ($apps as $app) {
+            if ($app['name'] === 'RH Flow') {
+                $this->assertSame('https://rhflow.dc-knowing.com/', $app['url']);
+            } else {
+                $this->assertArrayNotHasKey('url', $app, "{$app['name']} : URL inconnue, non balisée");
+            }
         }
     }
 

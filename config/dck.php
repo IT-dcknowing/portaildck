@@ -36,37 +36,53 @@ return [
     | description / fonctionnalites : texte visible des cartes de l'accueil
     | (section #digital), repris tel quel dans les données structurées.
     */
+    // Site de présentation de La Suite Flow (boutons « Découvrir la Suite Flow » / « Réserver une démo »).
+    'suite_url' => env('DCK_SUITE_URL', 'https://suite.dc-knowing.com/'),
+
     'flow' => [
-        'rh' => [
-            'nom' => 'RH Flow',
-            'prefixe' => 'RH',
-            'icone' => 'users',
-            'description' => 'Paie, CNPS/CMU, contrats, congés — zéro erreur sociale',
-            'fonctionnalites' => ['Paie', 'Déclarations CNPS/CMU', 'Contrats', 'Congés'],
-            'url' => env('DCK_FLOW_RH_URL', 'https://rhflow.dc-knowing.com/'),
-        ],
         'compta' => [
             'nom' => 'Compta Flow',
             'prefixe' => 'Compta',
             'icone' => 'chart',
-            'description' => 'Comptabilité OHADA en temps réel, états financiers automatisés',
-            'fonctionnalites' => ['Comptabilité OHADA en temps réel', 'États financiers automatisés'],
+            'logo' => 'images/dk/flow/compta-flow.png',
+            'description' => 'Comptabilité SYSCOHADA révisé, OCR des factures d’achat, rapprochement bancaire',
+            'fonctionnalites' => ['Comptabilité SYSCOHADA révisé', 'OCR des factures d’achat', 'Rapprochement bancaire'],
             'url' => env('DCK_FLOW_COMPTA_URL') ?: null, // à fournir
+        ],
+        'rh' => [
+            'nom' => 'RH Flow',
+            'prefixe' => 'RH',
+            'icone' => 'users',
+            'logo' => 'images/dk/flow/rh-flow.png',
+            'description' => 'Paie, CNPS, CMU, ITS — bulletins et déclarations au même endroit',
+            'fonctionnalites' => ['Paie', 'Déclarations CNPS/CMU', 'Contrats', 'Congés'],
+            'url' => env('DCK_FLOW_RH_URL', 'https://rhflow.dc-knowing.com/'),
         ],
         'sell' => [
             'nom' => 'Sell Flow',
             'prefixe' => 'Sell',
             'icone' => 'briefcase',
-            'description' => 'CRM, facturation, stocks, relances — pilotez vos ventes',
-            'fonctionnalites' => ['CRM', 'Facturation', 'Stocks', 'Relances'],
+            'logo' => 'images/dk/flow/sell-flow.png',
+            'description' => 'Facturation normalisée FNE/DGI avec QR code et point de vente',
+            'fonctionnalites' => ['Facturation normalisée FNE/DGI', 'Point de vente', 'Stocks'],
             'url' => env('DCK_FLOW_SELL_URL') ?: null, // à fournir
+        ],
+        'task' => [
+            'nom' => 'Task Flow',
+            'prefixe' => 'Task',
+            'icone' => 'document',
+            'logo' => 'images/dk/flow/task-flow.png',
+            'description' => 'Gestion des tâches et suivi des équipes',
+            'fonctionnalites' => ['Tableau Kanban', 'Suivi des échéances', 'Rapport hebdomadaire'],
+            'url' => env('DCK_FLOW_TASK_URL') ?: null, // à fournir
         ],
         'legal' => [
             'nom' => 'Legal Flow',
             'prefixe' => 'Legal',
             'icone' => 'scales',
-            'description' => 'Documents juridiques, PV, échéances légales — conformité garantie',
-            'fonctionnalites' => ['Documents juridiques', 'PV', 'Échéances légales'],
+            'logo' => 'images/dk/flow/legal-flow.png',
+            'description' => 'Conformité fiscale et juridique, alertes d’échéances',
+            'fonctionnalites' => ['Échéancier fiscal', 'Alertes WhatsApp et SMS', 'Échéances légales'],
             'url' => env('DCK_FLOW_LEGAL_URL') ?: null, // à fournir
         ],
     ],

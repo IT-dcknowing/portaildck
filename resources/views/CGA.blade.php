@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   @include('partials.seo.head', ['seo' => $seo ?? []])
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  @include('partials.dk-head')
 
   <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 
@@ -412,38 +410,18 @@
     }
   </style>
   <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/dk-components.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/dk-pages.css') }}">
 </head>
-<body>
+<body class="dk-page dk-inner">
 
   @include('partials.icon-sprite')
 
-  <!-- Curseur Custom -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
   <!-- Navigation -->
-  <nav id="navbar">
-    <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" class="nav-logo-mark" width="600" height="196">
-    </a>
-    <ul class="nav-links">
-      <li><a href="{{ url('/') }}#services">Services</a></li>
-      <li><a href="{{ url('/') }}#offres">Offres</a></li>
-      <li class="nav-dropdown" style="position:relative;" onmouseenter="this.querySelector('.dropdown-menu').style.display='block'" onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
-        <a href="{{ url('/') }}#digital">Solutions digitales</a>
-        <ul class="dropdown-menu" style="display:none; position:absolute; top:100%; left:0; background:var(--dck-surface); padding:10px 0; border:1px solid var(--dck-line); border-radius:4px; min-width: 180px; z-index: 100; list-style: none;">
-          @include('partials.nav-flow-menu')
-        </ul>
-      </li>
-      <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
-      <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
-      <li><a href="{{ url('/ressources') }}">Ressources</a></li>
-      <li><a href="{{ url('/') }}#contact">Contact</a></li>
-    </ul>
-    <a href="{{ url('/') }}#contact" class="nav-cta" data-dck-demo="nav"><span>Consultation offerte</span></a>
-  </nav>
+  @include('partials.dk-header')
 
-  <main style="padding-top: 100px;">
+  <main class="dk-main">
   @include('partials.fil-ariane', ['route' => 'services.cga'])
 
     <!-- ═══════════ 1. HERO ═══════════ -->
@@ -464,7 +442,7 @@
     </div>
 
     <!-- ═══════════ 2. POURQUOI ADHÉRER ═══════════ -->
-    <section class="cga-section">
+    <section class="cga-section" id="avantages">
       <div class="section-tag-cga">Pourquoi adhérer au CGA ?</div>
       <h2 class="section-title-cga">
         Trois avantages <em>concrets</em> pour votre entreprise
@@ -864,37 +842,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer dck-band-dark dck-diagonal">
-    <div class="footer-content">
-      <div class="footer-col">
-        <div class="footer-logo">DC-KNOWING</div>
-        <p class="footer-desc">Cabinet agréé FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire et zone UEMOA.</p>
-      </div>
-      <div class="footer-col">
-        <div class="footer-title">Services</div>
-        <a href="{{ url('/') }}#services">Juridique &amp; Corporate</a>
-        <a href="{{ url('/') }}#services">Comptabilité &amp; Finance</a>
-        <a href="{{ route('services.cga') }}">CGA</a>
-        <a href="{{ url('/') }}#services">Paie &amp; RH</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-title">Entreprise</div>
-        <a href="{{ url('/') }}#services">À propos</a>
-        <a href="{{ url('/') }}#offres">Nos offres</a>
-        <a href="{{ url('/') }}#contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-title">Suivez-nous</div>
-        <a href="#">LinkedIn</a>
-        <a href="#">Facebook</a>
-        <a href="#">Twitter</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 DC-KNOWING. Tous droits réservés.</p>
-      @include('partials.consent-link')
-    </div>
-  </footer>
+  @include('partials.dk-footer')
 
   <!-- Notification -->
   <div class="notification" id="notification">
@@ -904,8 +852,7 @@
 
   @include('partials.form-feedback')
 
-  <script src="{{ asset('js/cursor.js') }}"></script>
-  <script src="{{ asset('js/navbar.js') }}"></script>
+  <script src="{{ asset('js/dk-home.js') }}" defer></script>
   <script src="{{ asset('js/notifications.js') }}"></script>
   <script src="{{ asset('js/forms.js') }}"></script>
 

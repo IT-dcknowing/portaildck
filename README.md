@@ -46,22 +46,27 @@ l'équipe + confirmation au participant).
 recueil d'articles piliers sont publiés ; leur journal de validation est dans `docs/seo/recueil-validation.md`.
 `php artisan ressources:registre` liste l'état de chaque article.
 
-## Design system (charte v2 — noir / blanc / jaune)
+## Design system v3
 
-Référence : *Design System JPO DC-KNOWING v2.0*.
+Référence : fichier de design « accueil-dc-knowing-final.html » (Montserrat, cartes arrondies 24 / 28 px,
+fond quadrillé, pastilles, animations pilotées par le défilement).
 
-- `public/css/design-system.css` : tokens (fond blanc millimétré, encre `#000`,
-  jaune `#FFD700` pour l'action, or foncé `#785C03` pour le texte doré, Sora /
-  Plus Jakarta Sans / Caveat / JetBrains Mono, rayons 14/24, ombres) et
-  composants de la charte (`dck-btn`, `dck-card`, `dck-in`, `dck-bdg`,
-  `dck-ring`…). Les anciens noms (`--noir`, `--blanc`, `--gris`, `--ligne`,
-  `--or-*`) sont des alias définis par rôle : fond, texte, carte, filet.
-- `.dck-band-dark` : bandeau noir (pied de page, La Suite Flow) qui inverse
-  tous les tokens dans son périmètre.
-- `public/css/portal.css` : habillage des composants communs (en-tête,
-  boutons, cartes, champs, titres), chargé après les styles de chaque page.
-- Règles : jamais de jaune en texte sur fond blanc (or foncé ou surlignage),
-  jamais de bleu, un seul mot manuscrit (Caveat) à la fois.
+- `public/css/design-system.css` : tokens (couleurs noir / blanc / jaune `#FFD700`, or foncé `#785C03`
+  pour le texte doré, rayons 14 / 24 / 28 px, police Montserrat).
+- `public/css/dk-design.css` : animations et composants du design (`dk-btn`, `dk-card`, `dk-reveal`,
+  `dk-stack` pour les situations types, `dk-marquee2` pour le bandeau de logos, etc.), repris à l'identique.
+- `public/css/dk-components.css` : composants de l'accueil (en-tête, hero et pile de cartes, services,
+  offres, Suite Flow, contact, pied de page, assistant, fenêtres de souscription).
+- `public/css/dk-legacy.css` : styles conservés de l'ancien accueil pour les offres, les devis, l'assistant
+  et les fenêtres (restylés par `dk-components.css`).
+- `public/css/dk-pages.css` : habillage des pages intérieures (CGA, formation, formulaires, offres,
+  actualités, ressources, 404) par-dessus `main.css` et `portal.css`.
+- `partials/dk-header.blade.php`, `partials/dk-footer.blade.php`, `partials/dk-head.blade.php` : en-tête,
+  pied de page et chargement des styles communs aux pages intérieures.
+- `public/js/dk-home.js` : menu mobile, compteurs et pile de cartes du hero (respecte
+  `prefers-reduced-motion`).
+- Images : `public/images/dk/` (logo, logos de La Suite Flow, logos clients) ; la liste des clients
+  affichés est `config/clients.php`, celle des solutions Flow `config/dck.php`.
 
 ## SEO / GEO (fondations techniques)
 

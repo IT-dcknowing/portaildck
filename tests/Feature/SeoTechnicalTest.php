@@ -295,7 +295,7 @@ class SeoTechnicalTest extends TestCase
         $this->assertStringContainsString('href="' . route('actualites.index') . '"', $html);
         $this->assertStringContainsString('href="' . route('services.offres') . '"', $html);
         $this->assertStringContainsString('#contact"', $html);
-        $this->assertStringContainsString('dck-band-dark', $html);
+        $this->assertStringContainsString('dk-foot', $html);
 
         // Un événement inconnu renvoie aussi la 404 utile.
         $this->get('/actualites/inconnu')->assertNotFound()->assertSee('noindex,follow', false);

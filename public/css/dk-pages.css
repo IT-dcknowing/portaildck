@@ -1,0 +1,144 @@
+/* ============================================================================
+   DC-KNOWING — Design system v3 appliqué aux pages intérieures
+   (CGA, formation, création / modification / radiation, offres, actualités,
+   ressources, erreurs). Chargé après main.css et portal.css : il remplace la
+   charte à angles droits (Sora) par celle du design v3 (Montserrat, cartes
+   arrondies, fond quadrillé, pastilles) sans toucher à la structure des pages.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+body.dk-inner {
+  font-family: "Montserrat", system-ui, sans-serif; font-weight: 400; color: #000; cursor: auto !important;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums lining-nums;
+  background-color: #FFFFFF;
+  background-image: linear-gradient(to right, #F3EED4 1px, transparent 1px), linear-gradient(to bottom, #F3EED4 1px, transparent 1px),
+    linear-gradient(to right, #F9F6E8 1px, transparent 1px), linear-gradient(to bottom, #F9F6E8 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px;
+  background-attachment: scroll;
+  overflow-x: hidden;
+}
+body.dk-inner a, body.dk-inner button, body.dk-inner [role="button"], body.dk-inner label { cursor: pointer; }
+body.dk-inner input, body.dk-inner textarea { cursor: text; }
+body.dk-inner .cursor, body.dk-inner .cursor-ring { display: none !important; }
+body.dk-inner h1, body.dk-inner h2, body.dk-inner h3, body.dk-inner h4, body.dk-inner h5 { font-family: "Montserrat", system-ui, sans-serif; letter-spacing: -.025em; }
+body.dk-inner h1, body.dk-inner h2 { font-weight: 800; }
+body.dk-inner .dk-main { padding-top: 0; min-height: 60vh; }
+body.dk-inner em { font-style: italic; }
+
+/* ---------- Pastilles de rubrique (anciens badges noirs carrés) ---------- */
+body.dk-inner [class*="section-tag"], body.dk-inner .res-category, body.dk-inner .dck-label-tag {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: #FEF9E7; border: 1px solid #FFD700;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #785C03;
+}
+
+/* ---------- Boutons ---------- */
+body.dk-inner .btn-primary, body.dk-inner .btn-submit, body.dk-inner button[type="submit"], body.dk-inner .btn-next, body.dk-inner a.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: 14px;
+  background: #000; color: #FFF; border: 1px solid #000; font: 700 14px "Montserrat", system-ui, sans-serif; letter-spacing: 0; text-transform: none;
+  text-decoration: none; box-shadow: none; transition: background .22s ease, transform .22s ease, box-shadow .22s ease, color .22s ease;
+}
+body.dk-inner .btn-primary:hover, body.dk-inner .btn-submit:hover, body.dk-inner button[type="submit"]:hover, body.dk-inner .btn-next:hover { background: #262626; color: #FFF; transform: none; box-shadow: 0 2px 6px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .06); }
+body.dk-inner .btn-primary:active, body.dk-inner button[type="submit"]:active { transform: scale(.97); }
+body.dk-inner .btn-secondary, body.dk-inner .btn-prev, body.dk-inner .btn-back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: 14px;
+  background: #FFF; color: #000; border: 1px solid #E0E0E0; font: 700 14px "Montserrat", system-ui, sans-serif; letter-spacing: 0; text-transform: none; text-decoration: none;
+  transition: background .22s ease, border-color .22s ease;
+}
+body.dk-inner .btn-secondary:hover, body.dk-inner .btn-prev:hover, body.dk-inner .btn-back:hover { background: #FEF9E7; border-color: #000; color: #000; }
+body.dk-inner .nav-cta { display: none; }
+
+/* ---------- Champs de formulaire ---------- */
+body.dk-inner input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body.dk-inner select, body.dk-inner textarea {
+  border-radius: 14px; border: 1.5px solid #E0E0E0; background: #FFF; color: #000; font-family: "Montserrat", system-ui, sans-serif; font-size: 14px;
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+body.dk-inner input:focus, body.dk-inner select:focus, body.dk-inner textarea:focus { outline: none; border-color: #000; box-shadow: 0 0 0 3px #FFF, 0 0 0 6px #000; }
+body.dk-inner input::placeholder, body.dk-inner textarea::placeholder { color: #525252; }
+body.dk-inner label { font-weight: 600; }
+
+/* ---------- Cartes, encadrés et tableaux ---------- */
+body.dk-inner [class*="-card"], body.dk-inner [class*="card-"], body.dk-inner .card, body.dk-inner .res-card, body.dk-inner .event-card,
+body.dk-inner .benefit-card, body.dk-inner .trust-card, body.dk-inner .form-card, body.dk-inner .info-card {
+  border-radius: 24px;
+}
+body.dk-inner :is(.benefit-card, .trust-card, .res-card, .res-axe-card, .event-card, .form-card, .info-card, .cga-card) {
+  background: rgba(255, 255, 255, .84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #E0E0E0; box-shadow: 0 2px 6px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .06);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+body.dk-inner :is(.benefit-card, .trust-card, .res-card, .res-axe-card, .event-card):hover { transform: translateY(-4px); border-color: #000; box-shadow: 0 24px 56px rgba(0, 0, 0, .14); }
+body.dk-inner table { border-radius: 14px; }
+body.dk-inner blockquote { border-radius: 0 18px 18px 0; }
+
+/* ---------- Fil d'Ariane ---------- */
+body.dk-inner .dck-breadcrumb { max-width: 1200px; margin: 0 auto; padding: 28px 32px 0; }
+body.dk-inner .dck-breadcrumb a { color: #000; font-weight: 600; text-decoration: none; }
+body.dk-inner .dck-breadcrumb a:hover { color: #785C03; }
+
+/* ---------- Accents ---------- */
+body.dk-inner mark, body.dk-inner .hl, body.dk-inner h1 em, body.dk-inner h2 em { font-style: italic; }
+body.dk-inner h1 em, body.dk-inner h2 em { font-weight: 300; background: none; padding: 0; color: inherit; }
+
+/* ---------- Animations d'entrée au défilement (reprises du design) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body.dk-inner main > section, body.dk-inner main > div > section, body.dk-inner main > div > article,
+    body.dk-inner :is(.benefit-card, .trust-card, .res-card, .event-card, .step-card) {
+      animation: dkUp linear both; animation-timeline: view(); animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (max-width: 759px) {
+  body.dk-inner .dck-breadcrumb { padding: 20px 16px 0; }
+}
+
+/* ---------- Centre de ressources, actualités : arrondis du design v3 ---------- */
+body.dk-inner .res-tag, body.dk-inner .res-category { border-radius: 999px; background: #FEF9E7; color: #785C03; border: 1px solid #FFD700; padding: 5px 12px; font-weight: 700; letter-spacing: .12em; }
+body.dk-inner .res-tag--gold { background: #FFD700; color: #000; }
+body.dk-inner .res-axes-nav a, body.dk-inner .res-axes-nav button { border-radius: 999px; background: #FFF; border: 1px solid #000; padding: 8px 16px; font-weight: 700; transition: background .22s ease, color .22s ease; }
+body.dk-inner .res-axes-nav a:hover { background: #000; color: #FFD700; }
+body.dk-inner .res-card, body.dk-inner .res-box, body.dk-inner .res-toc, body.dk-inner .res-profile, body.dk-inner .res-registre, body.dk-inner .res-banner, body.dk-inner .res-disclaimer, body.dk-inner .res-empty { border-radius: 24px; }
+body.dk-inner .res-card { background: rgba(255, 255, 255, .84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid #E0E0E0; box-shadow: 0 2px 6px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .06); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+body.dk-inner .res-card:hover { transform: translateY(-4px); border-color: #000; box-shadow: 0 24px 56px rgba(0, 0, 0, .14); }
+body.dk-inner .res-box { background: #FEF9E7; border: 1px solid #FFD700; }
+body.dk-inner .res-box--dark { background: #000; color: #FFF; border-color: #000; }
+body.dk-inner .res-toc { background: #FFF; border: 1px solid #E0E0E0; }
+body.dk-inner .res-faq details { border-radius: 16px; border: 1px solid #E0E0E0; background: #FFF; }
+body.dk-inner .res-standfirst { border-left: 4px solid #FFD700; border-radius: 0 16px 16px 0; }
+body.dk-inner .res-share-btn { border-radius: 999px; min-height: 40px; padding: 0 16px; font-family: "Montserrat", sans-serif; font-weight: 700; border: 1px solid #E0E0E0; background: #FFF; color: #000; }
+body.dk-inner .res-share-btn:hover { background: #FEF9E7; border-color: #000; }
+body.dk-inner .res-share-btn--ia { background: #000; color: #FFF; border-color: #000; }
+body.dk-inner .res-share-btn--ia:hover { background: #262626; color: #FFD700; }
+body.dk-inner .res-dialog { border-radius: 28px; border: 1px solid #E0E0E0; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+body.dk-inner .res-dialog-text { border-radius: 14px; border: 1.5px solid #E0E0E0; }
+body.dk-inner .res-toast { border-radius: 14px; }
+body.dk-inner .res-prose table { border-radius: 14px; overflow: hidden; }
+body.dk-inner .res-prose th { background: #000; color: #FFF; }
+body.dk-inner .res-prose blockquote { border-left: 4px solid #FFD700; background: #FEF9E7; border-radius: 0 16px 16px 0; padding: 14px 18px; }
+body.dk-inner .res-banner { border-radius: 18px; }
+body.dk-inner .res-page a.res-card-link, body.dk-inner .res-card a { text-decoration: none; }
+
+/* ---------- Pastilles, badges et petites étiquettes des pages ---------- */
+body.dk-inner :is(.fm-tag, .fm-badge, .dossier-badge, .formule-badge, .badge-gold, .actu-tag, .actu-badge, [class*="eyebrow"]) {
+  border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: #FEF9E7; border: 1px solid #FFD700; color: #785C03;
+}
+body.dk-inner .rounded-none { border-radius: 24px !important; }
+/* Page 404 */
+body.dk-inner .err-code span { border-radius: 20px; display: inline-block; padding: 0 .18em; }
+body.dk-inner .err-links a { border-radius: 20px; background: rgba(255, 255, 255, .84); border: 1px solid #E0E0E0; box-shadow: 0 2px 6px rgba(0, 0, 0, .05); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+body.dk-inner .err-links a:hover { transform: translateY(-3px); border-color: #000; box-shadow: 0 24px 56px rgba(0, 0, 0, .14); }
+body.dk-inner .err-actions a { border-radius: 14px; font-weight: 700; }
+
+/* ---------- Actualités et événements ---------- */
+body.dk-inner .actu-card { border: 1px solid #E0E0E0; border-radius: 24px; overflow: hidden; background: rgba(255, 255, 255, .84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 2px 6px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .06); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+body.dk-inner .actu-card:hover { transform: translateY(-4px); border-color: #000; box-shadow: 0 24px 56px rgba(0, 0, 0, .14); }
+body.dk-inner .actu-thumb { border-bottom: 1px solid #E0E0E0; }
+body.dk-inner .actu-type, body.dk-inner .actu-status { border-radius: 999px; padding: 5px 12px; font-weight: 700; letter-spacing: .1em; }
+body.dk-inner .actu-type { background: #000; color: #FFD700; }
+body.dk-inner .actu-status { border: 1px solid #000; }
+body.dk-inner .actu-empty { border: 2px dashed #000; border-radius: 28px; background: rgba(255, 255, 255, .84); }
+body.dk-inner .actu-closed, body.dk-inner .actu-detail [class*="box"], body.dk-inner .actu-detail [class*="card"], body.dk-inner .actu-detail form, body.dk-inner .actu-points li { border-radius: 20px; }
+body.dk-inner .actu-title { font-family: "Montserrat", sans-serif; letter-spacing: -.02em; }

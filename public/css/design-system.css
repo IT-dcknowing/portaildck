@@ -69,10 +69,10 @@
   --dck-info:            #000000;
 
   /* Typographie */
-  --dck-font-display:    "Sora", ui-sans-serif, system-ui, sans-serif;
-  --dck-font-body:       "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --dck-font-display:    "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --dck-font-body:       "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --dck-font-script:     "Caveat", cursive;
-  --dck-font-mono:       "JetBrains Mono", ui-monospace, monospace;
+  --dck-font-mono:       "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --dck-font:            var(--dck-font-body);
   --dck-fs-dxl:          clamp(2.5rem, 6.5vw, 4.25rem);
   --dck-fs-dl:           clamp(2rem, 4.5vw, 3rem);
@@ -91,16 +91,16 @@
   --dck-space-4: 16px; --dck-space-5: 24px; --dck-space-6: 32px;
   --dck-space-7: 48px; --dck-space-8: 64px; --dck-space-9: 96px;
 
-  /* Rayons : angles droits partout (choix de marque, comme les affiches).
-     Seuls les vrais cercles (bouton de l'assistant, avatars) gardent 50 %. */
-  --dck-r-sm:    0;
-  --dck-r-md:    0;
-  --dck-r-lg:    0;
-  --dck-r-xl:    0;
-  --dck-r-full:  0;
-  --dck-r-input: 0;
-  --dck-r-card:  0;
-  --dck-radius:  0;
+  /* Rayons : design v3, cartes et champs arrondis (14 / 24 / 28 px), pastilles en capsule.
+     Les vrais cercles (bouton de l'assistant, avatars) gardent 50 %. */
+  --dck-r-sm:    8px;
+  --dck-r-md:    14px;
+  --dck-r-lg:    20px;
+  --dck-r-xl:    28px;
+  --dck-r-full:  999px;
+  --dck-r-input: 14px;
+  --dck-r-card:  24px;
+  --dck-radius:  14px;
 
   /* Ombres & focus */
   --dck-sh-sm:   0 2px 6px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);

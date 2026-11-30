@@ -10,9 +10,7 @@
     <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD700',secondary:'#785C03',ink:'#000000',surface:'#FFFFFF'},fontFamily:{sans:['"Plus Jakarta Sans"','sans-serif'],display:['Sora','sans-serif']},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
 
   <!-- Google Fonts : charte v2 (Sora, Plus Jakarta Sans, Caveat, JetBrains Mono) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  @include('partials.dk-head')
 
   <!-- Design system unique : Noir & Or -->
   <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
@@ -352,120 +350,25 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
 </style>
   @yield('styles')
   <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/dk-components.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/dk-pages.css') }}">
 </head>
-<body>
+<body class="dk-page dk-inner">
   
-  <!-- Curseur Custom -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
   @include('partials.icon-sprite')
 
   <!-- Navigation -->
-  <nav id="navbar">
-    <a href="{{ url('/') }}" class="nav-logo">
-      <img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" class="nav-logo-mark" width="600" height="196">
-    </a>
-    <ul class="nav-links">
-      <li><a href="{{ url('/') }}#services">Services</a></li>
-      <li><a href="{{ route('services.offres') }}">Offres</a></li>
-      <li><a href="{{ route('services.cga') }}">CGA</a></li>
-      <li><a href="{{ url('/') }}#digital">Solutions digitales</a></li>
-      <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
-      <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
-      <li><a href="{{ url('/ressources') }}">Ressources</a></li>
-      <li><a href="{{ url('/') }}#contact">Contact</a></li>
-    </ul>
-    <a href="{{ url('/') }}#contact" class="nav-cta" data-dck-demo="nav"><span>Consultation offerte</span></a>
-  </nav>
+  @include('partials.dk-header')
 
-  <main style="padding-top: 120px;">
+  <main class="dk-main">
       @yield('content')
   </main>
 
     <!-- Footer -->
-    <footer class="footer dck-band-dark dck-diagonal">
-        <div class="footer-content">
-        <div class="footer-col">
-            <div class="footer-logo">DC-KNOWING</div>
-            <p class="footer-desc">
-            Cabinet d'expertise agréé (FDFP / CGA) accompagnant les PME, grandes entreprises et ONG dans leur structuration juridique, financière et stratégique en Afrique francophone.
-            </p>
-        </div>
-        <div class="footer-col">
-            <div class="footer-title">Expertises</div>
-            <a href="{{ url('/') }}#offres">Création d'entreprise</a>
-            <a href="{{ url('/') }}#offres">Direction Financière (DFE)</a>
-            <a href="{{ url('/') }}#offres">Secrétariat Juridique</a>
-            <a href="{{ url('/') }}#offres">Assistance Fiscale</a>
-            <a href="{{ url('/') }}#offres">Levée de Fonds</a>
-        </div>
-        <div class="footer-col">
-            <div class="footer-title">Solutions Digitales</div>
-            @include('partials.footer-flow-links')
-        </div>
-        <div class="footer-col">
-            <div class="footer-title">Contact & Légal</div>
-            <a href="#">Cocody Riviera 2, Abidjan</a>
-            <a href="tel:+2252722421443">+225 27 22 42 14 43</a>
-            <a href="tel:+2250767131993">+225 07 67 13 19 93</a>
-            <a href="mailto:infos@dc-knowing.com">infos@dc-knowing.com</a>
-            <br>
-            <a href="#">Mentions légales</a>
-            <a href="#">Politique de confidentialité</a>
-        </div>
-        </div>
-        <div class="footer-bottom">
-        <div>© 2026 DC-KNOWING. Tous droits réservés.</div>
-        @include('partials.consent-link')
-        <div>Agrément FDFP / CGA — Référent OHADA</div>
-        </div>
-    </footer>
+    @include('partials.dk-footer')
 
-    <script>
-        // ════════════════════════════════════════════
-        // CURSEUR PERSONNALISÉ
-        // ════════════════════════════════════════════
-        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-        let ringX = mouseX, ringY = mouseY;
-        const cursor = document.getElementById('cursor');
-        const ring = document.getElementById('cursorRing');
-
-        if (window.matchMedia("(pointer: fine)").matches) {
-            document.documentElement.classList.add('cursor-custom');
-            window.addEventListener('mousemove', e => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-                cursor.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
-            });
-
-            function render() {
-                ringX += (mouseX - ringX) * 0.15;
-                ringY += (mouseY - ringY) * 0.15;
-                ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
-                requestAnimationFrame(render);
-            }
-            requestAnimationFrame(render);
-
-            // Hover effect sur les liens et boutons
-            const hoverElements = document.querySelectorAll('a, button, .toggle-switch, .offre-card, .service-card, .flow-item');
-            hoverElements.forEach(el => {
-                el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
-                el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
-            });
-        } else {
-            cursor.style.display = 'none';
-            ring.style.display = 'none';
-            document.body.style.cursor = 'auto'; // Rétablir le curseur standard sur mobile
-        }
-
-        // Effet de scroll de la navbar
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            navbar.classList.toggle('is-scrolled', window.scrollY > 50); // couleurs : portal.css
-        });
-    </script>
-    <script src="{{ asset('js/navbar.js') }}"></script>
+    <script src="{{ asset('js/dk-home.js') }}" defer></script>
     @yield('scripts')
     @include('partials.analytics')
 </body>

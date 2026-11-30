@@ -14,12 +14,13 @@ class ContactController extends Controller
             'email'      => 'required|email|max:255',
             'telephone'  => 'nullable|string|max:50',
             'entreprise' => 'nullable|string|max:255',
+            'service'    => 'nullable|string|max:255',
             'besoin'     => 'nullable|string|max:5000',
         ], ['nom' => 'nom', 'email' => 'e-mail', 'besoin' => 'besoin']);
 
         $rows = FormSubmission::fields($data, [
             'nom' => 'Nom', 'email' => 'E-mail', 'telephone' => 'Téléphone',
-            'entreprise' => 'Entreprise', 'besoin' => 'Besoin',
+            'entreprise' => 'Entreprise', 'service' => 'Service souhaité', 'besoin' => 'Besoin',
         ]);
 
         $result = $forms->handle(
@@ -30,7 +31,7 @@ class ContactController extends Controller
             subject: 'Nouvelle demande de contact — ' . $data['nom'],
             clientEmail: $data['email'],
             clientName: $data['nom'],
-            summary: FormSubmission::fields($data, ['entreprise' => 'Entreprise', 'besoin' => 'Votre message']),
+            summary: FormSubmission::fields($data, ['entreprise' => 'Entreprise', 'service' => 'Service souhaité', 'besoin' => 'Votre message']),
         );
 
         return $this->jsonResult($result->received(), 'Votre demande a été envoyée avec succès.');

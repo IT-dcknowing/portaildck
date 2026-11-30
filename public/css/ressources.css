@@ -18,7 +18,6 @@
 
 /* ── Mise en page ─────────────────────────────────────────────────────── */
 .res-page { width: min(1200px, 100% - 64px); margin: 0 auto; padding: 24px 0 96px; color: var(--dck-text); }
-.res-page *, .res-page *::before, .res-page *::after { border-radius: 0; }
 .res-head { margin-bottom: 40px; max-width: 760px; }
 .res-head .section-title { margin: 16px 0 12px; font-size: clamp(2rem, 4.5vw, 3rem); }
 .res-intro { color: var(--dck-text-muted); max-width: 62ch; margin: 0; }
