@@ -26,6 +26,8 @@ class SeoTechnicalTest extends TestCase
         parent::setUp();
         // Événement « à venir » : page publique stable quel que soit le jour du test.
         $this->travelTo(Carbon::parse('2026-12-01 09:00', 'Africa/Abidjan'));
+        // Ces tests portent sur les pages du portail : le contenu réel du centre de ressources est isolé.
+        config(['ressources.dossier' => sys_get_temp_dir() . '/dck-ressources-inexistant', 'experts' => []]);
     }
 
     public static function pages(): array

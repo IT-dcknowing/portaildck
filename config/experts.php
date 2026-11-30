@@ -28,11 +28,10 @@
 
 /*
  * ─── Auteur des articles du recueil ───────────────────────────────────────────
- * Il n'y a pas d'équipe de rédaction distincte : les articles sont rédigés par
- * le cabinet DC-KNOWING (ingénierie comptable, fiscale, sociale et digitale).
- * L'entrée reste NON PUBLIÉE tant que `biographie` est vide : à rédiger avec
- * des informations réelles et vérifiables (activité, agréments en vigueur,
- * date de création). Ne rien inventer.
+ * Il n'y a pas d'équipe de rédaction distincte : les articles sont signés
+ * « Rédigé par le Pôle Conseil — DC-KNOWING CGA », sans validation nominative.
+ * L'auteur est le cabinet lui-même (`organisation` => true : balisage
+ * Organization). Informations fournies par la direction du cabinet.
  */
 return [
     'exemple-auteur' => [
@@ -47,26 +46,29 @@ return [
     ],
 
     'dc-knowing' => [
-        'nom'            => 'DC-KNOWING',
-        'fonction'       => 'Cabinet d\'ingénierie comptable, fiscale, sociale et digitale',
-        'qualifications' => [],
-        'biographie'     => '', // à rédiger : présentation réelle du cabinet
+        'nom'            => 'Pôle Conseil — DC-KNOWING CGA',
+        'fonction'       => 'Cabinet de conseil en gestion, comptabilité, fiscalité, droit des affaires, RH et transformation digitale',
+        'qualifications' => [
+            'Société à responsabilité limitée au capital de 1 000 000 F CFA, immatriculée au RCCM sous le n° CI-ABJ-2018-B-31734',
+            'Centre de gestion agréé (CGA), agrément n° 296',
+            'Structure de formation et d’accompagnement professionnelle habilitée et agréée par le FDFP',
+        ],
+        'biographie'     => <<<'TXT'
+DC-KNOWING (DC Knowing) est un cabinet spécialisé dans le conseil en gestion, l'assistance comptable, juridique et fiscale et la transformation digitale. Constitué sous la forme d'une société à responsabilité limitée (SARL), il est immatriculé au Registre du commerce et du crédit mobilier sous le n° CI-ABJ-2018-B-31734, avec le compte contribuable n° 1864699 A. Son siège est à Abidjan (Cocody, Riviera Bonoumin, Riviera 2). Il déploie ses prestations sous la signature « The bespoke partner », le partenaire sur mesure.
+
+Sa mission est d'offrir des services de haute technicité en comptabilité (SYSCOHADA révisé), en droit des affaires (droit OHADA), en fiscalité ivoirienne et en gestion sociale, afin de libérer les dirigeants des contraintes administratives et de les accompagner dans leur mise en conformité réglementaire. Son approche repose sur l'écoute des enjeux du client, la conformité au Code général des impôts, au Code du travail et aux règles comptables SYSCOHADA, et la proximité, avec des outils digitaux connectés.
+
+Le cabinet intervient dans six domaines : comptabilité et audit ; fiscalité et déclarations ; droit des affaires et secrétariat juridique ; ressources humaines et paie ; ingénierie financière et levée de fonds ; formation professionnelle. Il combine l'expertise d'un cabinet de conseil et l'édition de ses propres logiciels interconnectés, La Suite Flow (Compta Flow, RH Flow, Sell Flow, GP Flow, Legal Flow, Task Flow, ATS Flow).
+
+La direction générale est assurée par Monsieur Keyman-Bi Irie Constant, Directeur Général et Directeur Associé. Une équipe permanente d'environ 13 collaborateurs (experts-comptables, contrôleurs de gestion, juristes, fiscalistes, développeurs et assistants) intervient auprès des TPE, PME et grands comptes.
+
+Contact : infos@dc-knowing.com · +225 27 22 42 14 43 · +225 07 67 13 19 93.
+TXT,
         'photo'          => null,
         'linkedin'       => null,
+        'organisation'   => true,
         'domaines'       => ['comptabilite-ohada', 'fiscalite', 'paie-rh', 'facturation-digitalisation', 'juridique', 'pilotage-financement'],
-        'mis_a_jour'     => null,
+        'mis_a_jour'     => '2026-11-30',
     ],
 
-    // Relecteur métier : à renseigner avec le nom réel, la fonction et les
-    // qualifications vérifiables de la personne qui relit réellement.
-    'directeur-general' => [
-        'nom'            => '',
-        'fonction'       => 'Directeur Général, Expert-Comptable Agréé',
-        'qualifications' => [],
-        'biographie'     => '',
-        'photo'          => null,
-        'linkedin'       => null,
-        'domaines'       => [],
-        'mis_a_jour'     => null,
-    ],
 ];

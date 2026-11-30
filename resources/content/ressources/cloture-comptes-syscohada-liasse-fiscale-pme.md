@@ -5,21 +5,19 @@ resume: "Une PME ivoirienne arrête ses états financiers au 31 décembre et dé
 axe: comptabilite-ohada
 categorie: "Comptabilité & SYSCOHADA révisé"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Acte uniforme OHADA relatif au droit comptable et à l’information financière (SYSCOHADA révisé)"
     autorite: "OHADA"
     reference: "États financiers annuels, comptabilité en partie double"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
+    url: "https://www.ohada.com/actualite/3349/publication-du-nouvel-acte-uniforme-relatif-au-droit-comptable-et-a-linformation-financiere-audcif.html"
   - intitule: "Code général des impôts 2026"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
     reference: "Article 35"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Les états financiers annuels sont arrêtés au 31 décembre ; en Système Normal ils comprennent le bilan, le compte de résultat, le tableau des flux de trésorerie et les notes annexes."
   - "Les flux juridiques (facture reçue) et les flux financiers (paiement) s’enregistrent séparément, en partie double."
@@ -29,7 +27,7 @@ faq:
   - question: "Quels états financiers faut-il produire en Système Normal ?"
     reponse: "Le bilan, le compte de résultat (avec les soldes intermédiaires de gestion), le tableau des flux de trésorerie (TFT) et les notes annexes qui expliquent notamment les méthodes d’évaluation des stocks et des dépréciations."
   - question: "Pourquoi dépréciation sur le montant hors taxes ?"
-    reponse: "Dans l’exemple traité, la dépréciation de 50 % est calculée sur le montant HT de la créance (2 118 644 FCFA pour 2 500 000 FCFA TTC avec une TVA à 18 %). Ce traitement est à confirmer par le relecteur avant publication. [À valider]"
+    reponse: "La dépréciation, comptable comme fiscale, se calcule sur la base hors taxes (HT) : dans l’exemple, 2 118 644 FCFA pour une créance de 2 500 000 FCFA TTC avec une TVA à 18 %."
   - question: "Quand faire le rapprochement bancaire ?"
     reponse: "Chaque mois, et non en décembre : un pointage régulier du compte 52 face aux relevés neutralise au fur et à mesure les agios et virements non identifiés."
 liens:
@@ -78,14 +76,14 @@ Au 31 décembre 2026, une PME commerciale détient une créance de 2 500 000 FCF
 
 | Compte | Débit (FCFA) | Crédit (FCFA) |
 | --- | ---: | ---: |
-| 6593 Charges pour dépréciations des créances clients | 1 059 322 | |
+| 6594 Dotations aux dépréciations sur créances | 1 059 322 | |
 | 4911 Dépréciations des risques sur clients | | 1 059 322 |
 
-*Numéros de comptes et traitement fiscal de la charge : à confirmer par le relecteur avant publication.* [À valider]
+Comptes utilisés : 4161 (clients douteux), 4911 (dépréciations des comptes clients) et 6594 (dotations aux dépréciations sur créances). *Les sociétés et noms cités sont des exemples fictifs utilisés à des fins pédagogiques.*
 
 ## Ce que l'automatisation peut apporter
 
-Selon le cabinet, Compta Flow numérise les factures d'achat par reconnaissance optique de caractères (OCR), en extrait les montants HT, TVA et TTC et propose les écritures correspondantes ; il traite des imports de factures en masse et édite la balance, le Grand Livre et un projet de bilan SYSCOHADA. Les taux de génération automatique et les volumes traités par heure annoncés dans le recueil sont à documenter par le responsable produit avant toute publication. [À valider]
+Compta Flow numérise les factures d'achat par reconnaissance optique de caractères (OCR), avec un taux de lecture de 95 %, en extrait les montants HT, TVA et TTC et propose les écritures correspondantes. Il importe jusqu'à 1 000 factures par heure et édite la balance, le Grand Livre et un projet de bilan SYSCOHADA.
 
 ## Le conseil du praticien
 

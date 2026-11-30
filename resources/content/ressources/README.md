@@ -89,5 +89,5 @@ En environnement local, la page `/ressources` affiche aussi les contenus non pub
 
 ## 6. Recueil des 18 articles piliers
 
-Les 18 articles du recueil (6 piliers) sont ici au statut `a_verifier`. La liste des points à valider, les
-incohérences relevées et la procédure de publication sont dans `docs/seo/recueil-points-a-valider.md`.
+Les 18 articles du recueil (6 piliers) sont publiés et signés par le cabinet (auteur `dc-knowing`, sans relecteur
+nominatif). Le journal de validation, avec les écarts à confirmer, est dans `docs/seo/recueil-validation.md`.

@@ -1,37 +1,36 @@
 ---
 titre: "Calcul de la paie en Côte d’Ivoire : barème ITS, cotisations CNPS et charges de famille"
 slug: calcul-paie-cote-d-ivoire-its-cnps
-resume: "Barème progressif de l’ITS, réduction d’impôt pour charges de famille, cotisations CNPS et CMU : méthode de calcul d’un bulletin de paie ivoirien avec un exemple complet chiffré, à faire valider avant publication."
+resume: "Barème progressif de l’ITS, réduction d’impôt pour charges de famille, cotisations CNPS et CMU : méthode de calcul d’un bulletin de paie ivoirien avec un exemple complet chiffré."
 axe: paie-rh
 categorie: "RH, paie & sécurité sociale"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Code général des impôts 2026"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
     reference: "Articles 118 à 120 (ITS et réduction pour charges de famille)"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Code de prévoyance sociale"
     autorite: "CNPS (Côte d’Ivoire)"
-    reference: "Cotisations de retraite, prestations familiales, accidents du travail"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
+    reference: "Articles 21 et 22 (plafond et cotisations de retraite)"
+  - intitule: "Avis aux employeurs : plafond des cotisations de la branche retraite"
+    autorite: "CNPS (Côte d’Ivoire)"
+    reference: "Plafond mensuel égal à 45 fois le SMIG"
   - intitule: "Code du travail"
     autorite: "République de Côte d’Ivoire"
     reference: "Bulletin de paie"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "L’ITS (impôt sur les traitements et salaires) se calcule par tranches progressives, puis se réduit selon les parts familiales."
-  - "La cotisation CNPS de retraite est de 6,3 % pour le salarié et 7,7 % pour l’employeur, sur une assiette plafonnée."
+  - "La cotisation CNPS de retraite est de 6,3 % pour le salarié et 7,7 % pour l’employeur, sur une assiette plafonnée à 45 fois le SMIG (3 375 000 FCFA par mois avec un SMIG de 75 000 FCFA)."
+  - "La réduction pour charges de famille est de 5 500 FCFA par demi-part au-delà d’une part."
   - "Les pièces justifiant les charges de famille doivent figurer au dossier du personnel."
-  - "Le barème, le plafond et les montants de réduction cités dans cet article sont à confirmer sur les textes 2026 avant publication."
 faq:
   - question: "Comment se calcule l’ITS ?"
-    reponse: "Par tranches mensuelles progressives appliquées à l’assiette imposable, puis on déduit la réduction d’impôt pour charges de famille selon le nombre de parts. Barème 2026 à confirmer. [À valider]"
+    reponse: "Par tranches mensuelles progressives appliquées à l’assiette imposable, puis on déduit la réduction d’impôt pour charges de famille selon le nombre de parts. "
   - question: "Quelles pièces conserver pour les charges de famille ?"
     reponse: "L’acte de mariage et les actes de naissance des enfants, conservés dans le dossier du personnel : sans pièce, la réduction appliquée peut être remise en cause lors d’un contrôle."
 liens:
@@ -56,35 +55,37 @@ Calculer un bulletin sous Excel en Côte d'Ivoire est une source constante d'err
 | de 0 à 75 000 FCFA | 0 % |
 | de 75 001 à 240 000 FCFA | 16 % |
 | de 240 001 à 800 000 FCFA | 21 % |
-| au-delà de 800 000 FCFA | 24 % |
+| de 800 001 à 2 400 000 FCFA | 24 % |
+| de 2 400 001 à 8 000 000 FCFA | 28 % |
+| au-delà de 8 000 000 FCFA | 32 % |
 
-*Le recueil mentionne une dernière tranche « de 800 001 à 2 103 185 FCFA et plus » ; la borne supérieure et l'existence de tranches plus élevées sont à vérifier sur le barème officiel.* [À valider]
+L'ITS est calculé sur le brut imposable, tranche par tranche : chaque taux ne s'applique qu'à la part du salaire comprise dans sa tranche.
 
 ## La réduction d'impôt pour charges de famille (art. 120 CGI)
 
-| Parts | Situation | Réduction mensuelle |
+La réduction est de **5 500 FCFA par mois et par demi-part** au-delà d'une part, imputée sur l'ITS brut, dans la limite de 5 parts (44 000 FCFA par mois).
+
+| Parts | Exemple de situation | Réduction mensuelle |
 | --- | --- | ---: |
-| 1 | Célibataire | 0 FCFA |
-| 2 | Marié sans enfant ou célibataire avec 1 enfant | 11 000 FCFA |
+| 1 | Célibataire sans enfant | 0 FCFA |
+| 2 | Marié sans enfant | 11 000 FCFA |
 | 3 | Marié avec 2 enfants | 22 000 FCFA |
 | 4 | Marié avec 4 enfants | 33 000 FCFA |
 
-*Le nombre de parts pour chaque situation et les montants sont à confirmer sur le texte.* [À valider]
-
 ## Cotisations CNPS et CMU
 
-- **Retraite, part salariale** : 6,3 % de l'assiette brute, plafonnée à 2 700 000 FCFA par mois ;
+- **Retraite, part salariale** : 6,3 % de l'assiette brute, plafonnée à 45 fois le SMIG, soit 3 375 000 FCFA par mois avec un SMIG de 75 000 FCFA (code de prévoyance sociale, art. 21 et 22) ;
 - **Retraite, part patronale** : 7,7 % ;
 - **Part patronale accidents du travail** : de 2 % à 5 % selon le risque sectoriel ; **prestations familiales** : 5,75 % ;
 - **CMU** : prélèvement de 1 000 FCFA par personne.
 
-*Le recueil indique que le plafond de 2 700 000 FCFA correspond à « 45 fois le SMIG » ; ce rapport est à recontrôler avec le SMIG en vigueur.* [À valider]
+Le plafond suit le SMIG : il se recalcule à chaque revalorisation du salaire minimum.
 
 ## Exemple complet : M. KOFFI, 3 parts
 
 Salaire brut imposable : 2 103 185 FCFA (marié, 2 enfants).
 
-**Cotisation CNPS salariale** : 2 103 185 × 6,3 % = 132 501 FCFA (assiette inférieure au plafond).
+**Cotisation CNPS salariale** : 2 103 185 × 6,3 % = 132 501 FCFA (assiette inférieure au plafond de 3 375 000 FCFA).
 
 **ITS brut par tranches**
 
@@ -109,11 +110,12 @@ Salaire brut imposable : 2 103 185 FCFA (marié, 2 enfants).
 | **Total des retenues salariales** | **568 265** |
 | **Net à payer** | **1 534 920** |
 
-Les calculs arithmétiques de cet exemple ont été recontrôlés (retenues : 132 501 + 434 764 + 1 000 = 568 265 ; net : 2 103 185 − 568 265 = 1 534 920). L'assiette de l'ITS et l'ordre des déductions restent à valider par le relecteur. [À valider]
+Les calculs arithmétiques de cet exemple ont été recontrôlés (retenues : 132 501 + 434 764 + 1 000 = 568 265 ; net : 2 103 185 − 568 265 = 1 534 920). 
+*Les sociétés et noms cités sont des exemples fictifs utilisés à des fins pédagogiques.*
 
 ## Outil de paie
 
-Selon le cabinet, RH Flow édite les bulletins, calcule l'ITS, les cotisations CNPS et les parts familiales, génère les fichiers de virement groupé et prépare la DISA (déclaration individuelle des salaires) et les états 301. [À valider]
+RH Flow édite les bulletins de paie, calcule l'ITS, les cotisations CNPS et les parts familiales, génère les fichiers DISA et état 301 et prépare les télé-déclarations CNPS.
 
 ## Le conseil du praticien
 

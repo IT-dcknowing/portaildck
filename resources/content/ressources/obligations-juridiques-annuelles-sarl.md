@@ -5,21 +5,18 @@ resume: "Approbation des comptes en assemblée générale dans les six mois de l
 axe: juridique
 categorie: "Droit des affaires & gouvernance"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Acte uniforme OHADA relatif au droit des sociétés commerciales et du groupement d’intérêt économique (AUSCGIE)"
     autorite: "OHADA"
     reference: "Assemblée générale ordinaire annuelle, réserve légale, dépôt des comptes"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Code général des impôts 2026"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
     reference: "Dispositions relatives à l’enregistrement des actes"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "L’assemblée générale ordinaire (AGO) d’approbation des comptes se tient dans les six mois de la clôture, soit avant le 30 juin pour un exercice clos au 31 décembre."
   - "L’ordre du jour comprend le rapport de gestion, l’approbation des états financiers, l’affectation du résultat et le quitus à la gérance."
@@ -62,17 +59,15 @@ L'AGO d'approbation des comptes est convoquée et tenue dans les **six mois suiv
 
 Les procès-verbaux d'AGO, le rapport de gestion et les états financiers sont déposés au greffe du tribunal de commerce d'Abidjan pour mettre à jour le RCCM.
 
-*Délais, ordre du jour et formalités de dépôt à confirmer sur l'Acte uniforme avant publication.* [À valider]
-
 ## Cas pratique : un prêt bloqué faute d'AGO
 
 KOUASSI & FRÈRES SARL demande un prêt d'équipement de 50 000 000 FCFA à une banque d'Abidjan. Malgré des bilans bénéficiaires, le comité de crédit refuse le dossier : il manque les procès-verbaux d'AGO approuvant les comptes des trois derniers exercices et constatant l'affectation des résultats. Le cabinet est mandaté pour reconstituer le secrétariat juridique, rédiger les rapports de gestion et faire enregistrer les procès-verbaux au greffe afin de débloquer le financement.
 
-*Cas présenté comme illustratif : confirmer qu'il s'agit d'un exemple et non d'une intervention réelle du cabinet.* [À valider]
+*Les sociétés et noms cités sont des exemples fictifs utilisés à des fins pédagogiques.*
 
 ## Suivi des échéances
 
-Selon le cabinet, Legal Flow intègre les échéances de secrétariat juridique OHADA et alerte le gérant dès avril pour préparer la convocation avant le 30 juin, tandis que Task Flow planifie les diligences de rédaction des procès-verbaux, d'enregistrement et de dépôt. [À valider]
+Legal Flow intègre les échéances de secrétariat juridique OHADA et alerte le gérant dès avril pour préparer la convocation avant le 30 juin, tandis que Task Flow planifie les diligences de rédaction des procès-verbaux, d'enregistrement et de dépôt.
 
 ## Le conseil du praticien
 

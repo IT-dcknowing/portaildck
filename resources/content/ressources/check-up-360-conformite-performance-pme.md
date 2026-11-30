@@ -5,22 +5,20 @@ resume: "Le CHECK-UP 360 examine une entreprise sur six pôles (fiscalité, droi
 axe: pilotage-financement
 categorie: "Pilotage, direction financière & accompagnement PME"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Concept et méthodologie CHECK-UP 360"
     autorite: "DC-KNOWING CGA"
     reference: "Six pôles d’auscultation et livrables"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Le CHECK-UP 360 examine la PME sur six pôles, répartis en deux temps : se conformer, puis se développer."
   - "Le dirigeant repart avec un « carnet de santé de l’entreprise » : scores de conformité et de performance, carte des obligations, plan d’action à 90 jours."
   - "Un diagnostic préventif permet de repérer les faiblesses fiscales, juridiques, sociales ou financières avant la crise."
-  - "La méthode de calcul des scores doit être documentée avant toute publication."
+  - "Les dates et modalités de l’événement sont présentées dans la rubrique actualités du portail."
 faq:
   - question: "Que contient le carnet de santé de l’entreprise ?"
     reponse: "Un score de conformité sur 100, un score de performance sur 100, la carte des obligations (administrations dont relève la structure) et un plan d’action à 90 jours."
@@ -65,12 +63,10 @@ Initié par le cabinet DC-KNOWING CGA, le CHECK-UP 360 est à la fois un événe
 - la **carte des obligations**, c'est-à-dire l'inventaire des administrations dont relève l'entreprise ;
 - un **plan d'action à 90 jours** : les corrections prioritaires.
 
-*Les critères et la méthode de calcul des deux scores doivent être décrits publiquement ; la date, le lieu et les modalités de la prochaine édition sont à reprendre de la page événement du portail, sans engagement non confirmé.* [À valider]
-
 ## Ateliers pratiques
 
-Selon le cabinet, des ateliers permettent de créer sur place l'espace entreprise du participant sur Compta Flow, RH Flow ou Sell Flow afin de repartir avec un outil opérationnel. [À valider]
+Des ateliers pratiques permettent de créer sur place l'espace entreprise du participant sur Compta Flow, RH Flow ou Sell Flow afin de repartir avec un outil opérationnel.
 
 ## Le conseil du praticien
 
-Connaître la note exacte de santé de son entreprise est le premier pas vers la sérénité. Redresser un score de conformité de 40/100 à 85/100 est un objectif de progression illustratif : il augmente la confiance des partenaires et des investisseurs, sans qu'aucune valorisation ne soit garantie.
+Connaître la note exacte de santé de son entreprise est le premier pas vers la sérénité. Redresser un score de conformité de 40/100 à 85/100 est un exemple de progression : il renforce la confiance des partenaires et des investisseurs.

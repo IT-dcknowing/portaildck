@@ -1,39 +1,35 @@
 ---
 titre: "Calendrier des échéances fiscales mensuelles et nouveautés de l’Annexe fiscale 2026"
 slug: calendrier-echeances-fiscales-annexe-fiscale-2026
-resume: "Les déclarations mensuelles de TVA, d’ITS et de retenues à la source se déposent au plus tard le 10, le 15 ou le 20 du mois suivant selon l’activité. Calendrier, pénalités de retard et nouveautés de l’Annexe fiscale 2026."
+resume: "Les déclarations et paiements mensuels (TVA, ITS, CNPS) se font au plus tard le 10 du mois pour les grandes entreprises, le 15 pour les moyennes entreprises et le 20 pour les autres. Calendrier, pénalités de retard et nouveautés de l’Annexe fiscale 2026."
 axe: fiscalite
 categorie: "Fiscalité ivoirienne"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Code général des impôts 2026"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
     reference: "Échéances déclaratives et pénalités"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Livre de procédures fiscales"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
-    reference: "Pénalités de retard"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
-  - intitule: "Annexe fiscale 2026 (loi de finances)"
+    reference: "Article 161 (pénalités de retard)"
+  - intitule: "Annexe fiscale 2026 à la loi de finances n° 2025-987 du 19 décembre 2025"
     autorite: "République de Côte d’Ivoire"
     reference: "Articles 19 et 35 et mesures sur la TVA et la fiscalité environnementale"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
-  - "Les déclarations mensuelles (TVA, ITS, retenues à la source) sont dues le 10, le 15 ou le 20 du mois suivant selon l’activité."
-  - "Les pénalités de retard sont de 10 % le premier mois, majorées de 1 % par mois supplémentaire (à confirmer)."
+  - "Les échéances mensuelles e-Impôts sont le 10 du mois (grandes entreprises), le 15 (moyennes entreprises : TVA, ITS, CNPS) et le 20 (autres entreprises)."
+  - "Le retard coûte 10 % le premier mois, majoré de 1 % par mois supplémentaire (LPF, art. 161)."
   - "L’Annexe fiscale 2026 apporte notamment un régime favorable aux startups labellisées et une traduction obligatoire des documents étrangers."
   - "Valider ses télé-déclarations à J-3 évite les saturations de la plateforme e-Impôts."
 faq:
-  - question: "Quelle est la date limite de déclaration pour une entreprise de services ?"
-    reponse: "Selon le calendrier du recueil, le 20 du mois suivant pour les entreprises de prestations de services relevant de la DGE ou de la DME ; le 15 pour les entreprises commerciales et le 10 pour les entreprises industrielles, pétrolières et minières. À confirmer sur le texte en vigueur. [À valider]"
+  - question: "Quelle est la date limite de déclaration mensuelle ?"
+    reponse: "Le 10 du mois suivant pour les grandes entreprises, le 15 pour les moyennes entreprises (TVA, ITS, CNPS) et le 20 pour les autres entreprises."
   - question: "Quelle pénalité en cas de retard ?"
-    reponse: "Le recueil cite 10 % le premier mois, majorés de 1 % par mois supplémentaire, sans compter les amendes fixes pour défaut de déclaration sur e-Impôts. Taux à confirmer sur le texte. [À valider]"
+    reponse: "10 % le premier mois, majorés de 1 % par mois supplémentaire (LPF, art. 161), sans compter les amendes fixes pour défaut de déclaration sur e-Impôts."
 liens:
   - libelle: "TEE et RME : calendrier à quatre fractions"
     url: "/ressources/tee-rme-seuils-calendrier-abattement-cga"
@@ -45,17 +41,17 @@ liens:
 
 ## Des pénalités qui pèsent sur la trésorerie
 
-Les pénalités de retard appliquées en Côte d'Ivoire sont lourdes : 10 % le premier mois, majorés de 1 % par mois supplémentaire selon le recueil, sans compter les amendes fixes pour défaut de déclaration sur e-Impôts. Connaître son calendrier selon son secteur d'activité protège la trésorerie.
+Les pénalités de retard appliquées en Côte d'Ivoire sont lourdes : 10 % le premier mois, majorés de 1 % par mois supplémentaire (art. 161 du LPF), sans compter les amendes fixes pour défaut de déclaration sur e-Impôts. Connaître son calendrier selon son secteur d'activité protège la trésorerie.
 
 ## Calendrier des échéances mensuelles (e-Impôts / DGI)
 
-Pour les entreprises relevant de la Direction des Grandes Entreprises (DGE) ou de la Direction des Moyennes Entreprises (DME), les déclarations et paiements mensuels (TVA, ITS, retenues à la source) sont dus au plus tard :
+Les déclarations et paiements mensuels sur e-Impôts (TVA, ITS, CNPS) sont dus au plus tard :
 
-| Secteur d'activité | Échéance |
+| Catégorie d'entreprise | Échéance |
 | --- | --- |
-| Entreprises industrielles, pétrolières et minières | le 10 du mois suivant |
-| Entreprises commerciales | le 15 du mois suivant |
-| Entreprises de prestations de services | le 20 du mois suivant |
+| Grandes entreprises | le 10 du mois |
+| Moyennes entreprises (TVA, ITS, CNPS) | le 15 du mois |
+| Autres entreprises | le 20 du mois |
 
 ## Nouveautés de l'Annexe fiscale 2026
 
@@ -64,11 +60,9 @@ Pour les entreprises relevant de la Direction des Grandes Entreprises (DGE) ou d
 3. **Fiscalité environnementale** : rationalisation de la taxe sur les emballages ; le carton ondulé et les emballages réutilisables sont exclus ; le tarif passe de 50 F/kg à 5 F/kg pour le verre et le métal à usage unique.
 4. **TVA à 18 %** : application aux opérations d'affacturage et suppression de certaines exonérations sectorielles.
 
-*Chaque mesure doit être rattachée à son article officiel et à sa date d'entrée en vigueur avant publication.* [À valider]
-
 ## Outil de suivi
 
-Selon le cabinet, Legal Flow configure les dates limites (10, 15 ou 20) selon la forme juridique et l'activité, envoie des notifications et des rappels WhatsApp et archive les quittances e-Impôts. [À valider]
+Legal Flow envoie des alertes WhatsApp et SMS à J-7 et J-3 avant les échéances e-Impôts et CNPS, et intègre le calendrier des quatre fractions trimestrielles de la TEE et du RME.
 
 ## Le conseil du praticien
 

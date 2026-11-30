@@ -271,13 +271,13 @@ class RessourcesTest extends TestCase
         $this->assertSame(['Accueil', 'Ressources', 'Auteur Test'], array_column($ld['BreadcrumbList']['itemListElement'], 'name'));
     }
 
-    public function test_contenu_reel_aucun_expert_ni_article_publie_par_defaut(): void
+    public function test_contenu_reel_gabarit_et_auteur_modele_jamais_publies(): void
     {
         config(['ressources.dossier' => resource_path('content/ressources'), 'experts' => require config_path('experts.php')]);
 
-        $this->assertTrue(Ressources::expertsPublies()->isEmpty(), 'Aucun expert ne doit être publié sans données réelles.');
+        $this->assertFalse(Ressources::expertsPublies()->contains('slug', 'exemple-auteur'), 'Le modèle d\'auteur ne doit jamais être publié.');
         $this->assertTrue(Ressources::articles()->contains('slug', 'exemple-gabarit'), 'Le gabarit doit être lisible.');
-        $this->assertTrue(Ressources::articlesPublies()->isEmpty());
+        $this->assertFalse(Ressources::articlesPublies()->contains('slug', 'exemple-gabarit'));
         $this->get('/ressources/exemple-gabarit')->assertNotFound();
         $this->get('/experts/exemple-auteur')->assertNotFound();
 

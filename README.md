@@ -43,9 +43,9 @@ l'équipe + confirmation au participant).
 ## Centre de ressources
 
 `/ressources` : articles experts en Markdown (`resources/content/ressources/`), regroupés en six axes
-(`config/ressources.php`). Les 18 articles du recueil d'articles piliers y sont intégrés au statut `a_verifier` :
-invisibles en production tant que leurs sources, calculs, promesses produit, auteur et relecteur ne sont pas validés
-(`docs/seo/recueil-points-a-valider.md`). `php artisan ressources:registre` liste l'état de chaque article.
+(`config/ressources.php`) et signés par le cabinet (`config/experts.php`, entrée `dc-knowing`). Les 18 articles du
+recueil d'articles piliers sont publiés ; leur journal de validation est dans `docs/seo/recueil-validation.md`.
+`php artisan ressources:registre` liste l'état de chaque article.
 
 ## Design system (charte v2 — noir / blanc / jaune)
 

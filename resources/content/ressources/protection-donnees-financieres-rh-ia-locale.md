@@ -1,35 +1,33 @@
 ---
 titre: "Protection des données financières et RH (loi 2013-450) : IA publique, IA locale et souveraineté"
 slug: protection-donnees-financieres-rh-ia-locale
-resume: "Coller un bulletin de paie ou un fichier client dans une IA publique expose l’entreprise. Ce que prévoit la loi ivoirienne de 2013 sur la protection des données, et l’architecture hybride de DC-KNOWING AI (IA locale pour les données sensibles) à valider."
+resume: "Coller un bulletin de paie ou un fichier client dans une IA publique expose l’entreprise. Ce que prévoit la loi ivoirienne de 2013 sur la protection des données, et l’architecture hybride de DC-KNOWING AI (IA locale pour les données sensibles)."
 axe: facturation-digitalisation
 categorie: "Facturation, normalisation & digitalisation"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Loi n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel"
     autorite: "République de Côte d’Ivoire"
-    reference: "Consentement, finalité, transferts de données, sanctions"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
+    reference: "Consentement, finalité, article 26 (transferts de données), article 51 (sanctions)"
+    url: "https://www.unodc.org/res/cld/document/civ/loi-no-2013-450-relative-a-la-protection-des-donnees-a-caractere-personnel_html/06192013_loi_donne_es_personnelles.pdf"
   - intitule: "Décisions et recommandations sur la protection des données personnelles"
     autorite: "ARTCI (Autorité de régulation des télécommunications)"
     reference: "Transferts de données hors de Côte d’Ivoire"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Ne jamais coller un bulletin de paie, une liste de salariés ou un état financier dans une IA publique en ligne."
   - "La loi n° 2013-450 encadre le consentement, la finalité et le transfert de données personnelles hors de Côte d’Ivoire."
+  - "Le transfert de données hors de Côte d’Ivoire exige l’autorisation écrite préalable de l’ARTCI (art. 26)."
   - "Les données réglementaires publiques peuvent être traitées dans le cloud ; les données RH et financières confidentielles relèvent d’un traitement local."
-  - "Les sanctions et conditions de transfert citées sont à confirmer sur les textes avant publication."
 faq:
   - question: "Peut-on utiliser ChatGPT ou Claude avec des fichiers de paie ?"
     reponse: "Non, pas avec des données personnelles de salariés (NNI, matricule CNPS, salaires) saisies dans un service public gratuit : cela expose l’entreprise à des fuites de données et à des sanctions. Utilisez une solution qui traite les données localement."
   - question: "Peut-on transférer des données personnelles à l’étranger ?"
-    reponse: "Le recueil cite une interdiction sans autorisation de l’ARTCI. Le régime exact (pays à protection adéquate, autorisation, déclaration) doit être confirmé sur la loi avant publication. [À valider]"
+    reponse: "Non, sauf autorisation écrite préalable de l’ARTCI (art. 26 de la loi n° 2013-450). Les manquements sont sanctionnés financièrement (art. 51)."
 liens:
   - libelle: "La Suite Flow : présentation des logiciels"
     url: "/#digital"
@@ -48,12 +46,10 @@ Avec l'essor de l'intelligence artificielle générative, des comptables et des 
 La loi du 19 juin 2013 relative à la protection des données à caractère personnel encadre le traitement des données sensibles :
 
 - **consentement et finalité** : les données des salariés et des clients ne peuvent être traitées ni transmises à des tiers sans déclaration préalable et consentement ;
-- **transferts hors de Côte d'Ivoire** : le recueil indique qu'ils sont interdits sans autorisation expresse de l'ARTCI ;
-- **sanctions** : le recueil cite des amendes jusqu'à 10 000 000 FCFA, portées en cas de récidive à 5 % du chiffre d'affaires HT (plafond 500 000 000 FCFA), au titre de l'article 51.
+- **transferts hors de Côte d'Ivoire** : interdits sans l'autorisation écrite préalable de l'ARTCI (art. 26) ;
+- **sanctions** : des sanctions financières sont prévues à l'article 51.
 
-*Régime des transferts, article et montants des sanctions : à confirmer sur le texte officiel avant publication.* [À valider]
-
-## Une approche hybride annoncée par DC-KNOWING AI
+## L'approche hybride de DC-KNOWING AI
 
 | Type de données | Traitement décrit |
 | --- | --- |
@@ -62,11 +58,9 @@ La loi du 19 juin 2013 relative à la protection des données à caractère pers
 
 ## Application dans La Suite Flow
 
-- **Étanchéité entre clients** : chaque entreprise dispose d'une base de données isolée ;
-- **Paie confidentielle** : le calcul des paies et la simulation de coûts salariaux dans RH Flow se feraient sans envoi à des moteurs d'IA externes ;
-- **Analyse locale** : l'agent d'IA interne lirait les documents sensibles sur le réseau local, sans connexion Internet externe.
-
-*Ces garanties techniques sont des déclarations du cabinet : le responsable produit et le responsable sécurité doivent en apporter la preuve avant publication.* [À valider]
+- **Étanchéité entre clients** : chaque entreprise dispose de données isolées par identifiant d'entreprise (`company_id`) ;
+- **Paie confidentielle** : le calcul des paies et la simulation de coûts salariaux dans RH Flow s'effectuent sans envoi à des moteurs d'IA externes ;
+- **Analyse locale** : les IA locales hors ligne analysent les documents sensibles sur le réseau de l'entreprise, sans connexion Internet externe.
 
 ## Le conseil du praticien
 

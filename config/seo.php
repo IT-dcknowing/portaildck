@@ -39,7 +39,7 @@ return [
     'organization' => [
         'type'        => 'ProfessionalService',
         'name'        => 'DC-KNOWING',
-        'legal_name'  => null, // à fournir : raison sociale exacte (RCCM)
+        'legal_name'  => 'DC-KNOWING SARL',
         'description' => "Cabinet d'accompagnement et de conseil aux entreprises en Côte d'Ivoire : juridique, comptabilité, fiscalité, CGA, paie et RH, formation et solutions digitales Flow.",
         'logo'        => 'images/logo-dc-knowing-noir.png',
         'email'       => 'infos@dc-knowing.com',

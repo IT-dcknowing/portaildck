@@ -1,26 +1,24 @@
 ---
 titre: "La « saisie unique » : de la caisse Sell Flow à la comptabilité, sans double saisie"
 slug: une-seule-saisie-sell-flow-comptabilite
-resume: "Dans une PME, la vente est souvent saisie trois fois : en caisse, dans Excel puis chez le comptable. Le principe de saisie unique à la source, l’écriture comptable générée pour une vente de 118 000 FCFA TTC et ses bénéfices, avec les points produit à valider."
+resume: "Dans une PME, la vente est souvent saisie trois fois : en caisse, dans Excel puis chez le comptable. Le principe de saisie unique à la source, l’écriture comptable générée pour une vente de 118 000 FCFA TTC et ses bénéfices pour la PME."
 axe: facturation-digitalisation
 categorie: "Facturation, normalisation & digitalisation"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Acte uniforme OHADA relatif au droit comptable et à l’information financière (SYSCOHADA révisé)"
     autorite: "OHADA"
     reference: "Piste d’audit et intégrité des écritures"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Une opération n’est enregistrée qu’une fois, dans l’application où elle se produit, puis alimente automatiquement les autres."
   - "Une vente de 118 000 FCFA TTC se traduit par trois lignes d’écriture : encaissement, vente HT et TVA collectée."
   - "La piste d’audit relie l’écriture comptable à la facture d’origine."
-  - "Le fonctionnement de ces flux dans La Suite Flow est à confirmer par le responsable produit avant publication."
+  - "Sell Flow, Compta Flow, Legal Flow et RH Flow sont interconnectés au sein de La Suite Flow."
 faq:
   - question: "Qu’est-ce que la double saisie ?"
     reponse: "C’est le fait d’enregistrer une même vente plusieurs fois : au logiciel de caisse, dans un fichier Excel d’encaissements, puis chez le cabinet comptable. Elle génère des erreurs de report et des retards."
@@ -51,8 +49,6 @@ La philosophie décrite par DC-KNOWING pour La Suite Flow : **une opération n'e
 | RH Flow (validation des paies) | Compta Flow | Classes 66, 431 et 421 |
 | Compta Flow (grand livre, bilan) | Legal Flow | Échéancier fiscal |
 
-*Ce schéma décrit l'architecture annoncée de La Suite Flow ; chaque flux est à confirmer comme disponible en production.* [À valider]
-
 ## Démonstration comptable
 
 Un caissier valide une vente de 118 000 FCFA TTC (dont 18 000 FCFA de TVA) sur l'interface POS.
@@ -68,9 +64,11 @@ Un caissier valide une vente de 118 000 FCFA TTC (dont 18 000 FCFA de TVA) sur l
 
 3. **Effets décrits** : le solde de caisse est actualisé, le stock est décrémenté en temps réel, la TVA collectée alimente le projet de déclaration e-Impôts dans Legal Flow, sans ressaisie comptable.
 
+*Les sociétés et noms cités sont des exemples fictifs utilisés à des fins pédagogiques.*
+
 ## Bénéfices attendus pour la PME
 
-- **Moins d'erreurs de saisie** : moins d'inversions de chiffres et d'omissions de factures ; l'objectif de suppression totale des erreurs annoncé dans le recueil n'est pas retenu sans preuve technique ;
+- **Moins d'erreurs de saisie** : plus d'inversions de chiffres ni d'omissions de factures liées à la ressaisie ;
 - **Transparence** : compte d'exploitation et résultat actualisés au jour le jour sur Task Flow ;
 - **Piste d'audit** : lors d'un contrôle fiscal, remontée de l'écriture comptable au bilan jusqu'à la facture FNE d'origine numérisée.
 

@@ -5,21 +5,21 @@ resume: "La facture normalisée électronique de la DGI impose des mentions pré
 axe: facturation-digitalisation
 categorie: "Facturation, normalisation & digitalisation"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Code général des impôts 2026"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
     reference: "Articles 144, 145 et 145 bis"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Livre de procédures fiscales"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
     reference: "Articles 13 bis à 13 sexies et 168"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
+  - intitule: "Ordonnance n° 2015-182 (identifiant unique)"
+    autorite: "République de Côte d’Ivoire"
+    reference: "Identifiant unique (IDU) de 14 caractères alphanumériques"
 a_retenir:
   - "Tout professionnel doit délivrer une facture normalisée électronique à chaque vente ou prestation (art. 144 CGI)."
   - "Une facture B2B doit porter le NCC du client, faute de quoi elle peut être rejetée et empêcher la déduction de TVA du client."
@@ -29,7 +29,7 @@ faq:
   - question: "Quelles mentions une facture normalisée doit-elle comporter ?"
     reponse: "L’identification de l’émetteur (raison sociale, adresse, NCC, IDU, régime, centre des impôts), celle du client (NCC pour les professionnels), le détail de la transaction (date et heure, numéro séquentiel, désignation, prix HT, TVA, TTC, mode de règlement) et les éléments de sécurité DGI (QR Code, numéro de normalisation)."
   - question: "Que risque une entreprise qui émet des factures non normalisées ?"
-    reponse: "Le recueil cite une amende égale à 100 % du montant de la transaction et une fermeture administrative temporaire (art. 168 LPF). Sanction à confirmer sur le texte officiel. [À valider]"
+    reponse: "Une amende par facture non émise (art. 168 du LPF) : 10 000 FCFA pour la TEE et le RME, 30 000 FCFA pour le réel simplifié et 50 000 FCFA pour le réel normal. Sans régularisation sous 72 heures, la fermeture administrative du magasin peut être prononcée."
 liens:
   - libelle: "Sell Flow, caisse et facturation de La Suite Flow"
     url: "/#digital"
@@ -47,16 +47,20 @@ La généralisation de la facture normalisée électronique (FNE) par la Directi
 
 | Bloc | Mentions |
 | --- | --- |
-| Émetteur | Raison sociale, adresse complète, NCC (numéro de compte contribuable), IDU (identifiant unique à 14 caractères), régime d'imposition (TEE, RME, réel), centre des impôts de rattachement |
+| Émetteur | Raison sociale, adresse complète, NCC (numéro de compte contribuable), IDU (identifiant unique de 14 caractères alphanumériques), régime d'imposition (TEE, RME, réel), centre des impôts de rattachement |
 | Client | Nom ou raison sociale, adresse, NCC obligatoire pour toute vente à un professionnel |
 | Transaction | Date et heure, numéro séquentiel unique et ininterrompu, désignation exacte, prix unitaire HT, taux de TVA, total TTC, mode de règlement |
 | Sécurité DGI | QR Code fiscal scannable certifié par l'API de la DGI et numéro de normalisation FNE |
 
-*Format de l'IDU et liste exacte des mentions à confirmer sur les textes.* [À valider]
+## Sanctions (art. 168 LPF)
 
-## Sanctions citées (art. 168 LPF)
+| Régime de l'entreprise | Amende par facture non émise |
+| --- | ---: |
+| TEE et RME | 10 000 FCFA |
+| Réel simplifié | 30 000 FCFA |
+| Réel normal | 50 000 FCFA |
 
-Le recueil cite, pour l'émission de factures non normalisées ou la dissimulation de ventes, une amende égale à 100 % du montant de la transaction et une fermeture administrative temporaire de l'établissement. [À valider]
+Sans régularisation sous 72 heures, le magasin s'expose à une fermeture administrative.
 
 ## Interconnexion et mode déconnecté
 
@@ -66,7 +70,7 @@ Le recueil cite, pour l'émission de factures non normalisées ou la dissimulati
 
 ## Ce que décrit Sell Flow
 
-Selon le cabinet, Sell Flow est relié à l'API FNE de la DGI, imprime le QR Code sur les tickets de caisse et les factures A4, gère l'envoi en arrière-plan lors des coupures et transmet la vente et la facture à Compta Flow. Le statut de l'interconnexion avec la DGI et les performances annoncées sont à confirmer par le responsable produit. [À valider]
+Sell Flow est interconnecté nativement à l'API FNE de la DGI : il imprime le QR Code fiscal sur les tickets de caisse et les factures A4, et met les ventes en file d'attente hors ligne en cas de coupure réseau avant de les transmettre au retour de la connexion. La vente et la facture sont ensuite transmises à Compta Flow.
 
 ## Le conseil du praticien
 

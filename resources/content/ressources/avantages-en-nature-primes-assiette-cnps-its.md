@@ -5,25 +5,21 @@ resume: "Logement, véhicule, primes régulières, prime de transport et prime d
 axe: paie-rh
 categorie: "RH, paie & sécurité sociale"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Code de prévoyance sociale"
     autorite: "CNPS (Côte d’Ivoire)"
     reference: "Article 23 (assiette des cotisations)"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Code du travail"
     autorite: "République de Côte d’Ivoire"
     reference: "Articles 31.1 et 31.7"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Code général des impôts 2026"
     autorite: "Direction Générale des Impôts (Côte d’Ivoire)"
     reference: "Articles 116 et 118"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Les cotisations CNPS portent sur l’ensemble des salaires, y compris avantages en nature et indemnités diverses."
   - "Seul le remboursement de frais réels, justifiés et engagés pour le travail est exclu de l’assiette."
@@ -31,7 +27,7 @@ a_retenir:
   - "La prime de représentation est exonérée d’ITS dans la limite de 10 % de la rémunération brute, si elle est réellement utilisée conformément à son objet."
 faq:
   - question: "Le logement de fonction est-il soumis à la CNPS ?"
-    reponse: "Oui : selon l’article 23 du Code de prévoyance sociale cité dans le recueil, les avantages en nature sont intégrés à l’assiette. Ils sont aussi valorisés pour l’ITS."
+    reponse: "Oui : selon l’article 23 du Code de prévoyance sociale, les avantages en nature sont intégrés à l’assiette. Ils sont aussi valorisés pour l’ITS."
   - question: "Une indemnité peut-elle être qualifiée de remboursement de frais sans justificatifs ?"
     reponse: "Non : la CNPS rejette toute exonération non documentée. Les factures et pièces des dépenses engagées doivent être conservées."
 liens:
@@ -72,11 +68,11 @@ Les cotisations sont assises sur l'ensemble des salaires, avantages en nature et
 | Prime de transport | 30 000 | Exonérée d'ITS dans la limite réglementaire |
 | Prime de représentation | 200 000 | Exonérée d'ITS jusqu'à 10 % de la rémunération brute |
 
-*Le traitement de la prime de transport et de la prime de représentation au regard de la CNPS, ainsi que la base de calcul des 10 %, sont à confirmer par le relecteur.* [À valider]
+*Les sociétés et noms cités sont des exemples fictifs utilisés à des fins pédagogiques.*
 
 ## Outil de paramétrage
 
-Selon le cabinet, RH Flow sépare les indemnités représentatives de frais des éléments de salaire, calcule le plafond d'exonération de 10 % et génère la déclaration mensuelle CNPS. [À valider]
+RH Flow sépare les indemnités représentatives de frais des éléments de salaire, calcule le plafond d'exonération de 10 % et prépare la déclaration mensuelle CNPS.
 
 ## Le conseil du praticien
 

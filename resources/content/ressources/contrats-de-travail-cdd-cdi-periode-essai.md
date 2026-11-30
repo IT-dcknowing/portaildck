@@ -5,25 +5,22 @@ resume: "Mentions obligatoires, période d’essai écrite (1, 2 ou 3 mois selon
 axe: juridique
 categorie: "Droit des affaires & gouvernance"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
-  - intitule: "Loi n° 2015-532 portant Code du travail"
+  - intitule: "Loi n° 2015-532 du 20 juillet 2015 portant Code du travail, modifiée par l’ordonnance n° 2021-902 du 22 décembre 2021"
     autorite: "République de Côte d’Ivoire"
     reference: "Articles 14.3, 16.1 et 16.5"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
+    url: "https://faolex.fao.org/docs/pdf/ivc207091.pdf"
   - intitule: "Décret n° 96-198"
     autorite: "République de Côte d’Ivoire"
     reference: "Articles 2 et 4 (contrat de travail, période d’essai)"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Convention collective interprofessionnelle de 1977"
     autorite: "Partenaires sociaux (Côte d’Ivoire)"
     reference: "Classification professionnelle"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Un contrat de travail doit être écrit et comporter des mentions précises (employeur, salarié, nature, durée, catégorie, salaire, convention collective)."
   - "La période d’essai doit être stipulée par écrit : à défaut, le contrat est définitif dès le premier jour."
@@ -33,7 +30,7 @@ faq:
   - question: "La période d’essai doit-elle être écrite ?"
     reponse: "Oui. À défaut d’écrit, le contrat est réputé définitif dès le premier jour. Elle doit être signée avant la prise de poste effective."
   - question: "Un CDD verbal est-il valable ?"
-    reponse: "Selon le cas pratique du recueil, l’absence d’écrit mentionnant le terme et l’essai fait considérer l’engagement comme un CDI dès le premier jour (art. 14.3 du Code du travail), et la rupture brutale ouvre droit à dommages et intérêts. Article à confirmer. [À valider]"
+    reponse: "L’absence d’écrit mentionnant le terme et l’essai fait considérer l’engagement comme un CDI dès le premier jour (art. 14.3 du Code du travail), et la rupture brutale ouvre droit à dommages et intérêts."
 liens:
   - libelle: "RH Flow, logiciel de paie et de ressources humaines"
     url: "https://rhflow.dc-knowing.com/"
@@ -73,20 +70,20 @@ Elle doit être stipulée par écrit. À défaut, le contrat est réputé défin
 
 ## Clauses nulles de plein droit
 
-- **Clause de non-concurrence après la fin du contrat** : nulle selon l'article 16.5 du Code du travail cité dans le recueil ;
+- **Clause de non-concurrence après la fin du contrat** : nulle de plein droit (art. 16.5 du Code du travail) ;
 - **Sanctions pécuniaires** : amendes et retenues sur salaire à titre disciplinaire interdites (art. 16.1).
 
-*Références d'articles et durées à confirmer sur les textes en vigueur (le recueil mentionne un « Code du travail 2023 » alors que la loi citée est la loi n° 2015-532).* [À valider]
+Le Code du travail est la loi n° 2015-532 du 20 juillet 2015, modifiée par l'ordonnance n° 2021-902 du 22 décembre 2021.
 
 ## Cas pratique : un CDD non écrit
 
 Un employeur engage verbalement un chef d'équipe pour 6 mois. Au bout de 2 mois, il veut mettre fin au contrat sans préavis en invoquant une période d'essai. Faute d'écrit initial mentionnant l'essai et le terme du CDD, l'engagement est réputé être un CDI dès le premier jour. La rupture brutale constitue un licenciement abusif et ouvre droit à des dommages et intérêts.
 
-*Cas illustratif à confirmer par le relecteur juridique.* [À valider]
+*Les sociétés et noms cités sont des exemples fictifs utilisés à des fins pédagogiques.*
 
 ## Outil
 
-Selon le cabinet, RH Flow génère des contrats conformes aux modèles ivoiriens, alerte avant la fin de la période d'essai ou d'un CDD et archive les contrats signés. [À valider]
+RH Flow génère des contrats de travail conformes aux modèles ivoiriens, alerte avant la fin de la période d'essai ou d'un CDD et archive les contrats signés.
 
 ## Le conseil du praticien
 

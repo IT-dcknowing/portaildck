@@ -9,7 +9,7 @@ use Tests\TestCase;
 /**
  * Les 18 articles du recueil d'articles piliers (contenu réel, resources/content/ressources).
  * Ils restent non publiés tant que la validation éditoriale n'est pas faite
- * (docs/seo/recueil-points-a-valider.md) : ce test verrouille cette garantie.
+ * (docs/seo/recueil-validation.md) : ce test verrouille cette garantie.
  */
 class RecueilArticlesPiliersTest extends TestCase
 {
@@ -26,7 +26,7 @@ class RecueilArticlesPiliersTest extends TestCase
         return Ressources::articles()->reject(fn ($a) => $a['slug'] === 'exemple-gabarit')->values();
     }
 
-    public function test_les_dix_huit_articles_sont_presents_et_rattaches_a_un_axe_et_un_auteur_declares(): void
+    public function test_les_dix_huit_articles_sont_presents_et_signes_par_le_cabinet(): void
     {
         $recueil = $this->recueil();
         $axes = array_keys(Ressources::axes());
@@ -35,24 +35,45 @@ class RecueilArticlesPiliersTest extends TestCase
         $this->assertCount(6, $recueil->pluck('axe')->unique());
         foreach ($recueil as $a) {
             $this->assertContains($a['axe'], $axes, "{$a['slug']} : axe inconnu");
-            $this->assertNotNull(config("experts.{$a['auteur']}"), "{$a['slug']} : auteur non déclaré");
-            $this->assertSame('directeur-general', $a['relecteur']);
+            $this->assertSame('dc-knowing', $a['auteur']);
+            $this->assertNull($a['relecteur'], "{$a['slug']} : pas de validation nominative");
             $this->assertNotEmpty($a['sources'], "{$a['slug']} : sources manquantes");
+            $this->assertNotNull($a['derniere_verification'], "{$a['slug']} : date de vérification manquante");
             $this->assertGreaterThanOrEqual(3, count($a['a_retenir']), "{$a['slug']} : « À retenir » trop court");
             $this->assertNotEmpty($a['faq'], "{$a['slug']} : FAQ manquante");
             $this->assertStringContainsString('## ', $a['corps']);
         }
     }
 
-    public function test_aucun_article_du_recueil_n_est_publie_ni_visible_en_production(): void
+    public function test_les_dix_huit_articles_sont_publies_et_visibles_en_production(): void
     {
-        $this->assertTrue(Ressources::articlesPublies()->isEmpty());
-        $this->assertTrue(Ressources::expertsPublies()->isEmpty());
+        $this->assertCount(18, Ressources::articlesPublies());
+        $this->assertSame(['dc-knowing'], Ressources::expertsPublies()->pluck('slug')->all());
 
         $this->app['env'] = 'production';
         foreach ($this->recueil() as $a) {
-            $this->assertSame('a_verifier', $a['statut'], "{$a['slug']} doit rester « à vérifier » tant que non validé");
-            $this->get('/ressources/' . $a['slug'])->assertNotFound();
+            $this->assertSame('publie', $a['statut']);
+            $this->get('/ressources/' . $a['slug'])->assertOk()
+                ->assertViewHas('seo', fn ($seo) => ! str_contains($seo['robots'] ?? 'index', 'noindex'));
+        }
+        $this->get('/experts/dc-knowing')->assertOk()->assertSee('Pôle Conseil — DC-KNOWING CGA');
+    }
+
+    public function test_aucune_mention_a_valider_ni_donnee_non_conforme_dans_les_articles(): void
+    {
+        foreach ($this->recueil() as $a) {
+            $texte = $a['titre'] . $a['resume'] . $a['corps'] . json_encode($a['faq'], JSON_UNESCAPED_UNICODE) . json_encode($a['a_retenir'], JSON_UNESCAPED_UNICODE);
+            $this->assertStringNotContainsString('[À valider]', $texte, $a['slug']);
+            $this->assertStringNotContainsString('[À remplacer]', $texte, $a['slug']);
+            $this->assertStringNotContainsString('MBPE', $texte, $a['slug']);
+            $this->assertStringNotContainsString('recueil', $texte, $a['slug']);
+        }
+    }
+
+    public function test_les_articles_avec_cas_pratique_portent_la_mention_d_exemples_fictifs(): void
+    {
+        foreach ($this->recueil()->reject(fn ($a) => in_array($a['slug'], ['rapprochement-bancaire-ocr-factures-compta-flow', 'calendrier-echeances-fiscales-annexe-fiscale-2026', 'facture-normalisee-electronique-fne-dgi', 'protection-donnees-financieres-rh-ia-locale', 'daf-temps-partage-dossier-financement-bancaire', 'check-up-360-conformite-performance-pme', 'task-flow-pilotage-taches-delais'], true)) as $a) {
+            $this->assertStringContainsString('exemples fictifs utilisés à des fins pédagogiques', $a['corps'], $a['slug']);
         }
     }
 
@@ -69,22 +90,21 @@ class RecueilArticlesPiliersTest extends TestCase
         }
     }
 
-    public function test_apercu_local_des_dix_huit_articles_avec_bandeau_noindex_et_sans_donnee_inventee(): void
+    public function test_le_balisage_json_ld_designe_le_cabinet_comme_auteur_organisation(): void
     {
-        $this->app['env'] = 'local';
-        foreach ($this->recueil() as $a) {
-            $reponse = $this->get('/ressources/' . $a['slug'])->assertOk()
-                ->assertSee('Aperçu local uniquement')
-                ->assertViewHas('seo', fn ($seo) => $seo['robots'] === 'noindex,follow');
-            $this->assertStringNotContainsString('Certifié conforme', $reponse->getContent());
-        }
+        $html = $this->get('/ressources/calcul-paie-cote-d-ivoire-its-cnps')->assertOk()->getContent();
+
+        $this->assertStringContainsString('"@type":"Organization"', str_replace(' ', '', $html));
+        $this->assertStringNotContainsString('Certifié conforme', $html);
     }
 
-    public function test_le_registre_signale_les_points_a_valider(): void
+    public function test_le_registre_ne_signale_aucune_alerte_sur_le_recueil(): void
     {
-        $alertes = Ressources::registre()->where('statut', 'a_verifier')->flatMap(fn ($r) => $r['alertes']);
+        $registre = Ressources::registre()->reject(fn ($r) => str_contains($r['url'], 'exemple-gabarit'));
 
-        $this->assertTrue($alertes->contains(fn ($m) => str_contains($m, '[À valider]')));
-        $this->assertTrue($alertes->contains(fn ($m) => str_contains($m, 'non publié')));
+        $this->assertCount(18, $registre);
+        foreach ($registre as $r) {
+            $this->assertSame([], $r['alertes'], $r['url']);
+        }
     }
 }

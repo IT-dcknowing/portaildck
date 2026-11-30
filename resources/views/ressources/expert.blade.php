@@ -21,7 +21,13 @@
     'url'        => $urlProfil,
     'inLanguage' => 'fr-CI',
     'dateModified' => $e['mis_a_jour'],
-    'mainEntity' => array_filter([
+    'mainEntity' => $e['organisation'] ? array_filter([
+      '@type'       => 'Organization',
+      '@id'         => $base . '/#organization',
+      'name'        => $e['nom'],
+      'description' => implode(' ', $paragraphes),
+      'url'         => $urlProfil,
+    ]) : array_filter([
       '@type'       => 'Person',
       '@id'         => $urlProfil . '#person',
       'name'        => $e['nom'],

@@ -1,25 +1,22 @@
 ---
 titre: "Travailleurs journaliers et occasionnels : bulletin de paie, indemnités et cotisations CNPS"
 slug: travailleurs-journaliers-occasionnels-gestion-sociale
-resume: "Un journalier doit recevoir un bulletin de paie, même pour une seule journée, avec indemnité de congé payé et gratification au prorata. Exemple chiffré d’une mission de 5 jours et solution de pointage GP Flow à valider."
+resume: "Un journalier doit recevoir un bulletin de paie, même pour une seule journée, avec indemnité de congé payé et gratification au prorata. Exemple chiffré d’une mission de 5 jours et pointage GP Flow par QR Code et GPS."
 axe: paie-rh
 categorie: "RH, paie & sécurité sociale"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Convention collective interprofessionnelle de 1977, annexe relative aux travailleurs journaliers"
     autorite: "Partenaires sociaux (Côte d’Ivoire)"
     reference: "Articles 5, 6 et 7"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
   - intitule: "Code du travail"
     autorite: "République de Côte d’Ivoire"
     reference: "Travail occasionnel et bulletin de paie"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Tout paiement de salaire, même pour une journée, donne lieu à un bulletin de paie individuel."
   - "En fin de mission, le journalier perçoit une indemnité de congé payé (1/12) et une gratification au prorata, et, si sa présence dépasse trois mois, une indemnité de précarité."
@@ -27,7 +24,7 @@ a_retenir:
   - "Conserver registres d’émargement et bulletins : ils prouvent l’enregistrement du travailleur en cas d’accident."
 faq:
   - question: "Faut-il un bulletin de paie pour une seule journée de travail ?"
-    reponse: "Oui. Selon l’article 5 de l’annexe citée dans le recueil, tout paiement de salaire, même pour quelques heures, est justifié par un bulletin individuel."
+    reponse: "Oui. Selon l’article 5 de l’annexe, tout paiement de salaire, même pour quelques heures, est justifié par un bulletin individuel."
   - question: "Pourquoi conserver le registre d’émargement ?"
     reponse: "En cas d’accident du travail, la prise en charge par la CNPS suppose la preuve de l’enregistrement de l’ouvrier."
 liens:
@@ -62,11 +59,13 @@ Un ouvrier journalier effectue 40 heures sur 5 jours pour une paie brute de 50 0
 | Gratification au prorata | 3 750 |
 | **Total brut à payer** | **57 917** |
 
-Le montant versé fait l'objet d'une déclaration au titre des cotisations sociales. *Le mode de calcul de la gratification au prorata (3 750 FCFA) est à documenter par le relecteur.* [À valider]
+Le montant versé fait l'objet d'une déclaration au titre des cotisations sociales. Dans cet exemple, la gratification au prorata est de 3 750 FCFA.
+
+*Les sociétés et noms cités sont des exemples fictifs utilisés à des fins pédagogiques.*
 
 ## GP Flow, module de RH Flow
 
-Selon le cabinet, GP Flow gère le pointage de terrain par QR Code mobile ou par GPS, édite des fiches de paie journalières ou par quinzaine avec l'indemnité de congé, et consolide la paie des journaliers pour la déclaration CNPS mensuelle. [À valider]
+GP Flow gère le pointage de terrain par QR Code dynamique et par géolocalisation GPS, édite des fiches de paie journalières ou par quinzaine avec l'indemnité de congé, et consolide la paie des journaliers pour la déclaration CNPS mensuelle.
 
 ## Le conseil du praticien
 

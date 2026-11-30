@@ -34,8 +34,8 @@
     'datePublished'    => $a['publie_le_iso'],
     'dateModified'     => $a['mis_a_jour_iso'],
     'author'           => [
-      '@type' => 'Person',
-      '@id'   => Ressources::urlExpert($auteur['slug']) . '#person',
+      '@type' => $auteur['organisation'] ? 'Organization' : 'Person',
+      '@id'   => $auteur['organisation'] ? $base . '/#organization' : Ressources::urlExpert($auteur['slug']) . '#person',
       'name'  => $auteur['nom'],
       'url'   => Ressources::urlExpert($auteur['slug']),
     ],

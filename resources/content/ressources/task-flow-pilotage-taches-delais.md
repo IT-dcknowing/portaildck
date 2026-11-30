@@ -1,31 +1,29 @@
 ---
 titre: "Piloter les tâches, suivre les collaborateurs et tenir les délais avec Task Flow"
 slug: task-flow-pilotage-taches-delais
-resume: "Une tâche efficace a un responsable, une échéance et un statut lisible. Comment Task Flow organise le travail d’une PME (tableau Kanban, rapport hebdomadaire, lien avec les autres logiciels de La Suite Flow) et quels effets mesurer."
+resume: "Une tâche efficace a un responsable, une échéance et un statut lisible. Comment Task Flow organise le travail d’une PME : tableau Kanban, rapport hebdomadaire, lien avec les autres logiciels de La Suite Flow."
 axe: pilotage-financement
 categorie: "Pilotage, direction financière & accompagnement PME"
 auteur: dc-knowing
-relecteur: directeur-general
-publie_le: 2026-11-27
-mis_a_jour: 2026-11-27
-# derniere_verification : à renseigner par le relecteur une fois les sources et calculs contrôlés
-prochaine_revision: 2026-12-15
-statut: a_verifier   # passer à « publie » uniquement après la procédure de docs/seo/recueil-points-a-valider.md
+publie_le: 2026-11-30
+mis_a_jour: 2026-11-30
+derniere_verification: 2026-11-30
+prochaine_revision: 2027-03-31
+statut: publie
 sources:
   - intitule: "Bonnes pratiques de pilotage opérationnel et de traçabilité des diligences"
     autorite: "DC-KNOWING"
     reference: "Principes internes de gestion des tâches"
-    # url : lien vers le texte officiel à ajouter ; consulte_le : date de consultation
 a_retenir:
   - "Chaque tâche doit avoir un responsable désigné, une échéance ferme et un statut lisible (à faire, en cours, en révision, clôturé)."
-  - "Task Flow, tableau Kanban, est décrit comme relié aux autres logiciels de La Suite Flow, qui y créent automatiquement des tâches."
+  - "Task Flow est relié aux autres logiciels de La Suite Flow, qui y créent automatiquement des tâches."
   - "Un rapport hebdomadaire récapitule tâches exécutées, délais respectés et retards."
-  - "Les gains annoncés (visibilité, réduction des retards) doivent être mesurés avant publication."
+  - "Le tableau Kanban donne au dirigeant une vue permanente sur la charge de chaque collaborateur et sur les délais."
 faq:
   - question: "Quelles sont les exigences minimales pour une tâche ?"
     reponse: "Un responsable identifié, une date d’échéance ferme et un statut lisible : à faire, en cours, en révision ou clôturé."
   - question: "Comment organiser le suivi en équipe ?"
-    reponse: "Le recueil conseille une réunion hebdomadaire de 15 minutes le lundi matin autour du tableau Task Flow pour aligner l’équipe sur les priorités de la semaine."
+    reponse: "Il est conseillé d’instaurer une réunion hebdomadaire de 15 minutes le lundi matin autour du tableau Task Flow pour aligner l’équipe sur les priorités de la semaine."
 liens:
   - libelle: "Task Flow, pilotage des tâches de La Suite Flow"
     url: "/#digital"
@@ -49,13 +47,11 @@ L'opacité de la gestion interne freine le développement des PME. Les dirigeant
 
 ## Task Flow, le cockpit de pilotage
 
-Selon le cabinet, Task Flow joue le rôle de CRM et de chef d'orchestre organisationnel de la PME :
+Task Flow joue le rôle de CRM et de chef d'orchestre organisationnel de la PME :
 
 - **interconnexion** : une vente conclue dans Sell Flow ou une alerte fiscale de Legal Flow crée automatiquement la tâche correspondante ;
 - **tableau Kanban** : visualisation des flux par projet, par collaborateur ou par client ;
 - **rapport hebdomadaire** : chaque vendredi, récapitulatif des tâches exécutées, des délais respectés et des retards.
-
-*Les automatisations et le rapport hebdomadaire sont à confirmer comme disponibles en production. Les gains annoncés dans le recueil (« visibilité à 100 % », « réduction de 40 % des retards ») ne sont pas repris sans mesure documentée.* [À valider]
 
 ## L'effet sur la relation client
 

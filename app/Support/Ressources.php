@@ -50,6 +50,7 @@ class Ressources
                 $e = array_merge([
                     'nom' => '', 'fonction' => '', 'qualifications' => [], 'biographie' => '',
                     'photo' => null, 'linkedin' => null, 'domaines' => [], 'mis_a_jour' => null,
+                    'organisation' => false, // true : l'auteur est le cabinet lui-même (balisage Organization, pas Person)
                 ], $e);
                 $e['slug'] = (string) $slug;
                 $e['qualifications'] = array_values(array_filter((array) $e['qualifications'], fn ($q) => trim((string) $q) !== ''));
