@@ -27,7 +27,6 @@ class PagesSemantiquesTest extends TestCase
             'creation' => ['/creation'],
             'modification' => ['/modification'],
             'radiation' => ['/radiation'],
-            'juridique' => ['/juridique'],
         ];
     }
 
@@ -39,7 +38,6 @@ class PagesSemantiquesTest extends TestCase
             'creation' => ['/creation', 'services.creation', "Création d'entreprise"],
             'modification' => ['/modification', 'services.modification', "Modification d'entreprise"],
             'radiation' => ['/radiation', 'services.radiation', "Radiation d'entreprise"],
-            'juridique' => ['/juridique', 'services.juridique', 'Services juridiques & corporate'],
         ];
     }
 

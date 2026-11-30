@@ -15,7 +15,7 @@ conformément à la recommandation §11, on garde le même domaine et les mêmes
 | `/creation` | Création d'entreprise | existante |
 | `/modification` | Modification d'entreprise | existante |
 | `/radiation` | Radiation d'entreprise | existante |
-| `/juridique` | Services juridiques | existante |
+| `/juridique` | Redirection 301 vers `/nos-offres` (page supprimée : doublon des formulaires création, modification, radiation) | supprimée |
 | `/actualites` | Actualités & événements | **nouvelle** |
 | `/actualites/{slug}` | Détail d'un événement / d'une actualité | **nouvelle** |
 | `/ressources` | Centre de ressources (articles experts) | **nouvelle** |

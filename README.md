@@ -15,7 +15,6 @@ sont des applications séparées, seulement liées depuis l'accueil.
 | `/creation` | `resources/views/Creation.blade.php` | Demande de création d'entreprise |
 | `/modification` | `resources/views/Modification.blade.php` | Demande de modification d'entreprise |
 | `/radiation` | `resources/views/Radiation-Form.blade.php` | Demande de radiation |
-| `/juridique` | `resources/views/Acte-Juridique.blade.php` | Services juridiques |
 | `/actualites` | `resources/views/actualites/index.blade.php` | Actualités & événements du cabinet |
 | `/actualites/{slug}` | `resources/views/actualites/show.blade.php` | Détail d'un événement (dates, lieu, affiches, inscription) |
 

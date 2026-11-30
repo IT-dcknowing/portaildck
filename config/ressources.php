@@ -66,7 +66,6 @@ return [
             'liens'       => [
                 ['libelle' => 'Création d’entreprise', 'route' => 'services.creation'],
                 ['libelle' => 'Modification de société', 'route' => 'services.modification'],
-                ['libelle' => 'Actes juridiques', 'route' => 'services.juridique'],
                 ['libelle' => 'Radiation de société', 'route' => 'services.radiation'],
             ],
         ],

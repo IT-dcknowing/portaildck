@@ -102,12 +102,6 @@ return [
             'description' => 'Fermez votre entreprise en conformité légale et fiscale : demande de radiation au RCCM en ligne, motifs courants et apurement préalable des dettes.',
             'lastmod'     => '2026-11-27',
         ],
-        'services.juridique' => [
-            'nom'         => 'Services juridiques',
-            'title'       => 'Services juridiques et corporate | DC-KNOWING',
-            'description' => "Créer, modifier ou fermer votre entreprise en Côte d'Ivoire : statuts OHADA, immatriculation RCCM, DFE, modifications statutaires et radiation.",
-            'lastmod'     => '2026-11-27',
-        ],
         'actualites.index' => [
             'nom'         => 'Actualités et événements',
             'title'       => 'Actualités et événements du cabinet | DC-KNOWING',

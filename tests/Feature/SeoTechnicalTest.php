@@ -40,7 +40,6 @@ class SeoTechnicalTest extends TestCase
             'creation'     => ['/creation', self::BASE . '/creation'],
             'modification' => ['/modification', self::BASE . '/modification'],
             'radiation'    => ['/radiation', self::BASE . '/radiation'],
-            'juridique'    => ['/juridique', self::BASE . '/juridique'],
             'actualites'   => ['/actualites', self::BASE . '/actualites'],
             'evenement'    => ['/actualites/journees-portes-ouvertes-2026', self::BASE . '/actualites/journees-portes-ouvertes-2026'],
         ];

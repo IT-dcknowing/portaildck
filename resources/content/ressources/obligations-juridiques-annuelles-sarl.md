@@ -28,8 +28,8 @@ faq:
   - question: "Que risque une SARL qui ne tient pas ses assemblées ?"
     reponse: "Elle fragilise la sécurité juridique des associés, peut voir un crédit bancaire refusé et expose son gérant à des poursuites pour faute de gestion."
 liens:
-  - libelle: "Services juridiques du cabinet"
-    route: "services.juridique"
+  - libelle: "Création d’entreprise et formalités juridiques"
+    route: "services.creation"
   - libelle: "Offres d’accompagnement du cabinet"
     route: "services.offres"
   - libelle: "DAF à temps partagé et dossier de financement"

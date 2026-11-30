@@ -9,7 +9,6 @@
 | applications séparées, seulement liées depuis l'accueil.
 */
 
-use App\Http\Controllers\ActesJuridiquesController;
 use App\Http\Controllers\ActualitesController;
 use App\Http\Controllers\CGAController;
 use App\Http\Controllers\ChatController;
@@ -38,7 +37,8 @@ Route::get('/formation', fn () => view('formation'))->name('services.formation')
 Route::get('/creation', [CreationController::class, 'index'])->name('services.creation');
 Route::get('/modification', [ModificationController::class, 'index'])->name('services.modification');
 Route::get('/radiation', [RadiationController::class, 'index'])->name('services.radiation');
-Route::get('/juridique', [ActesJuridiquesController::class, 'index'])->name('services.juridique');
+// Ancienne page « Services juridiques » : doublon des formulaires de création, modification et radiation.
+Route::permanentRedirect('/juridique', '/nos-offres');
 Route::get('/actualites', [ActualitesController::class, 'index'])->name('actualites.index');
 Route::get('/actualites/{slug}', [ActualitesController::class, 'show'])->name('actualites.show');
 

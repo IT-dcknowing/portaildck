@@ -369,6 +369,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
     <ul class="nav-links">
       <li><a href="{{ url('/') }}#services">Services</a></li>
       <li><a href="{{ route('services.offres') }}">Offres</a></li>
+      <li><a href="{{ route('services.cga') }}">CGA</a></li>
       <li><a href="{{ url('/') }}#digital">Solutions digitales</a></li>
       <li><a href="{{ url('/') }}#mes-devis">Mes Devis</a></li>
       <li><a href="{{ route('actualites.index') }}">Actualités</a></li>

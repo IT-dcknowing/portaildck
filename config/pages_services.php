@@ -58,15 +58,6 @@ return [
         ],
     ],
 
-    'services.juridique' => [
-        'ariane' => 'Services juridiques & corporate',
-        'service' => [
-            'name' => 'Services juridiques & corporate',
-            'serviceType' => 'Conseil juridique aux entreprises',
-            'description' => 'Création, modification ou radiation — nos juristes spécialisés en droit ivoirien vous accompagnent de A à Z avec rigueur et réactivité.',
-        ],
-    ],
-
     'services.offres' => [
         'ariane' => 'Nos offres',
     ],

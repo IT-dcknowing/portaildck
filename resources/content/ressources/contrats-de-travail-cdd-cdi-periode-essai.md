@@ -38,8 +38,8 @@ liens:
     url: "/ressources/calcul-paie-cote-d-ivoire-its-cnps"
   - libelle: "Travailleurs journaliers et occasionnels"
     url: "/ressources/travailleurs-journaliers-occasionnels-gestion-sociale"
-  - libelle: "Services juridiques du cabinet"
-    route: "services.juridique"
+  - libelle: "Création d’entreprise et formalités juridiques"
+    route: "services.creation"
 ---
 
 ## Les risques d'un contrat absent ou mal rédigé

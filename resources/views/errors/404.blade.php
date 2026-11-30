@@ -42,7 +42,7 @@
   <ul class="err-links">
     <li><a href="{{ url('/') }}#services"><strong>Nos services</strong><span>Juridique, comptabilité, fiscalité, CGA, paie et RH</span></a></li>
     <li><a href="{{ route('services.offres') }}"><strong>Nos offres</strong><span>Formules annuelles selon votre chiffre d'affaires</span></a></li>
-    <li><a href="{{ route('services.juridique') }}"><strong>Services juridiques</strong><span>Créer, modifier ou fermer une entreprise</span></a></li>
+    <li><a href="{{ route('services.creation') }}"><strong>Services juridiques</strong><span>Créer, modifier ou fermer une entreprise</span></a></li>
     <li><a href="{{ route('actualites.index') }}"><strong>Actualités</strong><span>Événements et nouvelles du cabinet</span></a></li>
     <li><a href="{{ url('/') }}#contact"><strong>Contact</strong><span>infos@dc-knowing.com · +225 27 22 42 14 43</span></a></li>
   </ul>

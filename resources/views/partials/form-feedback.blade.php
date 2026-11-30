@@ -9,7 +9,6 @@
   $dckLeadType = [
     'services.cga' => 'cga', 'services.creation' => 'creation',
     'services.modification' => 'modification', 'services.radiation' => 'radiation',
-    'services.juridique' => 'juridique',
   ][optional(request()->route())->getName()] ?? '';
 @endphp
 

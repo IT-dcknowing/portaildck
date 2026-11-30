@@ -81,6 +81,14 @@
             <p class="text-xl text-neutral-600 mb-8 max-w-3xl mx-auto">
                 Accompagnement personnalisé par nos experts juridiques jusqu'à l'obtention de votre certificat de création
             </p>
+            <p class="text-base text-neutral-600" data-formalites-liees>
+                Autres formalités :
+                <a href="{{ route('services.modification') }}" class="font-semibold underline">modifier une société</a>
+                ·
+                <a href="{{ route('services.radiation') }}" class="font-semibold underline">radier une société</a>
+                ·
+                <a href="{{ route('services.offres') }}" class="font-semibold underline">voir toutes les offres</a>
+            </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">

@@ -264,7 +264,7 @@ class ChatController extends Controller
             'devis' => ['label' => 'Mes devis', 'url' => '#mes-devis'],
             'digital' => ['label' => 'Solutions digitales', 'url' => '#digital'],
             'experts' => ['label' => 'Notre équipe', 'url' => '#experts'],
-            'juridique' => ['label' => 'Juridique & Corporate', 'url' => route('services.juridique')],
+            'juridique' => ['label' => 'Juridique & Corporate', 'url' => route('services.offres')],
             'cga' => ['label' => 'Centre de Gestion Agréé', 'url' => route('services.cga')],
             'formation' => ['label' => 'Formation professionnelle', 'url' => route('services.formation')],
             'modification' => ['label' => 'Modifications statutaires', 'url' => route('services.modification')],

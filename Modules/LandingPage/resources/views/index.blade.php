@@ -1298,6 +1298,33 @@
       gap: 14px;
     }
 
+    /* Appel à l'action visible : bouton à angle droit, comme le reste de la charte. */
+    .service-link {
+      border: 1px solid var(--dck-ink);
+      color: var(--dck-ink);
+      padding: 10px 16px;
+      font-weight: 600;
+    }
+
+    .service-link:hover {
+      background: var(--dck-ink);
+      color: #FFFFFF;
+    }
+
+    .service-link-primary {
+      background: #FFD700;
+      border-color: #FFD700;
+      color: #000000;
+      font-size: 14px;
+      padding: 12px 22px;
+    }
+
+    .service-link-primary:hover {
+      background: #000000;
+      border-color: #000000;
+      color: #FFD700;
+    }
+
     .service-card-featured {
       background: linear-gradient(135deg, rgba(255, 215, 0, 0.06) 0%, rgb(255 255 255 / 0) 100%);
       border: 1px solid rgba(255, 215, 0, 0.2);
@@ -4229,6 +4256,7 @@
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="{{ url('/') }}#offres">Offres</a></li>
+      <li><a href="{{ route('services.cga') }}">CGA</a></li>
       <li class="nav-dropdown" style="position:relative;"
         onmouseenter="this.querySelector('.dropdown-menu').style.display='block'"
         onmouseleave="this.querySelector('.dropdown-menu').style.display='none'">
@@ -4253,6 +4281,7 @@
   <div class="nav-mobile-menu" id="mobileMenu">
     <a href="#services" onclick="closeMobileMenu()">Services</a>
     <a href="{{ url('/') }}#offres" onclick="closeMobileMenu()">Offres</a>
+    <a href="{{ route('services.cga') }}" onclick="closeMobileMenu()">CGA</a>
     <a href="{{ url('/') }}#digital" onclick="closeMobileMenu()">Solutions digitales</a>
     <a href="{{ route('services.formation') }}" onclick="closeMobileMenu()">Formation</a>
     <a href="{{ url('/') }}#mes-devis" onclick="closeMobileMenu()">Mes Devis</a>
@@ -4387,38 +4416,46 @@
         </div>
       </div>
       <div class="services-grid">
+        <div class="service-card service-card-featured service-card-cga reveal">
+          <div>
+            <div class="service-number">01 — Centre de Gestion Agréé</div>
+            <div class="service-name">Adhérez au CGA et réduisez votre TEE de 50&nbsp;%</div>
+            <div class="service-desc">DC-KNOWING est un Centre de Gestion Agréé (agrément n° 296). Les entreprises
+              adhérentes soumises à la Taxe d'État de l'Entreprenant bénéficient d'une réduction de 50 % de leur impôt,
+              avec un suivi comptable, fiscal et social assuré par nos experts.</div>
+            <a href="{{ route('services.cga') }}" class="service-link service-link-primary" style="margin-top:24px">Adhérer au CGA →</a>
+          </div>
+          <div class="service-featured-details">
+            <div class="service-detail-item"><strong>−50 % de TEE</strong> — Réduction pour les adhérents (art. 80 du CGI)</div>
+            <div class="service-detail-item"><strong>RME à 4 %</strong> — Au lieu de 6 % pour les entreprises suivies par un CGA</div>
+            <div class="service-detail-item"><strong>Attestation d'adhésion</strong> — Générée avec CGA Connect</div>
+            <div class="service-detail-item"><strong>Adhésion en ligne</strong> — Formulaire en 8 étapes</div>
+          </div>
+        </div>
         <div class="service-card reveal">
-          <div class="service-number">01</div>
+          <div class="service-number">02</div>
           <div class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-scales"></use></svg></div>
           <div class="service-name">Juridique & Corporate</div>
           <div class="service-desc">Création d'entreprises (SARL, SA, SAS, ONG…), modifications statutaires, secrétariat
             juridique annuel, rédaction d'actes et PV d'assemblée.</div>
           <div class="service-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-warning"></use></svg><span>Exception : Les contrats de bails ne sont pas pris en charge.</span></div>
-          <a href="{{ route('services.juridique') }}" class="service-link">Explorer →</a>
+          <a href="#offres" onclick="goToOffres('juridique')" class="service-link">Voir les offres juridiques →</a>
         </div>
         <div class="service-card reveal reveal-d1">
-          <div class="service-number">02</div>
+          <div class="service-number">03</div>
           <div class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg></div>
           <div class="service-name">Comptabilité & Finance</div>
           <div class="service-desc">Tenue comptable OHADA, états financiers, direction financière externalisée (DFE),
             tableaux de bord et pilotage de la performance.</div>
-          <a href="#offres" onclick="goToOffres('comptabilite')" class="service-link">Explorer →</a>
+          <a href="#offres" onclick="goToOffres('comptabilite')" class="service-link">Voir les offres comptables →</a>
         </div>
         <div class="service-card reveal reveal-d2">
-          <div class="service-number">03</div>
-          <div class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg></div>
-          <div class="service-name">CGA — Centre de Gestion Agréé</div>
-          <div class="service-desc">Optimisation fiscale, dossier de gestion personnalisé, conformité comptable et
-            sociale — adhérez et bénéficiez d'une réduction de 50 % de la TEE.</div>
-          <a href="{{ route('services.cga') }}" class="service-link">Explorer →</a>
-        </div>
-        <div class="service-card reveal reveal-d3">
           <div class="service-number">04</div>
           <div class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-users"></use></svg></div>
           <div class="service-name">Paie & Ressources Humaines</div>
           <div class="service-desc">Bulletins de paie certifiés, déclarations CNPS/CMU, contrats de travail, règlement
             intérieur, gestion des procédures sociales et disciplinaires.</div>
-          <a href="#offres" onclick="goToOffres('rh')" class="service-link">Explorer →</a>
+          <a href="#offres" onclick="goToOffres('rh')" class="service-link">Voir les offres paie & RH →</a>
         </div>
         <div class="service-card service-card-featured reveal">
           <div>
@@ -4443,7 +4480,7 @@
           <div class="service-name">Formation Professionnelle</div>
           <div class="service-desc">Programmes certifiés agréés FDFP : Pack Forfaitaire (CAPG), FNE, E-impôts, SYSCOHADA
             et Gestion de Paie. Devenez opérationnel en 2 mois.</div>
-          <a href="{{ route('services.formation') }}" class="service-link">Programme →</a>
+          <a href="{{ route('services.formation') }}" class="service-link">Voir le programme →</a>
         </div>
       </div>
     </div>
@@ -6093,7 +6130,7 @@
       pages: {
         accueil: { url: "/", titre: "Accueil DC-KNOWING", description: "Page d'accueil du cabinet" },
         services: {
-          juridique: { url: "{{ route('services.juridique') }}", titre: "Juridique & Corporate", description: "Création d'entreprises, modifications statutaires, secrétariat juridique" },
+          juridique: { url: "{{ route('services.offres') }}", titre: "Juridique & Corporate", description: "Création d'entreprises, modifications statutaires, secrétariat juridique" },
           creation: { url: "{{ route('services.creation') }}", titre: "Création d'entreprise", description: "Création SARL, SA, SAS, SASU, GIE, EI" },
           cga: { url: "{{ route('services.cga') }}", titre: "Centre de Gestion Agréé", description: "Réduction de 50 % de la TEE, conformité comptable et sociale" },
           formation: { url: "{{ route('services.formation') }}", titre: "Formation Professionnelle", description: "Programmes certifiés agréés FDFP" },
@@ -6614,7 +6651,7 @@
       devis: '#mes-devis',
       digital: '#digital',
       experts: '#experts',
-      juridique: '{{ route('services.juridique') }}',
+      juridique: '{{ route('services.offres') }}',
       cga: '{{ route('services.cga') }}',
       formation: '{{ route('services.formation') }}',
       modification: '{{ route('services.modification') }}',

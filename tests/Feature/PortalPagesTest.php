@@ -20,7 +20,6 @@ class PortalPagesTest extends TestCase
             'creation'     => ['/creation', 'entreprise'],
             'modification' => ['/modification', 'Type de modification'],
             'radiation'    => ['/radiation', 'Radiation'],
-            'juridique'    => ['/juridique', 'Juridique'],
             'actualites'   => ['/actualites', 'La vie du'],
             'evenement'    => ['/actualites/journees-portes-ouvertes-2026', 'Portes ouvertes'],
         ];
@@ -88,7 +87,7 @@ class PortalPagesTest extends TestCase
 
     public function test_le_menu_de_chaque_page_mene_aux_actualites(): void
     {
-        foreach (['/', '/nos-offres', '/cga', '/formation', '/creation', '/modification', '/radiation', '/juridique'] as $url) {
+        foreach (['/', '/nos-offres', '/cga', '/formation', '/creation', '/modification', '/radiation'] as $url) {
             $this->get($url)->assertSee('href="' . route('actualites.index') . '"', false);
         }
     }
@@ -100,5 +99,28 @@ class PortalPagesTest extends TestCase
         }
         // Ancienne copie de l'accueil : redirection permanente vers l'équivalent exact (docs/seo/inventaire-urls.md).
         $this->get('/test-landing')->assertStatus(301)->assertRedirect('/');
+    }
+
+    public function test_ancienne_page_juridique_redirige_vers_les_offres(): void
+    {
+        $this->get('/juridique')->assertStatus(301)->assertRedirect('/nos-offres');
+    }
+
+    public function test_accueil_met_le_cga_en_avant(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('href="' . route('services.cga') . '">CGA</a>', $html, 'Le CGA doit figurer dans le menu.');
+        $this->assertStringContainsString('Adhérer au CGA', $html);
+        $this->assertStringContainsString('réduisez votre TEE de 50&nbsp;%', $html);
+        $this->assertLessThan(strpos($html, 'Juridique & Corporate'), strpos($html, 'service-card-cga'), 'Le CGA précède les autres cartes.');
+        $this->assertStringNotContainsString('class="service-link">Explorer', $html, 'Plus de lien « Explorer » ambigu.');
+    }
+
+    public function test_la_page_creation_renvoie_vers_modification_et_radiation(): void
+    {
+        $this->get('/creation')->assertOk()
+            ->assertSee(route('services.modification'), false)
+            ->assertSee(route('services.radiation'), false);
     }
 }
