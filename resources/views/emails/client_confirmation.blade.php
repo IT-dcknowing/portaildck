@@ -12,7 +12,7 @@
         <tr><td style="height:3px;background:#FFD700;font-size:0;line-height:0;">&nbsp;</td></tr>
         <tr><td style="padding:32px 36px 8px;">
           <div style="display:inline-block;font-size:20px;font-weight:800;letter-spacing:1px;color:#000000;background:#FFD700;padding:2px 8px;">DC-KNOWING</div>
-          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#525252;margin-top:4px;">Cabinet agréé MBPE &amp; FDFP — Côte d'Ivoire</div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#525252;margin-top:4px;">Cabinet agréé FDFP — Côte d'Ivoire</div>
         </td></tr>
         <tr><td style="padding:24px 36px 0;">
           <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#785C03;">{{ $label }}</div>

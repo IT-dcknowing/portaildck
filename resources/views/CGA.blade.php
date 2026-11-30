@@ -450,7 +450,7 @@
     <div class="cga-hero">
       <div class="section-tag-cga">Centre de Gestion Agréé</div>
       <h1 class="section-title-cga">
-        Optimisez votre fiscalité<br>avec un <em>CGA agréé MBPE</em>
+        Optimisez votre fiscalité<br>avec un <em>CGA agréé</em>
       </h1>
       <p class="section-intro-cga">
         DC-KNOWING pilote votre conformité fiscale et vous fait bénéficier
@@ -458,8 +458,8 @@
         en Côte d'Ivoire.
       </p>
       <div class="cga-hero-stat">
-        <span class="stat-highlight">−40%</span>
-        <span style="color:var(--dck-text-muted);font-size:14px;">d'économie potentielle<br>sur vos charges fiscales</span>
+        <span class="stat-highlight">−50%</span>
+        <span style="color:var(--dck-text-muted);font-size:14px;">de réduction sur la TEE<br>pour les adhérents d'un CGA</span>
       </div>
     </div>
 
@@ -472,9 +472,9 @@
 
       <div class="benefits-grid">
         <div class="benefit-card">
-          <div class="benefit-number">40%</div>
+          <div class="benefit-number">50%</div>
           <div class="benefit-title">Réduction d'impôts</div>
-          <div class="benefit-desc">Abattement de 40% sur le bénéfice imposable pour les adhérents à jour. Un avantage fiscal direct prévu par le Code Général des Impôts.</div>
+          <div class="benefit-desc">Réduction de 50 % du montant de la Taxe d'État de l'Entreprenant (TEE) pour les adhérents à jour. Un avantage fiscal direct prévu par l'article 80 du Code Général des Impôts.</div>
         </div>
         <div class="benefit-card">
           <div class="benefit-number">0</div>
@@ -845,8 +845,8 @@
       <div class="trust-grid">
         <div class="trust-card">
           <div class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-bank"></use></svg></div>
-          <div class="trust-title">Agréé MBPE & FDFP</div>
-          <div class="trust-desc">Cabinet officiellement agréé par le Ministère du Budget et par le FDFP pour la formation professionnelle.</div>
+          <div class="trust-title">Agréé CGA & FDFP</div>
+          <div class="trust-desc">Centre de gestion agréé (agrément n° 296) et cabinet habilité par le FDFP pour la formation professionnelle.</div>
         </div>
         <div class="trust-card">
           <div class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg></div>
@@ -868,7 +868,7 @@
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>
-        <p class="footer-desc">Cabinet agréé MBPE &amp; FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire et zone UEMOA.</p>
+        <p class="footer-desc">Cabinet agréé FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire et zone UEMOA.</p>
       </div>
       <div class="footer-col">
         <div class="footer-title">Services</div>

@@ -264,7 +264,7 @@
     <section class="fm-section">
       <div class="fm-tag">Certification</div>
       <h2 class="fm-title">Certificat d'Aptitude Professionnelle en <em>Gestion</em></h2>
-      <p class="fm-intro">À l'issue du Pack Forfaitaire, les apprenants reçoivent le CAPG, certifié par DC-KNOWING Academy — cabinet agréé MBPE & FDFP.</p>
+      <p class="fm-intro">À l'issue du Pack Forfaitaire, les apprenants reçoivent le CAPG, certifié par DC-KNOWING Academy — cabinet agréé FDFP.</p>
 
       <div class="capg-grid">
         <div class="capg-card">
@@ -407,7 +407,7 @@
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>
-        <p class="footer-desc">Cabinet agréé MBPE &amp; FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire et zone UEMOA.</p>
+        <p class="footer-desc">Cabinet agréé FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire et zone UEMOA.</p>
       </div>
       <div class="footer-col">
         <div class="footer-title">Services</div>

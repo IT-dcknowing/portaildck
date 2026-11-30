@@ -191,7 +191,7 @@
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>
-        <p class="footer-desc">Cabinet agréé MBPE &amp; FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire.</p>
+        <p class="footer-desc">Cabinet agréé FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire.</p>
       </div>
       <div class="footer-col">
         <div class="footer-title">Solutions Digitales</div>

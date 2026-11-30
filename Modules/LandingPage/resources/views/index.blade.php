@@ -4272,7 +4272,7 @@
       @include('partials.event-banner')
       <div class="hero-badge">
         <div class="hero-badge-line"></div>
-        <span class="hero-badge-text">Cabinet Agréé MBPE & FDFP — Côte d'Ivoire</span>
+        <span class="hero-badge-text">Cabinet Agréé FDFP — Côte d'Ivoire</span>
       </div>
       <h1 class="hero-title">
         <span class="ht-line nowrap"><span class="dck-script ht-script">Votre</span> <strong class="dck-hl ht-gold">Cabinet</strong> <em class="ht-thin">de</em></span>
@@ -4360,9 +4360,6 @@
     <span class="agrement-label">Certifié & Agréé</span>
     <div class="agrement-items">
       <div class="agrement-item">
-        <div class="agrement-icon"></div><span class="agrement-text">MBPE — Ministère du Budget</span>
-      </div>
-      <div class="agrement-item">
         <div class="agrement-icon"></div><span class="agrement-text">FDFP — Formation Professionnelle</span>
       </div>
       <div class="agrement-item">
@@ -4412,7 +4409,7 @@
           <div class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg></div>
           <div class="service-name">CGA — Centre de Gestion Agréé</div>
           <div class="service-desc">Optimisation fiscale, dossier de gestion personnalisé, conformité comptable et
-            sociale — adhérez et économisez jusqu'à 40% sur vos charges fiscales.</div>
+            sociale — adhérez et bénéficiez d'une réduction de 50 % de la TEE.</div>
           <a href="{{ route('services.cga') }}" class="service-link">Explorer →</a>
         </div>
         <div class="service-card reveal reveal-d3">
@@ -4769,7 +4766,7 @@
     <div class="footer-content">
       <div class="footer-col">
         <div class="footer-logo">DC-KNOWING</div>
-        <p class="footer-desc">Cabinet agréé MBPE & FDFP spécialisé dans l'accompagnement des entreprises en Côte
+        <p class="footer-desc">Cabinet agréé FDFP spécialisé dans l'accompagnement des entreprises en Côte
           d'Ivoire et zone UEMOA.</p>
       </div>
       <div class="footer-col">
@@ -5854,7 +5851,7 @@
           <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dck-text-subtle);margin-bottom:8px;">Émetteur</div>
           <div style="font-size:16px;font-weight:600;margin-bottom:6px;">DC-KNOWING</div>
           <div style="font-size:12px;color:var(--dck-text-muted);line-height:1.6;">
-            Cabinet agréé MBPE & FDFP<br>Cocody Riviera 2, Abidjan CI<br>infos@dc-knowing.com
+            Cabinet agréé FDFP<br>Cocody Riviera 2, Abidjan CI<br>infos@dc-knowing.com
           </div>
         </div>
         <div>
@@ -5911,7 +5908,7 @@
       <div style="margin-top:32px;padding:16px;background:rgba(255,215,0,0.05);border:1px solid var(--ligne);font-size:11px;color:var(--dck-text-muted);line-height:1.7;">
         <strong style="color:var(--dck-accent-text);">Conditions :</strong>
         Règlement par virement bancaire ou Mobile Money (Orange / MTN / Wave) à réception du devis signé.
-        Validité 30 jours. DC-KNOWING — Cabinet agréé MBPE & FDFP — Abidjan, Côte d'Ivoire.
+        Validité 30 jours. DC-KNOWING — Cabinet agréé FDFP — Abidjan, Côte d'Ivoire.
       </div>
 
       <!-- Signature -->
@@ -6098,7 +6095,7 @@
         services: {
           juridique: { url: "{{ route('services.juridique') }}", titre: "Juridique & Corporate", description: "Création d'entreprises, modifications statutaires, secrétariat juridique" },
           creation: { url: "{{ route('services.creation') }}", titre: "Création d'entreprise", description: "Création SARL, SA, SAS, SASU, GIE, EI" },
-          cga: { url: "{{ route('services.cga') }}", titre: "Centre de Gestion Agréé", description: "Optimisation fiscale jusqu'à 40%, conformité comptable et sociale" },
+          cga: { url: "{{ route('services.cga') }}", titre: "Centre de Gestion Agréé", description: "Réduction de 50 % de la TEE, conformité comptable et sociale" },
           formation: { url: "{{ route('services.formation') }}", titre: "Formation Professionnelle", description: "Programmes certifiés agréés FDFP" },
           modification: { url: "{{ route('services.modification') }}", titre: "Modifications statutaires", description: "Modifications de statuts, transferts de siège" },
           radiation: { url: "{{ route('services.radiation') }}", titre: "Radiation d'entreprise", description: "Radiation RCCM, dissolution" }

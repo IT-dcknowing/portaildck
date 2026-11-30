@@ -12,7 +12,7 @@ promesses logicielles confirmées par les développeurs, mentions à appliquer).
   DC-KNOWING CGA ».
 - Les cas pratiques portent la mention « Les sociétés et noms cités sont des exemples fictifs utilisés à des fins
   pédagogiques ».
-- Aucune mention « MBPE » dans les articles ; l'agrément CGA est cité « n° 296 ».
+- Aucune mention « MBPE » dans les articles ni sur le site ; l'agrément CGA est cité « n° 296 ». La page CGA et l'accueil affichent la réduction de 50 % de la TEE.
 - Bannière et lien d'événement (portes ouvertes) du site : inchangés.
 
 ## Écarts avec le cahier de validation (à confirmer par la direction)

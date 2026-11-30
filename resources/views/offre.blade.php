@@ -122,7 +122,7 @@
             <div class="section-tag">Catalogue</div>
             <h1 class="section-title">Nos <em>Offres</em><strong>de Services</strong></h1>
             <p class="section-intro">
-                Cabinet agréé FDFP et MBPE (Agrément N° 296/SEPMBPE/DGI), nous développons des compétences pointues pour accompagner la performance de vos équipes.
+                Cabinet agréé FDFP et centre de gestion agréé (CGA n° 296), nous développons des compétences pointues pour accompagner la performance de vos équipes.
             </p>
         </div>
         

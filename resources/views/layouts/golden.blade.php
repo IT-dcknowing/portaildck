@@ -388,7 +388,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
         <div class="footer-col">
             <div class="footer-logo">DC-KNOWING</div>
             <p class="footer-desc">
-            Cabinet d'expertise agréé (MBPE / FDFP) accompagnant les PME, grandes entreprises et ONG dans leur structuration juridique, financière et stratégique en Afrique francophone.
+            Cabinet d'expertise agréé (FDFP / CGA) accompagnant les PME, grandes entreprises et ONG dans leur structuration juridique, financière et stratégique en Afrique francophone.
             </p>
         </div>
         <div class="footer-col">
@@ -417,7 +417,7 @@ html:not(.cursor-custom) .cursor-ring { display: none !important; }
         <div class="footer-bottom">
         <div>© 2026 DC-KNOWING. Tous droits réservés.</div>
         @include('partials.consent-link')
-        <div>Agrément MBPE / FDFP / CGA — Référent OHADA</div>
+        <div>Agrément FDFP / CGA — Référent OHADA</div>
         </div>
     </footer>
 
