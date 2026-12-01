@@ -88,17 +88,50 @@ fond quadrillé, pastilles, animations pilotées par le défilement).
 
 ## Mise en production
 
+Procédure complète, dans l'ordre : **`docs/DEPLOIEMENT.md`**. Modèle de `.env` de production prérempli :
+**`.env.production.example`** (à copier en `.env` sur le serveur, puis remplacer chaque `A_REMPLIR`).
+
 ```bash
-php artisan migrate --force      # répare les tables des formulaires (sans perte)
-php artisan optimize:clear
+composer install --no-dev --optimize-autoloader
+php artisan key:generate        # une seule fois, à la première installation
+php artisan migrate --force
+php artisan optimize
 ```
 
-Variables d'environnement à vérifier dans `.env` :
+## Actions restantes
 
-- `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`,
-  `MAIL_FROM_ADDRESS` (adresse du domaine dc-knowing.com), `MAIL_FROM_NAME="DC-KNOWING"`
-- `DCK_NOTIFY_RECIPIENTS` (facultatif) : destinataires internes séparés par des virgules
-- `DCK_CONTACT_PHONE` (facultatif) : téléphone affiché dans l'e-mail au client
+À faire avant ou juste après la mise en ligne. Rien ci-dessous n'est dans le code : ce sont des secrets,
+des décisions ou des justificatifs que seul le cabinet ou l'hébergeur peut fournir.
+
+### Pour le développeur (déploiement)
+
+- [ ] Installer le site sur le serveur (PHP ≥ 8.2, racine web sur `public/`, HTTPS) et lancer les 4 commandes ci-dessus.
+- [ ] Créer le `.env` à partir de `.env.production.example` et remplacer chaque `A_REMPLIR` : base de données,
+      serveur SMTP, **clé `OPENROUTER_API_KEY`** (sans elle l'assistant IA ne répond pas).
+- [ ] Vérifier `DCK_NOTIFY_RECIPIENTS` : adresses internes qui reçoivent les demandes (sinon des adresses par défaut du code sont utilisées).
+- [ ] Tester les formulaires en ligne : e-mail reçu par l'équipe et confirmation reçue par le client.
+- [ ] Renseigner `INDEXNOW_KEY` puis lancer `php artisan seo:indexnow` une fois le site en ligne.
+- [ ] Les pages du formulaire de création et des offres utilisent le CDN Tailwind (`cdn.tailwindcss.com`) : à
+      remplacer par une compilation locale pour la production (performance, disponibilité).
+- [ ] Retirer `.phpunit.result.cache` du suivi git (`git rm --cached .phpunit.result.cache`) et l'ajouter au `.gitignore`.
+
+### Pour le cabinet (contenu et justificatifs)
+
+- [ ] **Sources officielles des articles** : le CGI 2026 et le livre de procédures fiscales n'ont pas de lien ; les liens
+      ajoutés (loi 2013-450, Code du travail, Acte uniforme OHADA) n'ont pas de date de consultation (`docs/seo/recueil-validation.md`).
+- [ ] **Points du recueil à confirmer sur le texte** : barème de l'ITS à six tranches (CGI art. 119 bis), montants des
+      amendes FNE (10 000 / 30 000 / 50 000 FCFA, LPF art. 168), TVA sur le gasoil (le « 95 % » annoncé côté logiciel
+      contredit la non-déductibilité du carburant de l'article 372), SMIG et plafond CNPS (75 000 / 3 375 000 FCFA).
+- [ ] **Chiffres affichés à justifier** : « 500+ entreprises », « 12 ans », « 100 % de dossiers conformes », « 98 % »,
+      « plus de 5 ans d'expérience CGA », « environ 13 collaborateurs » (`docs/seo/affirmations-a-valider.md`) ; l'assistant
+      IA les reprend dans son prompt.
+- [ ] **Autorisations** : logos clients du bandeau « Ils nous font confiance » (`config/clients.php`) et copie des agréments en vigueur.
+- [ ] **Adresses des solutions** : `DCK_SUITE_URL` (adresse reprise du fichier de design, non vérifiée) et `DCK_FLOW_*_URL`
+      (vides : les cartes renvoient vers « Demander une démo »).
+- [ ] **Profils officiels** (LinkedIn, Facebook) à renseigner dans `config/seo.php` (`same_as`) ; pages « Mentions légales » et
+      « Politique de confidentialité » à créer (les liens fictifs du pied de page ont été retirés).
+- [ ] Décider du sort de la page `/modification` et `/radiation` (conservées car elles portent les formulaires) et
+      des offres « Modification » / « Radiation » dans le catalogue de production.
 
 ## Tests
 

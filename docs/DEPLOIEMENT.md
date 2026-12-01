@@ -19,10 +19,10 @@ git clone https://github.com/IT-dcknowing/portaildck.git
 cd portaildck
 git checkout main
 composer install --no-dev --optimize-autoloader
-cp .env.example .env
+cp .env.production.example .env
 ```
 
-Éditer `.env` (voir §3), puis :
+Éditer `.env` : remplacer chaque `A_REMPLIR` (voir §3), puis :
 
 ```bash
 php artisan key:generate        # UNE SEULE FOIS : ne jamais le relancer ensuite (invalide les sessions)
@@ -35,7 +35,9 @@ Ne **pas** utiliser `php artisan serve` en production (réservé au développeme
 
 ## 3. Fichier `.env` de production
 
-À partir de `.env.example`, ces lignes doivent être **modifiées** :
+`.env.production.example` est **déjà prérempli** (URL, mode production, adresses du cabinet, réglages SEO, liens Suite Flow).
+Il ne reste à fournir que les secrets, marqués `A_REMPLIR` : base de données, serveur SMTP, clé OpenRouter, et la clé de l'application
+(`php artisan key:generate`). Rappel des lignes importantes :
 
 | Variable | Valeur en production |
 |---|---|
