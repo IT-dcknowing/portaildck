@@ -515,28 +515,29 @@
   </div><!-- /#app -->
 
   <!-- Assistant DC-KNOWING (réponses via /api/chat) -->
-  <div class="chatbot-trigger" id="chatbotTrigger">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <button type="button" class="chatbot-trigger" id="chatbotTrigger"
+    aria-label="Ouvrir l'assistant DC-KNOWING" aria-expanded="false" aria-controls="chatbotWindow">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
       <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H6L4 18V4H20V16Z"
         fill="currentColor" />
     </svg>
-  </div>
+  </button>
 
-  <div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-modal="true" aria-labelledby="chatbotTitle">
     <div class="chatbot-header">
       <div class="chatbot-header-left">
-        <div class="chatbot-avatar">DC</div>
+        <div class="chatbot-avatar" aria-hidden="true">DC</div>
         <div>
-          <div class="chatbot-title">Assistant DC-KNOWING</div>
-          <div class="chatbot-status">En ligne</div>
+          <div class="chatbot-title" id="chatbotTitle">Assistant DC-KNOWING</div>
+          <div class="chatbot-status" role="status" aria-live="polite">En ligne</div>
         </div>
       </div>
       <div class="chat-header-actions">
-        <button class="chatbot-new" id="chatbotNew" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺</button>
-        <button class="chatbot-close" id="chatbotClose">×</button>
+        <button type="button" class="chatbot-new" id="chatbotNew" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺</button>
+        <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Fermer l'assistant">×</button>
       </div>
     </div>
-    <div class="chatbot-messages">
+    <div class="chatbot-messages" role="log" aria-label="Conversation">
       <div class="chatbot-message bot">
         <div class="chatbot-message-content">
           Bonjour ! <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-hand"></use></svg> Comment puis-je vous aider aujourd'hui ?
@@ -544,11 +545,12 @@
       </div>
     </div>
     <div class="chatbot-input-container">
-      <input type="text" class="chatbot-input" placeholder="Posez votre question..." maxlength="500">
-      <button class="chatbot-send">→</button>
+      <input type="text" class="chatbot-input" placeholder="Posez votre question..." maxlength="500"
+        aria-label="Votre message" autocomplete="off">
+      <button type="button" class="chatbot-send" aria-label="Envoyer le message">→</button>
     </div>
     <div class="chatbot-footer">
-      Assistant DC-KNOWING — réponses indicatives, vérifiées par nos conseillers
+      Réponses indicatives — à confirmer avec un conseiller
     </div>
   </div>
 
@@ -1690,8 +1692,8 @@
       // Mapping intention → action
       const patterns = [
         { keywords: ['offre', 'tarif', 'prix', 'formule', 'forfait', 'combien coûte', 'coût'], action: 'navigate', param: '#offres' },
-        { keywords: ['créer', 'creation', 'création', 'immatriculer', 'enregistrer entreprise', 'mon entreprise', 'création entreprise'], action: 'navigate', param: 'juridique' },
-        { keywords: ['juridique', 'statuts', 'statut', 'rccm', 'forme juridique'], action: 'navigate', param: 'juridique' },
+        { keywords: ['créer', 'creation', 'création', 'immatriculer', 'enregistrer entreprise', 'mon entreprise', 'création entreprise'], action: 'navigate', param: 'creation' },
+        { keywords: ['juridique', 'statuts', 'statut', 'rccm', 'forme juridique'], action: 'navigate', param: 'creation' },
         { keywords: ['cga', 'centre de gestion', 'agréé', 'optimisation fiscale'], action: 'navigate', param: 'cga' },
         { keywords: ['formation', 'former', 'apprendre', 'academy', 'fdfp'], action: 'navigate', param: 'formation' },
         { keywords: ['contact', 'contacter', 'joindre', 'écrire', 'appeler', 'téléphone', 'email', 'formulaire'], action: 'navigate', param: '#contact' },
@@ -1701,6 +1703,8 @@
         { keywords: ['fermer', 'radiation', 'dissoudre', 'dissolution'], action: 'navigate', param: 'radiation' },
         { keywords: ['expert', 'équipe', 'qui êtes', 'dirigeant'], action: 'navigate', param: '#experts' },
         { keywords: ['service', 'expertise', 'que faites', 'accompagnement'], action: 'navigate', param: '#services' },
+        { keywords: ['article', 'ressource', 'guide', 'conseil'], action: 'navigate', param: 'ressources' },
+        { keywords: ['actualité', 'actualite', 'événement', 'evenement', 'portes ouvertes'], action: 'navigate', param: 'actualites' },
       ];
 
       for (const pattern of patterns) {
@@ -1745,7 +1749,7 @@
     //  Relais serveur POST /api/chat (la clé OpenRouter n'est jamais exposée).
     //  Le serveur renvoie un flux SSE : deltas de texte + événement final
     //  {"__tool_calls__": [...]} puis [DONE].
-    async function iaCallServerStream(userMessage, history, onToken, onDone) {
+    async function iaCallServerStream(userMessage, history, onToken, onDone, signal) {
       const response = await fetch('{{ route('api.chat') }}', {
         method: 'POST',
         headers: {
@@ -1754,7 +1758,8 @@
           'Accept': 'application/json, text/event-stream',
           'X-CSRF-TOKEN': '{{ csrf_token() }}'
         },
-        body: JSON.stringify({ message: userMessage, history: history })
+        body: JSON.stringify({ message: userMessage, history: history }),
+        signal: signal
       });
 
       if (!response.ok) {
@@ -1838,12 +1843,13 @@
     }
 
     // Streaming via le relais serveur (même signature qu'avant : onDone reçoit aussi les tool calls).
-    async function iaCallOpenRouterStream(userMessage, onToken, onDone) {
+    async function iaCallOpenRouterStream(userMessage, onToken, onDone, signal) {
       return iaCallServerStream(
         userMessage,
         iaGetHistory().slice(-DC_IA_CONFIG.maxHistory * 2),
         onToken,
-        onDone
+        onDone,
+        signal
       );
     }
 
@@ -1860,8 +1866,6 @@
           return { name: 'devis', params: [args.offer_id, args.name || '', args.email || '', args.phone || '', args.company || ''], via: 'tool' };
         case 'send_contact':
           return { name: 'contact', params: [args.name || '', args.email || '', args.phone || '', args.company || '', args.message || ''], via: 'tool' };
-        case 'search_info':
-          return args.query ? { name: 'search', params: [args.query], via: 'tool' } : null;
         default:
           return null;
       }
@@ -1906,12 +1910,11 @@
 
     //  Fonction streaming utilisée par le chatbot
     async function iaProcessMessageStream(userMessage, callbacks) {
-      const { onToken, onComplete, onError } = callbacks;
+      const { onToken, onComplete, onError, onAbort, signal } = callbacks;
       iaPushMessage('user', userMessage);
+      let fullText = '';
 
       try {
-        let fullText = '';
-
         await iaCallOpenRouterStream(
           userMessage,
           // onToken — appelé à chaque morceau de texte
@@ -1946,12 +1949,22 @@
               actionResults.push({ action: action.name, pending: { name: action.name, params: action.params } });
             }
 
-            iaPushMessage('assistant', finalText);
+            // Une réponse vide (souvent un tool call sans texte) ne doit pas
+            // polluer l'historique envoyé au modèle.
+            if (finalText.trim() !== '') {
+              iaPushMessage('assistant', finalText);
+            }
 
             if (onComplete) onComplete(finalText, actionResults);
-          }
+          },
+          signal
         );
       } catch (error) {
+        // Arrêt demandé par le visiteur : on conserve le texte déjà reçu.
+        if (error && error.name === 'AbortError') {
+          if (onAbort) onAbort(fullText);
+          return;
+        }
         console.error('[IA Stream] Erreur:', error);
         if (onError) onError(error);
       }
@@ -2040,11 +2053,16 @@
       devis: '#mes-devis',
       digital: '#digital',
       experts: '#experts',
-      juridique: '{{ route('services.offres') }}',
       cga: '{{ route('services.cga') }}',
+      'nos-offres': '{{ route('services.offres') }}',
       formation: '{{ route('services.formation') }}',
+      creation: '{{ route('services.creation') }}',
       modification: '{{ route('services.modification') }}',
-      radiation: '{{ route('services.radiation') }}'
+      radiation: '{{ route('services.radiation') }}',
+      actualites: '{{ route('actualites.index') }}',
+      ressources: '{{ route('ressources.index') }}',
+      // Alias conservé pour les anciennes conversations en cache.
+      juridique: '{{ route('services.creation') }}'
     };
 
     window.DC_IA_Tools = {
@@ -2272,7 +2290,7 @@
     const CHATBOT_STORAGE_KEY = 'dc_knowing_chat_history';
     const CHATBOT_MAX_MESSAGES = 30;
     const CHAT_CALLBACK_KEY = 'dc_knowing_callback_offered';
-    const CHAT_WELCOME = "## Bienvenue chez DC-KNOWING !\n\nJe suis votre **assistant IA**. Je peux vous aider a :\n\n- **Explorer nos services** : juridique, comptabilite, CGA, formation...\n- **Consulter les offres et tarifs** : je connais toutes nos formules\n- **Naviguer sur le site** : je vous donne des liens directs vers chaque section\n- **Generer un devis** : je m'occupe de tout !\n- **Soumettre une demande de contact** : l'equipe vous repond sous 24h\n\n*Posez-moi votre question, je suis la pour vous !*";
+    const CHAT_WELCOME = "**Bienvenue chez DC-KNOWING !**\n\nJe suis votre **assistant IA**. Je peux vous aider à :\n\n- **Explorer nos services** : juridique, comptabilité, CGA, formation…\n- **Consulter les offres et tarifs** : formules, CGA, formation\n- **Trouver un article** : ressources vérifiées sur la fiscalité, la paie, le droit…\n- **Naviguer sur le site** : liens directs vers chaque page\n- **Préparer un devis ou une demande de contact**\n\n*Posez votre question, je suis là pour vous aider.*";
 
     document.addEventListener('DOMContentLoaded', initChatbot);
 
@@ -2285,15 +2303,11 @@
       const send = document.querySelector('.chatbot-send');
       const messages = document.querySelector('.chatbot-messages');
       const status = document.querySelector('.chatbot-status');
-      const footer = document.querySelector('.chatbot-footer');
 
       if (!trigger || !win || !close || !input || !send || !messages) return;
 
       // Clics délégués : suggestions, cartes, confirmations, erreurs, rappel
       messages.addEventListener('click', onChatAction);
-
-      // Mettre à jour le footer
-      if (footer) footer.textContent = 'Agent IA DC-KNOWING  |  Navigation  |  Devis  |  Contact';
 
       const state = {
         history: loadHistory(),
@@ -2301,7 +2315,12 @@
         lastUser: '',
         pendings: {},
         pendingSeq: 0,
+        abort: null,
+        lastFocused: null,
       };
+
+      const SEND_ICON = '→';
+      const STOP_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect width="14" height="14" rx="2" fill="currentColor"></rect></svg>';
 
       function userExchanges() {
         return state.history.filter(m => m.role === 'user').length;
@@ -2323,10 +2342,19 @@
 
       function setSending(isSending) {
         state.sending = isSending;
-        send.disabled = isSending;
         input.disabled = isSending;
-        input.placeholder = isSending ? 'Reflexion en cours...' : 'Posez votre question...';
-        setStatus(isSending ? 'Analyse en cours...' : 'En ligne | Agent IA actif');
+        input.placeholder = isSending ? 'Réflexion en cours…' : 'Posez votre question…';
+        send.innerHTML = isSending ? STOP_ICON : SEND_ICON;
+        send.classList.toggle('is-stop', isSending);
+        send.setAttribute('aria-label', isSending ? 'Arrêter la réponse' : 'Envoyer le message');
+        newConv.disabled = isSending;
+        messages.setAttribute('aria-busy', isSending ? 'true' : 'false');
+        setStatus(isSending ? 'Analyse en cours…' : 'En ligne | Agent IA actif');
+      }
+
+      function stopGeneration() {
+        if (!state.sending || !state.abort) return;
+        state.abort.abort();
       }
 
       function renderHistory() {
@@ -2335,15 +2363,17 @@
           messages.appendChild(createBubble(msg.role, msg.content, msg.isActionFeedback));
         });
         if (state.sending) {
-          const thinking = createBubble('assistant', '*Reflexion en cours...*', false);
+          const thinking = createBubble('assistant', '*Réflexion en cours…*', false);
           thinking.classList.add('thinking');
           messages.appendChild(thinking);
         }
         if (state.history.length <= 1) {
           appendSuggestions();
           appendRecommendedCard();
+          messages.scrollTop = 0; // montrer le début du message d'accueil
+        } else {
+          messages.scrollTop = messages.scrollHeight;
         }
-        messages.scrollTop = messages.scrollHeight;
       }
 
       // Boutons de suggestion à l'ouverture
@@ -2351,10 +2381,10 @@
         const wrap = document.createElement('div');
         wrap.className = 'chat-suggest';
         const items = [
-          'Je veux créer mon entreprise',
+          'Adhérer au CGA',
           'Voir les tarifs',
-          'Prendre rendez-vous',
-          'Parler à un expert'
+          'Créer mon entreprise',
+          'Un article sur la paie'
         ];
         items.forEach(text => {
           const b = document.createElement('button');
@@ -2452,12 +2482,7 @@
           stopTypewriter();
           streamWrapper.classList.remove('streaming');
           streamWrapper.classList.add('stream-done');
-          if (typeof marked !== 'undefined') {
-            marked.setOptions({ breaks: true, gfm: true });
-            streamBubble.innerHTML = marked.parse(finalText);
-          } else {
-            streamBubble.innerHTML = escapeHtml(finalText).replace(/\n/g, '<br>');
-          }
+          streamBubble.innerHTML = renderMarkdown(finalText);
           messages.scrollTop = messages.scrollHeight;
         }
 
@@ -2466,42 +2491,60 @@
             throw new Error('Le moteur IA n\'est pas encore chargé. Rechargez la page.');
           }
 
-          // Appeler l'IA en streaming
+          // Appeler l'IA en streaming (avec possibilité d'arrêter la réponse)
+          state.abort = new AbortController();
           await DC_IA_Core.processMessageStream(text, {
+            signal: state.abort.signal,
             onToken: (delta, accumulated) => {
               // Ajouter au buffer et démarrer/continuer la machine à écrire
+              clearThinking();
               fullBuffer = accumulated;
               if (!typewriterTimer) startTypewriter();
             },
                               onComplete: (finalText, actionResults) => {
                                 streamEnded = true;
-                                fullBuffer = finalText;
+                                fullBuffer = finalText || '';
                                 clearThinking();
-                                // Accélérer la fin : afficher tout ce qui reste
-                                if (displayedLen < fullBuffer.length) {
-                                  // Vider le reste rapidement (50 chars par tick)
-                                  const fastTicks = setInterval(() => {
-                                    displayedLen = Math.min(displayedLen + 50, fullBuffer.length);
-                                    streamBubble.innerHTML = escapeHtml(fullBuffer.substring(0, displayedLen)) + '<span class="stream-cursor"></span>';
-                                    messages.scrollTop = messages.scrollHeight;
-                                    if (displayedLen >= fullBuffer.length) {
-                                      clearInterval(fastTicks);
-                                      finalizeStreamBubble(finalText);
-                                    }
-                                  }, 30);
-                                } else {
-                                  finalizeStreamBubble(finalText);
-                                }
 
-                                // Sauvegarder dans l'historique
-                                state.history.push({ role: 'assistant', content: finalText, isActionFeedback: false });
-                                if (state.history.length > CHATBOT_MAX_MESSAGES) {
-                                  state.history = state.history.slice(-CHATBOT_MAX_MESSAGES);
+                                const hasText = fullBuffer.trim() !== '';
+                                const hasActions = Boolean(actionResults && actionResults.length > 0);
+
+                                // Accélérer la fin : afficher tout ce qui reste
+                                if (hasText) {
+                                  if (displayedLen < fullBuffer.length) {
+                                    // Vider le reste rapidement (50 chars par tick)
+                                    const fastTicks = setInterval(() => {
+                                      displayedLen = Math.min(displayedLen + 50, fullBuffer.length);
+                                      streamBubble.innerHTML = escapeHtml(fullBuffer.substring(0, displayedLen)) + '<span class="stream-cursor"></span>';
+                                      messages.scrollTop = messages.scrollHeight;
+                                      if (displayedLen >= fullBuffer.length) {
+                                        clearInterval(fastTicks);
+                                        finalizeStreamBubble(finalText);
+                                      }
+                                    }, 30);
+                                  } else {
+                                    finalizeStreamBubble(finalText);
+                                  }
+
+                                  // Sauvegarder dans l'historique
+                                  state.history.push({ role: 'assistant', content: finalText, isActionFeedback: false });
+                                  if (state.history.length > CHATBOT_MAX_MESSAGES) {
+                                    state.history = state.history.slice(-CHATBOT_MAX_MESSAGES);
+                                  }
+                                  saveHistory(state.history);
+                                } else {
+                                  // Pas de texte : ne pas laisser une bulle vide.
+                                  stopTypewriter();
+                                  if (hasActions) {
+                                    streamWrapper.remove();
+                                  } else {
+                                    streamWrapper.classList.remove('streaming');
+                                    streamBubble.innerHTML = chatErrorHtml(new Error('empty'));
+                                  }
                                 }
-                                saveHistory(state.history);
 
                                 // Retours d'actions : exécution immédiate OU carte de confirmation
-                                if (actionResults && actionResults.length > 0) {
+                                if (hasActions) {
                                   for (const action of actionResults) {
                                     if (action.pending) {
                                       renderConfirmCard(action.pending);
@@ -2517,6 +2560,24 @@
 
                                 maybeCallback();
                               },
+                              onAbort: (partial) => {
+                                streamEnded = true;
+                                clearThinking();
+                                const trimmed = (partial || '').trim();
+                                if (!trimmed) {
+                                  stopTypewriter();
+                                  streamWrapper.remove();
+                                  if (typeof showNotification === 'function') {
+                                    showNotification('Réponse arrêtée.', 'info');
+                                  }
+                                  return;
+                                }
+                                const interrupted = trimmed + '\n\n*Réponse interrompue.*';
+                                fullBuffer = interrupted;
+                                displayedLen = interrupted.length;
+                                finalizeStreamBubble(interrupted);
+                                pushMessage('assistant', interrupted, false);
+                              },
                               onError: (error) => {
                                 clearThinking();
                                 stopTypewriter();
@@ -2524,7 +2585,7 @@
                                 streamBubble.innerHTML = chatErrorHtml(error);
                                 messages.scrollTop = messages.scrollHeight;
                                 if (typeof showNotification === 'function') {
-                                  showNotification(' L\'IA n\'a pas pu répondre. Vérifiez la connexion.', 'error');
+                                  showNotification('L\'IA n\'a pas pu répondre. Vérifiez la connexion.', 'error');
                                 }
                               }
           });
@@ -2537,9 +2598,10 @@
                             streamBubble.innerHTML = chatErrorHtml(error);
                             messages.scrollTop = messages.scrollHeight;
                             if (typeof showNotification === 'function') {
-                              showNotification(' L\'IA n\'a pas pu répondre. Vérifiez la connexion.', 'error');
+                              showNotification('L\'IA n\'a pas pu répondre. Vérifiez la connexion.', 'error');
                             }
                           } finally {
+          state.abort = null;
           setSending(false);
           input.focus();
         }
@@ -2660,7 +2722,7 @@
                             card.className = 'chat-card';
                             card.innerHTML =
                               '<div class="chat-card-title">Être rappelé par un expert ?</div>' +
-                              '<div style="font-size:12px;color:var(--dck-text-muted)">Laissez votre nom et votre numéro, on vous rappelle sous 24h.</div>' +
+                              '<div style="font-size:12px;color:var(--dck-text-muted)">Laissez votre nom et votre numéro, on vous rappelle sous 24 h.</div>' +
                               '<label>Nom</label><input data-cb="nom" placeholder="Votre nom">' +
                               '<label>Téléphone</label><input data-cb="tel" placeholder="+225 ...">' +
                               '<div class="chat-card-error" hidden></div>' +
@@ -2692,7 +2754,7 @@
                               });
                               if (!res.ok) throw new Error('callback ' + res.status);
                               try { sessionStorage.setItem(CHAT_CALLBACK_KEY, '1'); } catch { /* ignore */ }
-                              pushMessage('assistant', 'Merci ' + nom + ' ! Un expert vous rappellera au ' + tel + ' sous 24h.', true);
+                              pushMessage('assistant', 'Merci ' + nom + ' ! Un expert vous rappellera au ' + tel + ' sous 24 h.', true);
                             } catch (e) {
                               err.textContent = 'Envoi impossible. Réessayez ou écrivez-nous sur WhatsApp.';
                               err.hidden = false;
@@ -2716,7 +2778,7 @@
                               const id = t.getAttribute('data-quote');
                               const o = (typeof OFFRES_DATA !== 'undefined') ? OFFRES_DATA.find(x => x.id === id) : null;
                               input.value = 'Je veux un devis pour ' + (o ? o.nom : id);
-                              if (!win.classList.contains('open')) win.classList.add('open');
+                              if (!win.classList.contains('open')) openChat();
                               sendMessage();
                             } else if (t.hasAttribute('data-goto')) {
                               DC_IA_Tools.navigate(t.getAttribute('data-goto'));
@@ -2737,6 +2799,7 @@
                           // Nouvelle conversation (message de bienvenue conservé)
                           if (newConv) {
                             newConv.addEventListener('click', () => {
+                              if (state.sending) stopGeneration();
                               state.history = [{ role: 'assistant', content: CHAT_WELCOME }];
                               saveHistory(state.history);
                               if (window.DC_IA_Core) DC_IA_Core.clearHistory();
@@ -2747,32 +2810,77 @@
                             });
                           }
 
-                          //  Event Listeners
-                          trigger.addEventListener('click', () => {
-        win.classList.toggle('open');
-        if (win.classList.contains('open')) {
-          renderHistory();
-          setTimeout(() => input.focus(), 100);
-        }
-      });
+                          //  Ouverture / fermeture accessible
+                          function openChat() {
+                            if (win.classList.contains('open')) return;
+                            const active = document.activeElement;
+                            state.lastFocused = (active && active !== document.body && !win.contains(active))
+                              ? active
+                              : trigger;
+                            win.classList.add('open');
+                            document.body.classList.add('chat-open');
+                            trigger.setAttribute('aria-expanded', 'true');
+                            renderHistory();
+                            setTimeout(() => input.focus(), 100);
+                          }
 
-      close.addEventListener('click', () => win.classList.remove('open'));
+                          function closeChat() {
+                            if (!win.classList.contains('open')) return;
+                            win.classList.remove('open');
+                            document.body.classList.remove('chat-open');
+                            trigger.setAttribute('aria-expanded', 'false');
+                            let target = state.lastFocused;
+                            state.lastFocused = null;
+                            // Ne jamais rendre le focus à un élément caché avec le panneau.
+                            if (!target || target === document.body || !target.isConnected || win.contains(target)) {
+                              target = trigger;
+                            }
+                            target.focus();
+                          }
 
-      input.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          sendMessage();
-        }
-        if (e.key === 'Escape') {
-          win.classList.remove('open');
-        }
-      });
+                          function toggleChat() {
+                            win.classList.contains('open') ? closeChat() : openChat();
+                          }
 
-      send.addEventListener('click', sendMessage);
+                          trigger.addEventListener('click', toggleChat);
+                          close.addEventListener('click', closeChat);
 
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') win.classList.remove('open');
-      });
+                          // Échap ferme le panneau, Tab reste à l'intérieur.
+                          document.addEventListener('keydown', e => {
+                            if (e.key === 'Escape' && win.classList.contains('open')) closeChat();
+                          });
+
+                          win.addEventListener('keydown', e => {
+                            if (e.key !== 'Tab' || !win.classList.contains('open')) return;
+                            const focusables = [...win.querySelectorAll(
+                              'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                            )].filter(el => el.offsetParent !== null);
+                            if (focusables.length === 0) return;
+                            const first = focusables[0];
+                            const last = focusables[focusables.length - 1];
+                            if (e.shiftKey && document.activeElement === first) {
+                              e.preventDefault();
+                              last.focus();
+                            } else if (!e.shiftKey && document.activeElement === last) {
+                              e.preventDefault();
+                              first.focus();
+                            }
+                          });
+
+                          input.addEventListener('keydown', e => {
+                            if (e.key === 'Enter' && !e.shiftKey) {
+                              e.preventDefault();
+                              sendMessage();
+                            }
+                          });
+
+                          send.addEventListener('click', () => {
+                            if (state.sending) {
+                              stopGeneration();
+                            } else {
+                              sendMessage();
+                            }
+                          });
 
       //  Initialisation
       setSending(false);
@@ -2808,18 +2916,70 @@
       bubble.className = 'chatbot-message-content';
 
       if (role === 'assistant') {
-        if (typeof marked !== 'undefined') {
-          marked.setOptions({ breaks: true, gfm: true });
-          bubble.innerHTML = marked.parse(content);
-        } else {
-          bubble.innerHTML = escapeHtml(content).replace(/\n/g, '<br>');
-        }
+        bubble.innerHTML = renderMarkdown(content);
       } else {
         bubble.textContent = content;
       }
 
       wrapper.appendChild(bubble);
       return wrapper;
+    }
+
+    function renderMarkdown(text) {
+      if (typeof marked !== 'undefined') {
+        marked.setOptions({ breaks: true, gfm: true });
+        return sanitizeChatHtml(marked.parse(text));
+      }
+      return escapeHtml(text).replace(/\n/g, '<br>');
+    }
+
+    //  Le modèle est une source non fiable : on ne garde que le Markdown utile.
+    function sanitizeChatHtml(html) {
+      const allowed = new Set([
+        'P', 'BR', 'STRONG', 'B', 'EM', 'I', 'UL', 'OL', 'LI', 'A', 'CODE', 'PRE',
+        'BLOCKQUOTE', 'H1', 'H2', 'H3', 'H4', 'HR'
+      ]);
+      const dangerous = new Set([
+        'SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM', 'INPUT', 'BUTTON',
+        'TEXTAREA', 'SELECT', 'LINK', 'META', 'IMG', 'SVG', 'VIDEO', 'AUDIO'
+      ]);
+      const doc = new DOMParser().parseFromString(
+        '<div id="chat-root">' + html + '</div>',
+        'text/html'
+      );
+      const root = doc.getElementById('chat-root');
+      if (!root) return '';
+
+      const clean = (node) => {
+        [...node.children].forEach((el) => {
+          clean(el); // nettoie les enfants avant d'éventuellement déplier le parent
+          if (dangerous.has(el.tagName)) {
+            el.remove();
+            return;
+          }
+          if (!allowed.has(el.tagName)) {
+            el.replaceWith(...el.childNodes);
+            return;
+          }
+          [...el.attributes].forEach((attr) => {
+            if (!(el.tagName === 'A' && attr.name.toLowerCase() === 'href')) {
+              el.removeAttribute(attr.name);
+            }
+          });
+          if (el.tagName === 'A') {
+            const href = (el.getAttribute('href') || '').trim();
+            if (!/^(https?:|mailto:|tel:|#|\/)/i.test(href)) {
+              el.removeAttribute('href');
+            } else if (/^https?:/i.test(href)) {
+              el.setAttribute('target', '_blank');
+              el.setAttribute('rel', 'noopener noreferrer');
+            }
+          }
+        });
+      };
+
+      clean(root);
+      return root.innerHTML;
     }
 
     function escapeHtml(text) {

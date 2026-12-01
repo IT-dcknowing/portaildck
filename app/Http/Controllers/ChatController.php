@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Actualites;
+use App\Support\AssistantKnowledge;
+use App\Support\Ressources;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -13,9 +17,15 @@ use Illuminate\Support\Str;
 class ChatController extends Controller
 {
     private const HISTORY_LIMIT = 20;   // borne unique côté serveur
+
     private const MAX_TOKENS = 600;
+
     private const TIMEOUT = 30;         // secondes
+
     private const DAY_LIMIT = 100;      // messages/jour/IP (quota gratuit partagé)
+
+    /** Articles publiés, lus une seule fois par requête. */
+    private ?Collection $articlesCache = null;
 
     /**
      * POST /api/chat — relaie OpenRouter en SSE, sans jamais exposer la clé.
@@ -37,8 +47,9 @@ class ChatController extends Controller
         RateLimiter::hit('chat-day:'.$ip, 86400);
 
         $key = config('services.openrouter.key');
-        if (!$key) {
+        if (! $key) {
             Log::error('chat.openrouter: OPENROUTER_API_KEY manquante');
+
             return response()->json(['error' => 'down'], 503);
         }
 
@@ -62,6 +73,7 @@ class ChatController extends Controller
             $response = $this->postStream($key, $payload);
         } catch (\Illuminate\Http\Client\ConnectionException $e) {
             Log::warning('chat.openrouter: réseau/timeout', ['ip' => $ip, 'model' => $model, 'error' => $e->getMessage()]);
+
             return response()->json(['error' => 'down'], 503);
         }
 
@@ -74,6 +86,7 @@ class ChatController extends Controller
                 $response = $this->postStream($key, $payload);
             } catch (\Illuminate\Http\Client\ConnectionException $e) {
                 Log::warning('chat.openrouter: réseau/timeout (repli)', ['ip' => $ip, 'error' => $e->getMessage()]);
+
                 return response()->json(['error' => 'down'], 503);
             }
         }
@@ -81,10 +94,12 @@ class ChatController extends Controller
         $status = $response->status();
         if ($status === 402) {
             Log::warning('chat.openrouter: 402 paiement requis', ['ip' => $ip, 'model' => $model]);
+
             return response()->json(['error' => 'down'], 402);
         }
         if ($status === 429) {
             Log::warning('chat.openrouter: 429 quota', ['ip' => $ip, 'model' => $model]);
+
             return response()->json(['error' => 'busy'], 429);
         }
         if ($status < 200 || $status >= 300) {
@@ -93,6 +108,7 @@ class ChatController extends Controller
                 'body' => Str::limit($response->body(), 500),
                 'message' => Str::limit($data['message'], 200),
             ]);
+
             return response()->json(['error' => 'down'], 503);
         }
 
@@ -101,7 +117,7 @@ class ChatController extends Controller
         return response()->stream(function () use ($stream) {
             $buffer = '';
             $tools = [];
-            while (!$stream->eof()) {
+            while (! $stream->eof()) {
                 $chunk = $stream->read(8192);
                 if ($chunk === '') {
                     continue;
@@ -117,7 +133,7 @@ class ChatController extends Controller
                     $buffer = substr($buffer, $pos + 1);
                 }
             }
-            if (!empty($tools)) {
+            if (! empty($tools)) {
                 echo 'data: '.json_encode(['__tool_calls__' => array_values($tools)])."\n\n";
                 flush();
             }
@@ -177,7 +193,7 @@ class ChatController extends Controller
     private function collectTools(string $line, array &$tools): void
     {
         $line = trim($line);
-        if (!str_starts_with($line, 'data: ')) {
+        if (! str_starts_with($line, 'data: ')) {
             return;
         }
         $json = substr($line, 6);
@@ -195,7 +211,7 @@ class ChatController extends Controller
 
     private function buildMessages(string $message, array $history, string $mode): array
     {
-        $messages = [['role' => 'system', 'content' => $this->systemPrompt($mode)]];
+        $messages = [['role' => 'system', 'content' => $this->systemPrompt($mode, $message, $history)]];
         foreach ($history as $item) {
             if (in_array($item['role'], ['user', 'assistant'], true)) {
                 $messages[] = ['role' => $item['role'], 'content' => (string) $item['content']];
@@ -206,7 +222,7 @@ class ChatController extends Controller
         return $messages;
     }
 
-    private function systemPrompt(string $mode): string
+    private function systemPrompt(string $mode, string $message = '', array $history = []): string
     {
         $tpl = File::get(resource_path('prompts/assistant.md'));
 
@@ -219,14 +235,76 @@ class ChatController extends Controller
             ->map(fn ($chunk) => '- '.implode(' · ', $chunk->all()))
             ->implode("\n");
         $legend = $mode === 'tags'
-            ? "\nMODE BALISES (outils désactivés) : pour agir, écris sur UNE ligne AVANT ta réponse : ACTION:navigate:page_id | ACTION:create_quote:offer_id|Nom|Email|Tel|Entreprise | ACTION:send_contact:Nom|Email|Tel|Entreprise|Message | ACTION:search_info:mots-clés. Ces lignes sont filtrées, le visiteur ne les voit jamais."
+            ? "\nMODE BALISES (outils désactivés) : pour agir, écris sur UNE ligne AVANT ta réponse : ACTION:navigate:page_id | ACTION:create_quote:offer_id|Nom|Email|Tel|Entreprise | ACTION:send_contact:Nom|Email|Tel|Entreprise|Message. Ces lignes sont filtrées, le visiteur ne les voit jamais."
             : '';
 
         return str_replace(
-            ['{{OFFRES}}', '{{PAGES}}', '{{TAGS_LEGEND}}'],
-            [$offres, $pages, $legend],
+            [
+                '{{OFFRES}}', '{{GRILLE}}', '{{PAGES}}',
+                '{{ACTUALITES}}', '{{ARTICLES}}', '{{ARTICLES_INDEX}}', '{{TAGS_LEGEND}}',
+            ],
+            [
+                $offres,
+                $this->tariffGrid(),
+                $pages,
+                $this->upcomingEvents(),
+                AssistantKnowledge::relevantArticles(
+                    $this->publishedArticles(),
+                    $message,
+                    $history
+                ),
+                AssistantKnowledge::articlesIndex($this->publishedArticles()),
+                $legend,
+            ],
             $tpl
         );
+    }
+
+    private function publishedArticles(): Collection
+    {
+        return $this->articlesCache ??= Ressources::articlesPublies();
+    }
+
+    /** Grille indicative des formules mensuelles (config/offres_catalogue.php). */
+    private function tariffGrid(): string
+    {
+        $lignes = collect(config('offres_catalogue.grille', []))
+            ->map(function (array $row) {
+                $formules = collect(['essentielle', 'croissance', 'premium'])
+                    ->filter(fn ($cle) => isset($row[$cle]) && $row[$cle] !== '—')
+                    ->map(function ($cle) use ($row) {
+                        $valeur = trim((string) $row[$cle]);
+
+                        return mb_strtolower($valeur) === 'sur devis'
+                            ? ucfirst($cle).' sur devis'
+                            : ucfirst($cle).' '.$valeur.' FCFA HT/mois';
+                    })
+                    ->implode(' ; ');
+
+                return '- '.$row['profil'].' ('.$row['ca'].') : '.$formules;
+            })
+            ->implode("\n");
+
+        $note = (string) config(
+            'offres_catalogue.grille_note',
+            'Les montants sont indicatifs et un devis est établi après diagnostic.'
+        );
+
+        return $lignes."\n".$note;
+    }
+
+    /** Prochain événement annoncé sur le site, s'il y en a un. */
+    private function upcomingEvents(): string
+    {
+        $evenement = Actualites::aAnnoncer();
+        if (! $evenement) {
+            return 'Aucun événement à venir annoncé pour le moment.';
+        }
+
+        return '- '.$evenement['titre'].' : '.Actualites::datesCourtes($evenement)
+            .' — '.$evenement['lieu'].' ('.$evenement['adresse'].'). '
+            .$evenement['accroche'].' Inscription : '
+            .route('actualites.show', $evenement['slug']).'.';
     }
 
     private function priceLine(array $offer): string
@@ -238,14 +316,16 @@ class ChatController extends Controller
         if ($max > 0 && $max !== $min) {
             return $fmt($min).' – '.$fmt($max).' FCFA '.$unite;
         }
-        if ($min > 0 && $max !== 0 && $max === $min) {
+        if ($min > 0 && $max === $min) {
             return $fmt($min).' FCFA '.$unite; // prix fixe (ex. secrétariat annuel)
         }
         if ($min > 0) {
-            // L'unité contient déjà « à partir de » (ex. « HT à partir de »)
-            return str_contains(mb_strtolower($unite), 'à partir de')
-                ? $fmt($min).' FCFA '.$unite
-                : 'à partir de '.$fmt($min).' FCFA '.$unite;
+            // Normalise « HT à partir de » en « à partir de X FCFA HT ».
+            if (preg_match('/^(.*?)\s*à partir de\s*(.*)$/iu', $unite, $m)) {
+                $unite = trim($m[1].' '.$m[2]);
+            }
+
+            return 'à partir de '.$fmt($min).' FCFA'.($unite !== '' ? ' '.$unite : '');
         }
 
         return $unite; // ex. « Sur devis »
@@ -258,17 +338,20 @@ class ChatController extends Controller
     {
         return [
             'accueil' => ['label' => "Page d'accueil", 'url' => url('/')],
-            'offres' => ['label' => 'Offres et tarifs', 'url' => '#offres'],
+            'offres' => ['label' => 'Formules et tarifs', 'url' => '#offres'],
             'services' => ['label' => 'Nos expertises', 'url' => '#services'],
             'contact' => ['label' => 'Formulaire de contact', 'url' => '#contact'],
             'devis' => ['label' => 'Mes devis', 'url' => '#mes-devis'],
-            'digital' => ['label' => 'Solutions digitales', 'url' => '#digital'],
+            'digital' => ['label' => 'La Suite Flow', 'url' => '#digital'],
             'experts' => ['label' => 'Notre équipe', 'url' => '#experts'],
-            'juridique' => ['label' => 'Juridique & Corporate', 'url' => route('services.offres')],
             'cga' => ['label' => 'Centre de Gestion Agréé', 'url' => route('services.cga')],
+            'nos-offres' => ['label' => 'Offres CGA (TEE / RME)', 'url' => route('services.offres')],
             'formation' => ['label' => 'Formation professionnelle', 'url' => route('services.formation')],
+            'creation' => ['label' => "Création d'entreprise", 'url' => route('services.creation')],
             'modification' => ['label' => 'Modifications statutaires', 'url' => route('services.modification')],
             'radiation' => ['label' => "Radiation d'entreprise", 'url' => route('services.radiation')],
+            'actualites' => ['label' => 'Actualités et événements', 'url' => route('actualites.index')],
+            'ressources' => ['label' => 'Centre de ressources', 'url' => route('ressources.index')],
         ];
     }
 
@@ -323,18 +406,6 @@ class ChatController extends Controller
                             'message' => ['type' => 'string'],
                         ],
                         'required' => ['name', 'email'],
-                    ],
-                ],
-            ],
-            [
-                'type' => 'function',
-                'function' => [
-                    'name' => 'search_info',
-                    'description' => 'Chercher dans les offres et tarifs du cabinet.',
-                    'parameters' => [
-                        'type' => 'object',
-                        'properties' => ['query' => ['type' => 'string']],
-                        'required' => ['query'],
                     ],
                 ],
             ],

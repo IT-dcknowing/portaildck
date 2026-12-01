@@ -359,7 +359,7 @@ body.dk-page a.dk-btn-flowline { color: #FFF; }
 .dk-foot-bottom a, .dk-foot-bottom button { color: var(--dk-soft-d); }
 
 /* ---------- Assistant (même comportement, habillage du design) ---------- */
-.dk-page .chatbot-trigger { position: fixed; right: 24px; bottom: 24px; z-index: 42; width: 62px; height: 62px; border-radius: 50%; border: none; background: #000; color: var(--dk-yellow); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 14px 32px rgba(0, 0, 0, .3); transition: transform .22s ease, box-shadow .22s ease; }
+.dk-page .chatbot-trigger { position: fixed; right: 24px; bottom: 24px; z-index: 42; width: 62px; height: 62px; padding: 0; border-radius: 50%; border: none; background: #000; color: var(--dk-yellow); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 14px 32px rgba(0, 0, 0, .3); transition: transform .22s ease, box-shadow .22s ease; }
 .dk-page .chatbot-trigger:hover { transform: scale(1.06); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
 .dk-page .chatbot-trigger::after { content: ""; position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--dk-yellow); border: 2px solid #000; animation: dkPulse 1.6s infinite; }
 .dk-page .chatbot-window { right: 24px; bottom: 100px; z-index: 41; width: 390px; max-width: calc(100vw - 32px); height: 600px; max-height: calc(100vh - 130px); background: #FFF; border: 1px solid var(--dk-line); border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .22), 0 4px 12px rgba(0, 0, 0, .06); color: #000; }
@@ -371,6 +371,8 @@ body.dk-page a.dk-btn-flowline { color: #FFF; }
 .dk-page .chatbot-status { font-size: 12px; color: var(--dk-soft-d); }
 .dk-page .chatbot-new, .dk-page .chatbot-close { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); background: transparent; color: #FFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; transition: background .2s ease; }
 .dk-page .chatbot-new:hover, .dk-page .chatbot-close:hover { background: rgba(255, 255, 255, .14); }
+.dk-page .chatbot-new:disabled { opacity: .45; cursor: not-allowed; }
+.dk-page .chatbot-new:disabled:hover { background: transparent; }
 .dk-page .chatbot-messages { background-color: #FAFAF7; background-image: linear-gradient(to right, #F3EED4 1px, transparent 1px), linear-gradient(to bottom, #F3EED4 1px, transparent 1px); background-size: 24px 24px; }
 .dk-page .chatbot-message-content { font-family: "Montserrat", sans-serif; font-size: 14px; line-height: 1.55; }
 .dk-page .chatbot-message.bot .chatbot-message-content, .dk-page .chatbot-message.assistant .chatbot-message-content { background: #FFF; color: #000; border: 1px solid var(--dk-line); border-radius: 18px 18px 18px 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, .04); }
@@ -384,6 +386,31 @@ body.dk-page a.dk-btn-flowline { color: #FFF; }
 .dk-page .chat-suggest button, .dk-page .chat-link-btn { border: 1px solid #000; border-radius: 999px; background: #FFF; color: #000; font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600; }
 .dk-page .chat-suggest button:hover, .dk-page .chat-link-btn:hover { background: #000; color: var(--dk-yellow); }
 .dk-page .chat-card { border: 1px solid var(--dk-line); border-radius: 18px; background: #FFF; color: #000; }
+
+/* Rendu Markdown et état « arrêter la réponse » */
+.dk-page .chatbot-message-content > :first-child { margin-top: 0; }
+.dk-page .chatbot-message-content > :last-child { margin-bottom: 0; }
+.dk-page .chatbot-message-content p { margin: 0 0 8px; }
+.dk-page .chatbot-message-content ul,
+.dk-page .chatbot-message-content ol { margin: 6px 0 8px; padding-left: 20px; }
+.dk-page .chatbot-message-content li { margin: 2px 0; }
+.dk-page .chatbot-message-content h1,
+.dk-page .chatbot-message-content h2,
+.dk-page .chatbot-message-content h3,
+.dk-page .chatbot-message-content h4 { font-size: 15px; line-height: 1.3; margin: 8px 0 4px; }
+.dk-page .chatbot-message-content blockquote { margin: 8px 0; padding: 4px 10px; border-left: 3px solid var(--dk-yellow); color: var(--dk-muted); }
+.dk-page .chatbot-message-content code { background: #F3F0E4; border-radius: 4px; padding: 1px 4px; font-size: 12px; }
+.dk-page .chatbot-message-content pre { background: #000; color: #FFF; padding: 10px 12px; border-radius: 10px; overflow-x: auto; }
+.dk-page .chatbot-message-content pre code { background: transparent; color: inherit; padding: 0; }
+.dk-page .chatbot-message-content { overflow-wrap: anywhere; }
+.dk-page .chatbot-message-content a { color: #000; font-weight: 600; text-decoration: underline; text-decoration-color: var(--dk-yellow); text-underline-offset: 2px; }
+.dk-page .chatbot-message-content a:hover { background: var(--dk-yellow); }
+.dk-page .chatbot-trigger:focus-visible,
+.dk-page .chatbot-new:focus-visible,
+.dk-page .chatbot-close:focus-visible,
+.dk-page .chatbot-send:focus-visible { outline: 3px solid var(--dk-yellow); outline-offset: 2px; }
+.dk-page .chatbot-send.is-stop { background: #000; color: #FFF; }
+.dk-page .chatbot-send.is-stop:hover { box-shadow: 0 8px 18px rgba(0, 0, 0, .35); }
 
 /* ---------- Fenêtres de souscription et notification ---------- */
 .dk-page .modal-overlay { background: rgba(0, 0, 0, .55); backdrop-filter: blur(4px); }
@@ -429,8 +456,32 @@ body.dk-page a.dk-btn-flowline { color: #FFF; }
   .dk-foot-inner { padding: 48px 16px 24px; }
   .dk-page .chatbot-window { right: 8px; bottom: 92px; }
 }
+
+/* Téléphone : l'assistant occupe tout l'écran, sans masquer le bouton de fermeture. */
+@media (max-width: 560px) {
+  body.chat-open { overflow: hidden; }
+  body.chat-open .chatbot-trigger { display: none; }
+  .dk-page .chatbot-window {
+    inset: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .dk-page .chatbot-window.open { animation: none; }
+  .dk-page .chatbot-header { padding-top: max(18px, env(safe-area-inset-top)); }
+  .dk-page .chatbot-messages { max-height: none; padding: 16px; }
+  .dk-page .chatbot-footer { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dk-deckcard { transition: none; }
+  .dk-page .chatbot-window.open { animation: none; }
 }
 
 /* Sprite d'icônes SVG (aucun encombrement) et icônes en ligne */

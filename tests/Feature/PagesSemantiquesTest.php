@@ -158,7 +158,7 @@ class PagesSemantiquesTest extends TestCase
 
         $this->assertStringNotContainsString('Fonctionnalité à venir', $html);
         $this->assertStringNotContainsString('Interface de démonstration', $html);
-        $this->assertStringContainsString('Assistant DC-KNOWING — réponses indicatives, vérifiées par nos conseillers', $html);
+        $this->assertStringContainsString('Réponses indicatives — à confirmer avec un conseiller', $html);
     }
 
     // ── Navigation ───────────────────────────────────────────────────────
