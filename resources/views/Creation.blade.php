@@ -207,8 +207,8 @@
                     <div class="flex items-start space-x-4">
                         <div class="text-3xl text-[#785C03] mt-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-rocket"></use></svg></div>
                         <div>
-                            <h3 class="text-lg font-semibold text-black mb-2">Création rapide</h3>
-                            <p class="text-neutral-600 text-sm">Votre entreprise immatriculée en 72h après finalisation du dossier au CEPICI.</p>
+                            <h3 class="text-lg font-semibold text-black mb-2">Création d'entreprise</h3>
+                            <p class="text-neutral-600 text-sm">Nous vous accompagnons dans la rédaction des statuts et les formalités jusqu'à l'immatriculation au CEPICI.</p>
                         </div>
                     </div>
                 </div>

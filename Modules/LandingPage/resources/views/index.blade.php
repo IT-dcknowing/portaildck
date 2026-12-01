@@ -106,7 +106,7 @@
           $dkDeck = [
             ['label' => 'Créer', 'title' => 'Créer & sécuriser votre entreprise', 'sub' => '', 'kind' => 'value',
              'desc' => "Création, modification et radiation d'entreprise, avec un accompagnement juridique complet conforme au droit OHADA et aux formalités ivoiriennes.",
-             'metric' => 'Création opérationnelle', 'value' => 10, 'unit' => 'JOURS', 'chips' => ['RCCM', 'OHADA', 'DGI / DFE'], 'seq' => false,
+             'metric' => 'Accompagnement', 'value' => 'A → Z', 'unit' => '', 'chips' => ['RCCM', 'OHADA', 'DGI / DFE'], 'seq' => false,
              'icon' => 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h4'],
             ['label' => 'Gérer', 'title' => 'Gérer & sécuriser', 'sub' => 'Comptabilité · Fiscalité · CGA', 'kind' => 'ring',
              'desc' => 'Comptabilité OHADA, déclarations fiscales, conformité, suivi de gestion et accompagnement CGA pour garder une entreprise en règle et mieux piloter ses finances.',
@@ -147,7 +147,7 @@
                 @else
                 <div class="dk-deck-valuerow">
                   <span class="dk-deck-valuelabel">{{ $c['metric'] }}</span>
-                  <span class="dk-deck-value"><span data-count="{{ $c['value'] }}">{{ $c['value'] }}</span> <span class="dk-deck-unit">{{ $c['unit'] }}</span></span>
+                  <span class="dk-deck-value">@if(is_numeric($c['value']))<span data-count="{{ $c['value'] }}">{{ $c['value'] }}</span>@else<span>{{ $c['value'] }}</span>@endif @if($c['unit'])<span class="dk-deck-unit">{{ $c['unit'] }}</span>@endif</span>
                 </div>
                 @endif
               </div>
