@@ -1,0 +1,87 @@
+# Mise en ligne du portail DC-KNOWING (Laravel 12)
+
+À destination du développeur qui déploie. Branche à déployer : **`main`**.
+Aucune compilation front n'est nécessaire (pas de `npm`, pas de Vite) : les CSS et JS sont déjà dans `public/`.
+
+## 1. Prérequis serveur
+
+- PHP **8.2 ou plus**, avec les extensions : `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `fileinfo`, `curl`,
+  `intl`, `zip`, `gd`, `pdo_mysql` (ou `pdo_sqlite`).
+- Composer 2, MySQL / MariaDB (ou SQLite pour un petit site).
+- La racine web du site doit pointer sur le dossier **`public/`** (jamais sur la racine du dépôt).
+- Les dossiers `storage/` et `bootstrap/cache/` doivent être **accessibles en écriture** par l'utilisateur du serveur web.
+- HTTPS actif (les en-têtes de sécurité et HSTS s'appliquent en production).
+
+## 2. Première installation (dans cet ordre)
+
+```bash
+git clone https://github.com/IT-dcknowing/portaildck.git
+cd portaildck
+git checkout main
+composer install --no-dev --optimize-autoloader
+cp .env.example .env
+```
+
+Éditer `.env` (voir §3), puis :
+
+```bash
+php artisan key:generate        # UNE SEULE FOIS : ne jamais le relancer ensuite (invalide les sessions)
+php artisan migrate --force     # crée les tables (formulaires, inscriptions, sessions, cache…)
+php artisan optimize            # met en cache config, routes, vues et événements
+```
+
+Ne **pas** lancer `php artisan db:seed` en production : le seeder crée un faux utilisateur de test.
+Ne **pas** utiliser `php artisan serve` en production (réservé au développement).
+
+## 3. Fichier `.env` de production
+
+À partir de `.env.example`, ces lignes doivent être **modifiées** :
+
+| Variable | Valeur en production |
+|---|---|
+| `APP_NAME` | `DC-KNOWING` |
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` (jamais `true` en ligne) |
+| `APP_URL` | `https://portaildck.dc-knowing.com` |
+| `DCK_CANONICAL_URL` | `https://portaildck.dc-knowing.com` |
+| `LOG_LEVEL` | `warning` |
+| `DB_CONNECTION` | `mysql` (puis `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) |
+| `MAIL_MAILER` | `smtp` (puis `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_SCHEME` selon le fournisseur) |
+| `MAIL_FROM_ADDRESS` | une adresse du domaine dc-knowing.com (ex. `infos@dc-knowing.com`) |
+| `MAIL_FROM_NAME` | `DC-KNOWING` |
+| `DCK_NOTIFY_RECIPIENTS` | adresses internes qui reçoivent les demandes, séparées par des virgules |
+| `OPENROUTER_API_KEY` | la clé OpenRouter de l'assistant IA (jamais dans git) |
+| `INDEXNOW_KEY` | clé IndexNow (8 à 128 caractères `a-zA-Z0-9-`), facultatif |
+| `GA4_MEASUREMENT_ID`, `META_PIXEL_ID` | facultatifs ; vides = aucun script de mesure |
+
+Sans `MAIL_MAILER=smtp` correctement renseigné, **aucun e-mail de formulaire n'est envoyé** (le mode `log` écrit seulement dans les journaux).
+Sans `OPENROUTER_API_KEY`, l'assistant répond par une erreur et propose WhatsApp / téléphone.
+`SESSION_DRIVER=database`, `CACHE_STORE=database` et `QUEUE_CONNECTION=database` fonctionnent après `migrate` ;
+le site n'utilise ni file d'attente ni tâche planifiée (pas de `queue:work`, pas de cron).
+
+## 4. À chaque mise à jour du site
+
+```bash
+git pull
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan optimize:clear
+php artisan optimize
+```
+
+Toute modification du `.env` demande de relancer `php artisan optimize` (la configuration est mise en cache).
+
+## 5. Vérifications après la mise en ligne
+
+1. Ouvrir l'accueil, `/nos-offres`, `/cga`, `/formation`, `/creation`, `/actualites`, `/ressources` : chaque page répond 200.
+2. Envoyer le formulaire de contact de l'accueil : l'équipe reçoit l'e-mail et le client reçoit la confirmation.
+3. Ouvrir l'assistant (bouton rond en bas à droite) et poser une question.
+4. `https://…/robots.txt`, `/sitemap_index.xml` et `/llms.txt` répondent 200.
+5. `php artisan ressources:registre` : aucune alerte sur les articles publiés.
+6. Une fois le site en ligne et la clé `INDEXNOW_KEY` renseignée : `php artisan seo:indexnow`.
+
+## 6. Documents utiles
+
+- `README.md` : pages, formulaires, design system, tests.
+- `resources/content/ressources/README.md` : publier un article ; `docs/seo/` : procédures SEO et points à valider.
+- `php artisan test` (avec un `.env` de développement) : 166 tests.
