@@ -1,7 +1,9 @@
 {{-- Bandeau d'annonce sur l'accueil : visible tant qu'un événement est à venir ou en cours. --}}
 @php($evt = \App\Support\Actualites::aAnnoncer())
 @if($evt)
-<a class="event-banner dk-in" href="{{ route('actualites.show', $evt['slug']) }}">
+@php($bannerHref = $evt['inscription_url'] ?? route('actualites.show', $evt['slug']))
+@php($bannerExternal = ! empty($evt['inscription_url']))
+<a class="event-banner dk-in" href="{{ $bannerHref }}"@if($bannerExternal) target="_blank" rel="noopener"@endif>
   <span class="event-banner-flag">
     <span class="event-banner-dot" aria-hidden="true"></span>
     {{ $evt['statut'] === 'en_cours' ? 'En cours' : 'À venir' }}

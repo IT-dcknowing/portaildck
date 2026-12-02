@@ -8,6 +8,7 @@
 @php
   $estEvenement = $a['type'] === 'evenement';
   $ouvert = $estEvenement && $a['statut'] !== 'termine';
+  $inscriptionUrl = $a['inscription_url'] ?? null;
   $base = rtrim(config('seo.base_url', 'https://portaildck.dc-knowing.com'), '/');
   $urlPage = $base . '/actualites/' . $a['slug'];
   $ville = $a['ville'] ?? 'Abidjan';
@@ -94,7 +95,11 @@
 
         @if($ouvert)
         <div class="jpo-actions">
-          <a href="#inscription" class="btn-primary">Réserver ma place →</a>
+          @if($inscriptionUrl)
+            <a href="{{ $inscriptionUrl }}" target="_blank" rel="noopener" class="btn-primary">Réserver ma place →</a>
+          @else
+            <a href="#inscription" class="btn-primary">Réserver ma place →</a>
+          @endif
           <a href="tel:+2250767131993" class="btn-secondary">Appeler le 07 67 13 19 93</a>
         </div>
         @elseif($estEvenement)
@@ -112,9 +117,9 @@
     </div>
   </section>
 
-  @include('partials.ressources.partage', ['titre' => $a['titre'], 'url' => $urlPage, 'resume' => $a['accroche'], 'nature' => $estEvenement ? 'evenement' : 'article'])
+  @include('partials.ressources.partage', ['titre' => $a['titre'], 'url' => $inscriptionUrl ?: $urlPage, 'resume' => $a['accroche'], 'nature' => $estEvenement ? 'evenement' : 'article'])
 
-  @if($ouvert)
+  @if($ouvert && ! $inscriptionUrl)
   <section class="actu-register dck-band-dark dck-diagonal" id="inscription" aria-labelledby="inscription-title">
     <div class="actu-register-inner">
       <div>
@@ -188,12 +193,15 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       btn.disabled = true; btn.textContent = 'Envoi en cours…';
       msg.textContent = ''; msg.className = 'actu-form-msg';
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 15000);
       fetch(form.dataset.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+        signal: controller.signal
       })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (res) {
         msg.textContent = res.success
           ? res.message + ' Un e-mail de confirmation vous a été envoyé.'
@@ -201,8 +209,13 @@
         msg.classList.add(res.success ? 'is-ok' : 'is-error');
         if (res.success) form.reset();
       })
-      .catch(function () { msg.textContent = 'Connexion impossible. Réessayez ou appelez-nous.'; msg.classList.add('is-error'); })
-      .finally(function () { btn.disabled = false; btn.textContent = 'Confirmer mon inscription →'; });
+      .catch(function (err) {
+        msg.textContent = (err && err.name === 'AbortError')
+          ? 'Délai dépassé (15 s). Réessayez ou appelez-nous.'
+          : 'Connexion impossible. Réessayez ou appelez-nous.';
+        msg.classList.add('is-error');
+      })
+      .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Confirmer mon inscription →'; });
     });
   })();
 </script>

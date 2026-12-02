@@ -57,7 +57,7 @@ class PortalPagesTest extends TestCase
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-10 09:00', 'Africa/Abidjan'));
         $this->get('/')->assertOk()
             ->assertSee('À venir')
-            ->assertSee(route('actualites.show', 'journees-portes-ouvertes-2026'), false)
+            ->assertSee('https://luma.com/adx35b73', false)
             ->assertDontSee('id="portes-ouvertes"', false);
 
         // Pendant : « en cours ».
@@ -81,7 +81,8 @@ class PortalPagesTest extends TestCase
             ->assertSee('Cocody Riviera 2, Collège André Malraux')
             ->assertSee('affiche-jpo-invitation.webp', false)
             ->assertSee('affiche-jpo-diagnostic.webp', false)
-            ->assertSee('id="inscription"', false);
+            ->assertSee('https://luma.com/adx35b73', false)
+            ->assertDontSee('id="inscription"', false);
         $this->get('/actualites/evenement-inconnu')->assertNotFound();
     }
 
@@ -122,5 +123,14 @@ class PortalPagesTest extends TestCase
         $this->get('/creation')->assertOk()
             ->assertSee(route('services.modification'), false)
             ->assertSee(route('services.radiation'), false);
+    }
+
+    public function test_les_pages_legales_repondent_et_figurent_dans_le_pied_de_page(): void
+    {
+        $home = $this->get('/')->assertOk()->getContent();
+        foreach (['/mentions-legales', '/cgu', '/cgv', '/politique-de-confidentialite'] as $url) {
+            $this->get($url)->assertOk();
+            $this->assertStringContainsString($url, $home);
+        }
     }
 }

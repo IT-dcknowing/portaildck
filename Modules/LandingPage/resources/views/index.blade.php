@@ -52,15 +52,26 @@
         <a href="{{ url('/') }}" class="dk-brand"><img src="{{ asset('images/dk/logo-dc-knowing.png') }}" alt="DC-KNOWING — The bespoke partner" width="600" height="196"></a>
         <button type="button" class="dk-burger" id="dkBurger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="dk-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
         <div id="dk-menu" class="dk-menu">
-          <a class="dk-navlink" href="#services">Services</a>
-          <a class="dk-navlink" href="#offres">Offres</a>
-          <a class="dk-navlink" href="{{ route('services.cga') }}">CGA</a>
-          <a class="dk-navlink" href="#digital">Solutions digitales</a>
+          <div class="dk-dropdown">
+            <button type="button" class="dk-navlink dk-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              Services <svg class="dk-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="dk-dropdown-menu">
+              <a class="dk-dropdown-link" href="#offres">Offres</a>
+              <a class="dk-dropdown-link" href="{{ route('services.cga') }}">CGA</a>
+              <a class="dk-dropdown-link" href="#digital">Solutions digitales</a>
+            </div>
+          </div>
           <a class="dk-navlink" href="{{ route('services.formation') }}">Formation</a>
-          <a class="dk-navlink" href="#mes-devis">Mes devis</a>
-          <a class="dk-navlink" href="{{ route('actualites.index') }}">Actualités</a>
-          <a class="dk-navlink" href="{{ url('/ressources') }}">Ressources</a>
-          <a class="dk-navlink" href="#contact">Contact</a>
+          <div class="dk-dropdown">
+            <button type="button" class="dk-navlink dk-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              Blog <svg class="dk-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="dk-dropdown-menu">
+              <a class="dk-dropdown-link" href="{{ route('actualites.index') }}">Actualités</a>
+              <a class="dk-dropdown-link" href="{{ url('/ressources') }}">Ressources</a>
+            </div>
+          </div>
           <a class="dk-btn dk-btn-accent" href="#contact" data-dck-demo="nav">Consultation offerte</a>
         </div>
       </nav>
@@ -1029,6 +1040,12 @@
         case 4: {
           const tva = currentOffreData.prix > 0 ? Math.round(currentOffreData.prix * 0.18) : 0;
           const ttc = currentOffreData.prix + tva;
+          const fmt = n => Number(n).toLocaleString('fr-FR');
+          const rangeLabel = currentOffreData.prixMin > 0
+            ? (currentOffreData.prixMax > 0 && currentOffreData.prixMax !== currentOffreData.prixMin
+                ? `${fmt(currentOffreData.prixMin)} à ${fmt(currentOffreData.prixMax)} FCFA ${currentOffreData.unite || 'HT'}`
+                : `${currentOffreData.prixMax === currentOffreData.prixMin ? '' : 'Dès '}${fmt(currentOffreData.prixMin)} FCFA ${currentOffreData.unite || 'HT'}`)
+            : 'Tarif sur devis personnalisé';
           body.innerHTML = `
         <h4 style="font-size:18px;font-weight:600;margin-bottom:20px;">Récapitulatif</h4>
         <div style="background:var(--noir);border:1px solid var(--ligne);padding:24px;margin-bottom:24px;">
@@ -1036,7 +1053,7 @@
           ${[
               ['Offre', currentOffreData.nom],
               ['Client', formData.nom],
-              ['Entreprise', `${formData.entreprise} (${formData.forme})`],
+              ['Entreprise', `${formData.entreprise} (${formData.forme || 'Non précisé'})`],
             ].map(([k, v]) => `
             <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--dck-line);font-size:13px;">
               <span style="color:var(--dck-text-muted);">${k}</span>
@@ -1055,7 +1072,7 @@
               <span>Total TTC</span>
               <span style="background:var(--dck-accent-text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${ttc.toLocaleString('fr-FR')} FCFA</span>
             </div>` : `
-            <div style="padding:12px 0;margin-top:16px;text-align:center;color:var(--dck-accent-text);font-weight:600;">Tarif sur devis personnalisé</div>`}
+            <div style="padding:12px 0;margin-top:16px;text-align:center;color:var(--dck-accent-text);font-weight:600;">${rangeLabel}</div>`}
         </div>
         <p style="font-size:12px;color:var(--dck-text-subtle);line-height:1.7;font-style:italic;">
           En validant ce devis, vous confirmez les informations fournies. Un membre de l'équipe DC-KNOWING vous contactera sous 24h.
@@ -1095,6 +1112,17 @@
               setTimeout(() => { el.style.borderColor = ''; el.style.animation = ''; }, 600);
             }
           });
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+          showNotification('Veuillez saisir une adresse e-mail valide', 'error');
+          const el = document.getElementById('inputEmail');
+          if (el) {
+            el.style.borderColor = '#E74C3C';
+            el.style.animation = 'shake 0.3s ease';
+            el.focus();
+            setTimeout(() => { el.style.borderColor = ''; el.style.animation = ''; }, 600);
+          }
           return;
         }
       }
@@ -1138,16 +1166,21 @@
         statut: 'pending'
       };
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
       // Envoi au serveur pour notification mail
       fetch('{{ route("quote.submit") }}', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
           'X-CSRF-TOKEN': '{{ csrf_token() }}'
         },
-        body: JSON.stringify(devis)
+        body: JSON.stringify(devis),
+        signal: controller.signal
       })
-        .then(response => response.json())
+        .then(response => response.json().catch(() => ({})))
         .then(data => {
           if (data.success) {
             sessionDevis.push(devis);
@@ -1161,16 +1194,21 @@
               document.getElementById('mes-devis')?.scrollIntoView({ behavior: 'smooth' });
             }, 500);
           } else {
-            showNotification('Erreur : ' + (data.message || 'Impossible d\'envoyer l\'email.'), 'error');
-            if (btn) {
-              btn.disabled = false;
-              btn.innerHTML = 'Valider le devis →';
-            }
+            const errMsg = data.errors
+              ? Object.values(data.errors).flat().join(' ')
+              : (data.message || 'Impossible d\'envoyer la demande.');
+            showNotification('Erreur : ' + errMsg, 'error');
           }
         })
         .catch(error => {
           console.error('Erreur:', error);
-          showNotification('Erreur de connexion au serveur.', 'error');
+          const msg = error && error.name === 'AbortError'
+            ? 'Délai dépassé (15 s). Vérifiez votre connexion ou appelez-nous.'
+            : 'Erreur de connexion au serveur.';
+          showNotification(msg, 'error');
+        })
+        .finally(() => {
+          clearTimeout(timer);
           if (btn) {
             btn.disabled = false;
             btn.innerHTML = 'Valider le devis →';
@@ -1460,28 +1498,39 @@
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
       fetch('{{ route("contact.submit") }}', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
           'X-CSRF-TOKEN': '{{ csrf_token() }}'
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
+        signal: controller.signal
       })
-        .then(r => r.json())
+        .then(r => r.json().catch(() => ({})))
         .then(res => {
           if (res.success) {
             if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_type: 'contact' });
             showNotification('Votre demande a été envoyée ! Nous vous contactons sous 24h.', 'success');
             form.reset();
           } else {
-            showNotification('Erreur : ' + (res.message || 'Réessayez plus tard.'), 'error');
+            const errMsg = res.errors ? Object.values(res.errors).flat().join(' ') : (res.message || 'Réessayez plus tard.');
+            showNotification('Erreur : ' + errMsg, 'error');
           }
-          if (btn) { btn.disabled = false; btn.innerHTML = 'Envoyer ma demande →'; }
         })
         .catch(err => {
           console.error('Erreur:', err);
-          showNotification('Erreur de connexion. Réessayez.', 'error');
+          const msg = err && err.name === 'AbortError'
+            ? 'Délai dépassé (15 s). Vérifiez votre connexion ou appelez-nous.'
+            : 'Erreur de connexion. Réessayez.';
+          showNotification(msg, 'error');
+        })
+        .finally(() => {
+          clearTimeout(timer);
           if (btn) { btn.disabled = false; btn.innerHTML = 'Envoyer ma demande →'; }
         });
     }

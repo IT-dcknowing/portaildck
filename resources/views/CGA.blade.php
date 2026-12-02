@@ -570,7 +570,7 @@
       <h2 class="section-title-cga">
         Demande d'<em>adhésion</em>
       </h2>
-      <p class="section-intro-cga">Complétez ce formulaire en quelques minutes. Notre équipe vous recontacte sous 24h pour finaliser votre adhésion.</p>
+      <p class="section-intro-cga">Complétez ce formulaire en quelques minutes. Notre équipe vous recontacte sous 48 h pour finaliser votre adhésion.</p>
 
       <div class="form-section">
         <!-- Barre de progression -->

@@ -82,6 +82,21 @@
           btn.dataset.label = btn.innerHTML;
           btn.disabled = true;
           btn.innerHTML = 'Envoi en cours…';
+          clearTimeout(form._dckTimer);
+          form._dckTimer = setTimeout(function () {
+            delete form.dataset.sending;
+            btn.disabled = false;
+            btn.innerHTML = btn.dataset.label;
+            var msg = form.querySelector('.dck-timeout-msg');
+            if (!msg) {
+              msg = document.createElement('p');
+              msg.className = 'dck-timeout-msg';
+              msg.setAttribute('role', 'alert');
+              msg.style.cssText = 'color:#b91c1c;font-size:13px;margin-top:10px;font-weight:600;';
+              btn.insertAdjacentElement('afterend', msg);
+            }
+            msg.textContent = 'L’envoi prend plus de temps que prévu. Vous pouvez réessayer ou nous appeler au 07 67 13 19 93.';
+          }, 15000);
         }
       });
     }

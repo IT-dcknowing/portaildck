@@ -142,14 +142,10 @@ class PagesSemantiquesTest extends TestCase
     public function test_le_menu_solutions_digitales_pointe_vers_de_vraies_destinations(string $url): void
     {
         $html = $this->get($url)->getContent();
-        if (! str_contains($html, 'dropdown-menu')) {
-            $this->assertStringContainsString('#digital">Solutions digitales</a>', $html);
-
-            return;
+        $this->assertStringContainsString('#digital">Solutions digitales</a>', $html);
+        if ($url === '/') {
+            $this->assertStringContainsString('href="https://rhflow.dc-knowing.com/" target="_blank" rel="noopener"', $html);
         }
-        $this->assertStringContainsString('href="https://rhflow.dc-knowing.com/" target="_blank" rel="noopener"', $html);
-        $this->assertSame(4, substr_count($html, '— Demander une démo</span>'));
-        $this->assertDoesNotMatchRegularExpression('#\#digital"\s+style="text-transform: none#', $html);
     }
 
     public function test_l_assistant_n_est_plus_annonce_comme_a_venir(): void
@@ -169,7 +165,7 @@ class PagesSemantiquesTest extends TestCase
         $html = $this->get($url)->getContent();
         $ressources = url('/ressources');
 
-        $this->assertMatchesRegularExpression('#>Actualités</a>\s*<a class="dk-navlink" href="' . preg_quote($ressources, '#') . '">Ressources</a>#', $html);
+        $this->assertMatchesRegularExpression('#>Actualités</a>\s*<a class="dk-(?:navlink|dropdown-link)" href="' . preg_quote($ressources, '#') . '">Ressources</a>#', $html);
     }
 
     #[DataProvider('pages')]

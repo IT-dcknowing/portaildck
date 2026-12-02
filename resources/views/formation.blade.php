@@ -408,26 +408,29 @@
     e.preventDefault();
     const form = e.target;
     const btn = form.querySelector('button[type="submit"]');
+    const originalLabel = 'Envoyer ma pré-inscription →';
 
-    // État de chargement
     btn.disabled = true;
     btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(26,16,0,0.3);border-radius:50%;border-top-color:#1A1000;animation:spin 1s linear infinite;margin-right:8px;vertical-align:middle;"></span> Envoi en cours...';
 
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
 
     fetch('{{ route("formation.submit") }}', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'Accept': 'application/json',
         'X-CSRF-TOKEN': '{{ csrf_token() }}'
       },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: controller.signal
     })
-    .then(r => r.json())
+    .then(r => r.json().catch(() => ({})))
     .then(res => {
       if (res.success) {
-        // Mesure d'audience : type de demande seulement (aucune donnée saisie).
         if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_type: 'formation' });
         if (typeof showNotification === 'function') {
           showNotification('Pré-inscription envoyée ! Nous vous recontactons sous 48h.', 'success');
@@ -436,20 +439,29 @@
         }
         form.reset();
       } else {
+        const errMsg = res.errors ? Object.values(res.errors).flat().join(' ') : (res.message || 'Réessayez plus tard.');
         if (typeof showNotification === 'function') {
-          showNotification('Erreur : ' + (res.message || 'Réessayez plus tard.'), 'error');
+          showNotification('Erreur : ' + errMsg, 'error');
+        } else {
+          alert('Erreur : ' + errMsg);
         }
       }
-      btn.disabled = false;
-      btn.innerHTML = 'Envoyer ma pré-inscription →';
     })
     .catch(err => {
       console.error('Erreur:', err);
+      const msg = err && err.name === 'AbortError'
+        ? 'Délai dépassé (15 s). Vérifiez votre connexion ou appelez-nous.'
+        : 'Erreur de connexion. Réessayez.';
       if (typeof showNotification === 'function') {
-        showNotification('Erreur de connexion. Réessayez.', 'error');
+        showNotification(msg, 'error');
+      } else {
+        alert(msg);
       }
+    })
+    .finally(() => {
+      clearTimeout(timer);
       btn.disabled = false;
-      btn.innerHTML = 'Envoyer ma pré-inscription →';
+      btn.innerHTML = originalLabel;
     });
   }
 

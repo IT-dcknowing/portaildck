@@ -42,6 +42,28 @@ Route::permanentRedirect('/juridique', '/nos-offres');
 Route::get('/actualites', [ActualitesController::class, 'index'])->name('actualites.index');
 Route::get('/actualites/{slug}', [ActualitesController::class, 'show'])->name('actualites.show');
 
+// Pages légales (contenu en cours de validation par le juridique du cabinet)
+Route::get('/mentions-legales', fn () => view('legal', [
+    'titre' => 'Mentions légales',
+    'intro' => 'Informations légales relatives à l’éditeur et à l’hébergeur du portail DC-KNOWING.',
+    'seo'   => ['title' => 'Mentions légales', 'description' => 'Mentions légales du cabinet DC-KNOWING (Abidjan, Côte d’Ivoire).'],
+]))->name('legal.mentions');
+Route::get('/cgu', fn () => view('legal', [
+    'titre' => 'Conditions Générales d’Utilisation (CGU)',
+    'intro' => 'Règles d’accès et d’utilisation des services en ligne proposés sur le portail DC-KNOWING.',
+    'seo'   => ['title' => 'Conditions Générales d’Utilisation', 'description' => 'Conditions Générales d’Utilisation du portail DC-KNOWING.'],
+]))->name('legal.cgu');
+Route::get('/cgv', fn () => view('legal', [
+    'titre' => 'Conditions Générales de Vente (CGV)',
+    'intro' => 'Conditions applicables aux prestations de conseil, d’accompagnement et de formation du cabinet DC-KNOWING.',
+    'seo'   => ['title' => 'Conditions Générales de Vente', 'description' => 'Conditions Générales de Vente du cabinet DC-KNOWING.'],
+]))->name('legal.cgv');
+Route::get('/politique-de-confidentialite', fn () => view('legal', [
+    'titre' => 'Politique de confidentialité',
+    'intro' => 'Engagement du cabinet DC-KNOWING concernant la collecte, le traitement et la protection de vos données personnelles.',
+    'seo'   => ['title' => 'Politique de confidentialité', 'description' => 'Politique de confidentialité et protection des données personnelles — DC-KNOWING.'],
+]))->name('legal.privacy');
+
 // ── Fichiers d'exploration (SEO / GEO) ─────────────────────────────────
 // Générés depuis config/seo.php ; sans session ni cookie.
 Route::withoutMiddleware([

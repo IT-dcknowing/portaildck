@@ -33,6 +33,12 @@
     </div>
     <div class="dk-foot-bottom">
       <span>© 2026 DC-KNOWING. Tous droits réservés.</span>
+      <nav aria-label="Liens légaux" class="dk-foot-legal" style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="{{ route('legal.mentions') }}">Mentions légales</a>
+        <a href="{{ route('legal.cgu') }}">CGU</a>
+        <a href="{{ route('legal.cgv') }}">CGV</a>
+        <a href="{{ route('legal.privacy') }}">Politique de confidentialité</a>
+      </nav>
       @include('partials.consent-link')
       <span class="dk-foot-badge">LA SUITE FLOW</span>
     </div>

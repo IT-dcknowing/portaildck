@@ -22,6 +22,7 @@ return [
         'publie_le' => '2026-11-27',
         'debut'     => '2026-12-16 08:30',
         'fin'       => '2026-12-18 18:00',
+        'inscription_url' => 'https://luma.com/adx35b73',
         'mois'      => 'Décembre',
         'jours'     => [
             ['jour' => 'Mercredi', 'date' => '16', 'heure' => '08H30'],

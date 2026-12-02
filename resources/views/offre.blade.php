@@ -268,18 +268,22 @@ function handleOffreSubmit(e) {
     btn.disabled = true;
     btn.textContent = 'Envoi en cours...';
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+
     fetch('{{ route("quote.submit") }}', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
+            'Accept': 'application/json',
             'X-CSRF-TOKEN': '{{ csrf_token() }}'
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
+        signal: controller.signal
     })
-    .then(r => r.json())
+    .then(r => r.json().catch(() => ({})))
     .then(res => {
         if (res.success) {
-            // Mesure d'audience : famille d'offre seulement (aucune donnée saisie).
             if (typeof window.dckTrack === 'function') window.dckTrack('request_quote', { offer_family: data.offre || 'catalogue' });
             alert('Votre demande a bien été envoyée. Notre équipe vous contactera sous 24h.');
             form.reset();
@@ -291,10 +295,13 @@ function handleOffreSubmit(e) {
             alert('Erreur : ' + errMsg);
         }
     })
-    .catch(() => {
-        alert('Erreur de connexion au serveur.');
+    .catch(err => {
+        alert(err && err.name === 'AbortError'
+            ? 'Délai dépassé (15 s). Vérifiez votre connexion ou appelez-nous.'
+            : 'Erreur de connexion au serveur.');
     })
     .finally(() => {
+        clearTimeout(timer);
         btn.disabled = false;
         btn.textContent = 'Confirmer la demande';
     });

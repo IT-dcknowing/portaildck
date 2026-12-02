@@ -7,11 +7,20 @@
   'use strict';
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Menu mobile ---------- */
+  /* ---------- Menu mobile & sous-menus (survol desktop / clic tablette / accordéon mobile) ---------- */
   var burger = document.getElementById('dkBurger');
   var menu = document.getElementById('dk-menu');
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll('.dk-dropdown'));
   var ICON_OPEN = 'M6 6l12 12M18 6 6 18';
   var ICON_CLOSED = 'M4 7h16M4 12h16M4 17h16';
+  function closeDropdowns(except) {
+    dropdowns.forEach(function (dd) {
+      if (dd === except) return;
+      dd.classList.remove('is-open');
+      var t = dd.querySelector('.dk-dropdown-toggle');
+      if (t) t.setAttribute('aria-expanded', 'false');
+    });
+  }
   function setMenu(open) {
     if (!burger || !menu) return;
     menu.classList.toggle('is-open', open);
@@ -19,11 +28,28 @@
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     var p = burger.querySelector('path');
     if (p) p.setAttribute('d', open ? ICON_OPEN : ICON_CLOSED);
+    if (!open) closeDropdowns();
   }
+  dropdowns.forEach(function (dd) {
+    var toggle = dd.querySelector('.dk-dropdown-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willOpen = !dd.classList.contains('is-open');
+      closeDropdowns(dd);
+      dd.classList.toggle('is-open', willOpen);
+      toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
   if (burger && menu) {
     burger.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.dk-dropdown')) closeDropdowns();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setMenu(false); closeDropdowns(); }
+    });
   }
 
   /* ---------- Compteurs (valeur → animation douce) ---------- */
