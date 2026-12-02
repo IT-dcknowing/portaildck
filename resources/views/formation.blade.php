@@ -107,7 +107,7 @@
     }
   </style>
   <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/dk-components.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/dk-components.css') }}?v={{ filemtime(public_path('css/dk-components.css')) }}">
   <link rel="stylesheet" href="{{ asset('css/dk-pages.css') }}">
 </head>
 <body class="dk-page dk-inner">
@@ -388,7 +388,7 @@
     <div class="notification-text" id="notificationText"></div>
   </div>
 
-  <script src="{{ asset('js/dk-home.js') }}" defer></script>
+  <script src="{{ asset('js/dk-home.js') }}?v={{ filemtime(public_path('js/dk-home.js')) }}" defer></script>
   <script src="{{ asset('js/notifications.js') }}"></script>
 
   <script>

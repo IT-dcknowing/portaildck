@@ -14,14 +14,11 @@
   <link rel="stylesheet" href="{{ asset('css/design-system.css') }}">
   <link rel="stylesheet" href="{{ asset('css/dk-design.css') }}">
   <link rel="stylesheet" href="{{ asset('css/dk-legacy.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/dk-components.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/dk-components.css') }}?v={{ filemtime(public_path('css/dk-components.css')) }}">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 
 <body class="dk-page">
-</head>
-
-<body>
   <!-- Sprite d'icônes SVG local : aucun émoji ni dépendance externe. -->
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
@@ -3099,7 +3096,7 @@
     })();
 
   </script>
-  <script src="{{ asset('js/dk-home.js') }}" defer></script>
+  <script src="{{ asset('js/dk-home.js') }}?v={{ filemtime(public_path('js/dk-home.js')) }}" defer></script>
   @include('partials.analytics')
 </body>
 
