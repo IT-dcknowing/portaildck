@@ -11,7 +11,7 @@
 
 $recipients = env(
     'DCK_NOTIFY_RECIPIENTS',
-    'alexkoffi@dc-knowing.com,dcknowing@gmail.com,constant.keyman@dcknowing.com,infos@dcknowing.com'
+    'alexkoffi@dc-knowing.com,dcknowing@gmail.com,constant.keyman@dcknowing.com,infos@dc-knowing.com'
 );
 
 return [
