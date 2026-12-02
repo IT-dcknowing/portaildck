@@ -162,7 +162,8 @@ class ChatController extends Controller
             Mail::raw(
                 "Demande de rappel via le chat — {$data['nom']} ({$data['telephone']})",
                 function ($mail) use ($data) {
-                    $mail->to('infos@dc-knowing.com')
+                    $recipients = config('dck.notify_recipients') ?: ['infos@dc-knowing.com'];
+                    $mail->to($recipients)
                         ->subject('Rappel demandé via le chat — '.$data['nom']);
                 }
             );
