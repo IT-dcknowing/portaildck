@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -31,3 +32,11 @@ Artisan::command('ressources:registre {--csv : Sortie CSV}', function () {
         ? $this->info('Aucun article dans ' . config('ressources.dossier'))
         : $this->table($entetes, $lignes->all());
 })->purpose('Registre des articles : thème, auteur, sources, vérification, révision, statut');
+
+// Adhésion CGA : relances J+3 et J+7 des tickets non payés, puis « Abandonné » à la date limite.
+// Nécessite la tâche cron du serveur : * * * * * php artisan schedule:run (docs/DEPLOIEMENT.md).
+Schedule::command('cga:relancer-tickets')
+    ->dailyAt('08:17')
+    ->timezone('Africa/Abidjan')
+    ->withoutOverlapping()
+    ->onOneServer();

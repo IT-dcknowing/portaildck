@@ -75,8 +75,23 @@ return [
         'services.cga' => [
             'nom'         => 'Centre de Gestion Agréé (CGA)',
             'title'       => 'Adhésion au Centre de Gestion Agréé (CGA) | DC-KNOWING',
-            'description' => "Adhérez au CGA avec DC-KNOWING : assistance en gestion, fiscale, comptable et sociale, dossier de gestion annuel et demande d'adhésion en ligne.",
-            'lastmod'     => '2026-11-27',
+            'description' => "Centre de Gestion Agréé DC-KNOWING : prise en charge, prix, cotisation selon votre chiffre d'affaires, avantages fiscaux et adhésion en ligne.",
+            'lastmod'     => '2026-12-09',
+        ],
+        // Pages de l'adhésion en ligne : jamais indexées ni listées (sitemaps, llms.txt).
+        'cga.inscription' => [
+            'nom'         => 'Inscription au CGA',
+            'title'       => 'Inscription au CGA en ligne | DC-KNOWING',
+            'description' => "Formulaire d'adhésion au Centre de Gestion Agréé DC-KNOWING en cinq étapes : entreprise, activité, signataire, pièces et récapitulatif des montants.",
+            'lastmod'     => '2026-12-09',
+            'robots'      => 'noindex,nofollow',
+        ],
+        'cga.ticket' => [
+            'nom'         => "Ticket d'adhésion au CGA",
+            'title'       => "Ticket d'adhésion au CGA | DC-KNOWING",
+            'description' => "Ticket d'adhésion au Centre de Gestion Agréé DC-KNOWING : référence, détail des montants, total à régler, date limite et moyens de paiement.",
+            'lastmod'     => '2026-12-09',
+            'robots'      => 'noindex,nofollow',
         ],
         'services.formation' => [
             'nom'         => 'Formation professionnelle',

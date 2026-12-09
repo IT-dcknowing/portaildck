@@ -56,58 +56,15 @@ class PortalFormsTest extends TestCase
     }
 
     // ── CGA ───────────────────────────────────────────────────────────────
-    private function cga(array $override = []): array
+    // Le formulaire en 8 étapes (/cga/store) est remplacé par l'adhésion en ligne
+    // (/cga/inscription, ticket) : voir tests/Feature/AdhesionCgaTest.php.
+    public function test_l_ancien_envoi_cga_renvoie_vers_l_inscription_en_ligne(): void
     {
-        return array_merge([
-            'entreprise' => 'ACME CI', 'statut' => 'SARL', 'capital' => '1000000', 'rccm' => 'CI-ABJ-2024-B-123',
-            'num_contribuable' => '1234567 A', 'siege' => 'Cocody, Abidjan',
-            'nom' => 'Awa Koné', 'representant_legal' => 'Gérante', 'email' => self::CLIENT,
-            'telephone' => '+225 07 00 00 00 00', 'ville' => 'Ivoirienne',
-            'cabinet_compta' => 'Cabinet Exemple', 'email_compta' => 'cabinet@exemple.ci', 'tel_compta' => '0102030405',
-            'secteur' => 'commerce', 'activites' => 'Négoce', 'debut_activite' => '2024-01-15', 'chiffre_affaire' => '50000000',
-            'type_regime' => 'reel_normal', 'tva' => 'oui', 'exercice' => '01-12',
-            'effectif' => '5', 'cnps' => 'oui', 'cnps_num' => 'CNPS-1', 'message' => 'Merci',
-        ], $override);
-    }
-
-    public function test_adhesion_cga_complete(): void
-    {
-        $this->from('/cga')->post('/cga/store', $this->cga())
-            ->assertRedirect('/cga')
-            ->assertSessionHas('success');
-
-        $this->assertDatabaseHas('client_cga', [
-            'entreprise' => 'ACME CI', 'email' => self::CLIENT, 'cabinet_compta' => 'Cabinet Exemple', 'cnps' => 'oui',
-        ]);
-        $this->assertTeamAndClientNotified('Nouvelle adhésion CGA : ACME CI', 'Cabinet Exemple');
-        // Les codes des listes sont traduits en libellés lisibles dans l'e-mail.
-        $this->assertStringContainsString('Réel normal', $this->sentMessages()[0]->getHtmlBody());
-    }
-
-    public function test_cga_les_erreurs_de_saisie_sont_signalees_en_francais(): void
-    {
-        $this->from('/cga')->post('/cga/store', $this->cga(['email' => 'pas-un-email', 'rccm' => '']))
-            ->assertRedirect('/cga')
-            ->assertSessionHasErrors(['email', 'rccm'])
-            ->assertSessionHasInput('entreprise', 'ACME CI');
-
-        $errors = session('errors')->all();
-        $this->assertContains('Le champ « e-mail » doit être une adresse e-mail valide.', $errors);
+        $this->post('/cga/store', ['entreprise' => 'ACME CI', 'email' => self::CLIENT])
+            ->assertStatus(303)
+            ->assertRedirect(route('cga.inscription'))
+            ->assertSessionHas('error');
         $this->assertCount(0, $this->sentMessages());
-
-        // La page affiche le bandeau d'erreur et restaure la saisie.
-        $this->get('/cga')->assertSee('Merci de corriger les points suivants')->assertSee('DCK_OLD_INPUT', false);
-    }
-
-    public function test_cga_une_panne_de_base_ne_fait_pas_perdre_la_demande(): void
-    {
-        Schema::drop('client_cga');
-
-        $this->from('/cga')->post('/cga/store', $this->cga())
-            ->assertRedirect('/cga')
-            ->assertSessionHas('success');
-
-        $this->assertTeamAndClientNotified('Nouvelle adhésion CGA', 'ACME CI');
     }
 
     // ── Création ──────────────────────────────────────────────────────────

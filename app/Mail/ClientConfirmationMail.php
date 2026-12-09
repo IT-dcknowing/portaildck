@@ -21,7 +21,7 @@ class ClientConfirmationMail extends Mailable
     private const COPY = [
         'cga' => [
             'intro' => "Nous avons bien reçu votre demande d'adhésion au Centre de Gestion Agréé DC-KNOWING.",
-            'next'  => "Un conseiller vous contacte sous 48 h ouvrées pour valider votre dossier et vous indiquer les pièces à fournir (RCCM, statuts, pièce d'identité du dirigeant, DFE).",
+            'next'  => "Votre ticket, avec le montant à régler et sa date limite, vous est envoyé dans un e-mail séparé.",
         ],
         'creation' => [
             'intro' => "Nous avons bien reçu votre demande de création d'entreprise.",

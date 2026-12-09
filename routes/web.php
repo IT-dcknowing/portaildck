@@ -10,6 +10,7 @@
 */
 
 use App\Http\Controllers\ActualitesController;
+use App\Http\Controllers\AdhesionCgaController;
 use App\Http\Controllers\CGAController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\ModificationController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\RadiationController;
 use App\Http\Controllers\SeoController;
+use App\Http\Controllers\TarifsController;
 use App\Models\Plan;
 use Illuminate\Support\Facades\Route;
 use Modules\LandingPage\Http\Controllers\LandingPageController;
@@ -33,6 +35,14 @@ Route::get('/nos-offres', fn () => view('offre', [
 ]))->name('services.offres');
 
 Route::get('/cga', [CGAController::class, 'index'])->name('services.cga');
+// Adhésion en ligne au CGA : formulaire (noindex), puis ticket, PDF et pièces par liens signés uniquement.
+Route::get('/cga/inscription', [AdhesionCgaController::class, 'formulaire'])->name('cga.inscription');
+Route::middleware('signed')->group(function () {
+    Route::get('/cga/inscription/reprise/{adhesion}', [AdhesionCgaController::class, 'reprise'])->name('cga.reprise');
+    Route::get('/cga/ticket/{ticket}', [AdhesionCgaController::class, 'ticket'])->name('cga.ticket');
+    Route::get('/cga/ticket/{ticket}/pdf', [AdhesionCgaController::class, 'ticketPdf'])->name('cga.ticket.pdf');
+    Route::get('/cga/pieces/{document}', [AdhesionCgaController::class, 'piece'])->whereNumber('document')->name('cga.piece');
+});
 Route::get('/formation', fn () => view('formation'))->name('services.formation');
 Route::get('/creation', [CreationController::class, 'index'])->name('services.creation');
 Route::get('/modification', [ModificationController::class, 'index'])->name('services.modification');
@@ -77,6 +87,8 @@ Route::withoutMiddleware([
     Route::get('/llms.txt', [SeoController::class, 'llms'])->name('seo.llms');
     Route::get('/sitemap_index.xml', [SeoController::class, 'sitemapIndex'])->name('seo.sitemap');
     Route::get('/sitemap-pages.xml', [SeoController::class, 'sitemapPages'])->name('seo.sitemap.pages');
+    // Source unique des prix, en lecture (site, portail, application JPO). Aucune donnée personnelle.
+    Route::get('/api/tarifs', [TarifsController::class, 'index'])->middleware('throttle:60,1')->name('api.tarifs');
     Route::get('/sitemap-ressources.xml', [SeoController::class, 'sitemapRessources'])->name('seo.sitemap.ressources');
     // Fichier de clé IndexNow (/{INDEXNOW_KEY}.txt) : 404 tant que la clé n'est pas configurée.
     Route::get('/{key}.txt', [SeoController::class, 'indexNowKey'])
@@ -93,7 +105,6 @@ Route::get('/experts/{slug}', [\App\Http\Controllers\RessourcesController::class
 // ── Formulaires (e-mail à l'équipe + confirmation au client) ──────────
 // 10 envois par minute et par adresse IP pour freiner les robots.
 Route::middleware('throttle:10,1')->group(function () {
-    Route::post('/cga/store', [CGAController::class, 'store'])->name('storeCGA');
     Route::post('/creation', [CreationController::class, 'store'])->name('storeSociete');
     Route::post('/modification', [ModificationController::class, 'store'])->name('storeModification');
     Route::post('/radiation', [RadiationController::class, 'store'])->name('storeRadiation');
@@ -101,6 +112,16 @@ Route::middleware('throttle:10,1')->group(function () {
     Route::post('/formation/submit', [FormationController::class, 'submit'])->name('formation.submit');
     Route::post('/contact/submit', [ContactController::class, 'submit'])->name('contact.submit');
     Route::post('/actualites/{slug}/inscription', [ActualitesController::class, 'inscrire'])->name('actualites.inscription');
+});
+
+// Adhésion CGA : enregistrement de chaque étape (brouillon) et validation finale.
+Route::middleware('throttle:30,1')->group(function () {
+    Route::post('/cga/inscription/etape/{etape}', [AdhesionCgaController::class, 'etape'])->whereNumber('etape')->name('cga.etape');
+    Route::post('/cga/inscription', [AdhesionCgaController::class, 'valider'])->name('cga.valider');
+    Route::post('/cga/inscription/nouvelle', [AdhesionCgaController::class, 'nouvelle'])->name('cga.nouvelle');
+    // Ancien formulaire en 8 étapes (page restée ouverte ou en cache) : renvoi vers l'inscription en ligne.
+    Route::post('/cga/store', fn () => redirect()->route('cga.inscription', [], 303)
+        ->with('error', "Le formulaire d'adhésion a changé : merci de remplir l'inscription en ligne ci-dessous."))->name('storeCGA');
 });
 
 // ── Assistant IA ───────────────────────────────────────────────────────

@@ -28,6 +28,34 @@ return [
 
     /*
     |----------------------------------------------------------------------
+    | Centre de Gestion Agréé : coordonnées affichées sur le ticket
+    |----------------------------------------------------------------------
+    | Les prix ne sont PAS ici : ils sont dans la table fee_settings
+    | (App\Support\Tarifs). Coordonnées bancaires : à fournir par le cabinet ;
+    | tant qu'elles sont vides, le ticket invite à les demander au centre
+    | (aucun numéro de compte inventé). Paiement en ligne : « bientôt
+    | disponible » tant qu'aucun agrégateur n'est choisi.
+    */
+    'cga' => [
+        'nom' => 'Centre de Gestion Agréé DC-KNOWING',
+        'agrement' => 'agrément n° 296',
+        'societe' => 'DC-KNOWING SARL',
+        'adresse' => 'Cocody Riviera 2, Collège André Malraux, Abidjan',
+        'telephones' => ['+225 27 22 42 14 43', '+225 07 67 13 19 93'],
+        'email' => env('DCK_CONTACT_EMAIL', 'infos@dc-knowing.com'),
+        'banque' => [
+            'titulaire' => env('DCK_CGA_BANQUE_TITULAIRE') ?: null,
+            'banque' => env('DCK_CGA_BANQUE_NOM') ?: null,
+            'rib' => env('DCK_CGA_BANQUE_RIB') ?: null,
+        ],
+        'paiement_en_ligne' => env('DCK_PAIEMENT_AGREGATEUR') ?: null, // à choisir (lot 5)
+        // Durée de validité des liens signés vers les pièces téléversées.
+        'lien_pieces_minutes' => 60,
+        'lien_pieces_equipe_jours' => 7,
+    ],
+
+    /*
+    |----------------------------------------------------------------------
     | Suite Flow : solutions logicielles liées depuis le portail
     |----------------------------------------------------------------------
     | url : adresse publique de la solution. null = inconnue (à fournir par

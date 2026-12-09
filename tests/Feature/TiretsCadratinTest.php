@@ -19,7 +19,7 @@ class TiretsCadratinTest extends TestCase
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-10 09:00', 'Africa/Abidjan'));
 
         $urls = ['/', '/nos-offres', '/cga', '/formation', '/creation', '/modification', '/radiation',
-                 '/actualites', '/ressources', '/robots.txt', '/llms.txt', '/sitemap_index.xml', '/page-inexistante'];
+                 '/actualites', '/ressources', '/cga/inscription', '/api/tarifs', '/robots.txt', '/llms.txt', '/sitemap_index.xml', '/page-inexistante'];
         $urls[] = '/actualites/journees-portes-ouvertes-2026';
         foreach (Ressources::articlesPublies() as $article) {
             $urls[] = '/ressources/' . $article['slug'];

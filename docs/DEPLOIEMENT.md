@@ -59,7 +59,19 @@ Il ne reste à fournir que les secrets, marqués `A_REMPLIR` : base de données,
 Sans `MAIL_MAILER=smtp` correctement renseigné, **aucun e-mail de formulaire n'est envoyé** (le mode `log` écrit seulement dans les journaux).
 Sans `OPENROUTER_API_KEY`, l'assistant répond par une erreur et propose WhatsApp / téléphone.
 `SESSION_DRIVER=database`, `CACHE_STORE=database` et `QUEUE_CONNECTION=database` fonctionnent après `migrate` ;
-le site n'utilise ni file d'attente ni tâche planifiée (pas de `queue:work`, pas de cron).
+le site n'utilise pas de file d'attente (pas de `queue:work`).
+
+**Tâche planifiée (obligatoire depuis l'adhésion CGA en ligne)** : les relances J+3 et J+7 des tickets d'adhésion non payés
+et leur passage au statut « Abandonné » à la date limite sont lancés par le planificateur de Laravel
+(`cga:relancer-tickets`, chaque jour à 8 h 17, heure d'Abidjan). Ajouter dans le panneau LWS (tâches cron) :
+
+```
+* * * * * cd /chemin/vers/portaildck && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Les prix (droit d'adhésion, socle, cotisation, plafond, validité du ticket, frais hors honoraires) sont dans la table
+`fee_settings`, remplie par `php artisan migrate --force` (aucun `db:seed` nécessaire) et exposée en lecture sur `/api/tarifs`.
+Les pièces téléversées sont rangées dans `storage/app/private/adhesions-cga/` (jamais dans `public/`) : à inclure dans les sauvegardes.
 
 ## 4. À chaque mise à jour du site
 

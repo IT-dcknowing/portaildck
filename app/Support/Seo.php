@@ -66,7 +66,7 @@ class Seo
             'canonical'      => $canonical ?: null,
             'type'           => $seo['type'] ?? 'website',
             'image'          => self::url($seo['image'] ?? $page['image'] ?? config('seo.default_image')),
-            'robots'         => $seo['robots'] ?? config('seo.default_robots', 'index,follow,max-image-preview:large'),
+            'robots'         => $seo['robots'] ?? $page['robots'] ?? config('seo.default_robots', 'index,follow,max-image-preview:large'),
             'published_time' => $seo['published_time'] ?? null,
             'modified_time'  => $seo['modified_time'] ?? null,
         ];
@@ -123,6 +123,8 @@ class Seo
     {
         $pages = collect(config('seo.pages', []))
             ->filter(fn ($p, $name) => Route::has($name))
+            // Pages en noindex (formulaire d'adhésion, ticket) : jamais listées.
+            ->reject(fn ($p) => str_contains((string) ($p['robots'] ?? ''), 'noindex'))
             ->map(fn ($p, $name) => [
                 'loc'         => self::url(route($name, [], false)),
                 'lastmod'     => $p['lastmod'] ?? null,

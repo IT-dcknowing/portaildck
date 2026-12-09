@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Mail\ClientConfirmationMail;
+use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
@@ -42,6 +43,7 @@ class FormSubmission
      * @param  string|null    $clientEmail   Adresse du client pour la confirmation
      * @param  string|null    $clientName    Nom du client (formule d'appel)
      * @param  array          $summary       Récapitulatif [libellé => valeur] montré au client
+     * @param  Mailable|null  $clientMail    E-mail client sur mesure (ex. ticket CGA avec PDF) à la place de l'accusé de réception
      */
     public function handle(
         string $type,
@@ -52,7 +54,8 @@ class FormSubmission
         ?callable $persist = null,
         ?string $clientEmail = null,
         ?string $clientName = null,
-        array $summary = []
+        array $summary = [],
+        ?Mailable $clientMail = null
     ): FormSubmissionResult {
         $result = new FormSubmissionResult();
 
@@ -85,7 +88,7 @@ class FormSubmission
         if ($clientEmail && $result->received()) {
             try {
                 Mail::to($clientEmail, $clientName)->send(
-                    new ClientConfirmationMail($type, $clientName, $summary)
+                    $clientMail ?? new ClientConfirmationMail($type, $clientName, $summary)
                 );
                 $result->clientConfirmed = true;
                 Log::info("[Formulaire {$type}] Confirmation envoyée au client {$clientEmail}.");
