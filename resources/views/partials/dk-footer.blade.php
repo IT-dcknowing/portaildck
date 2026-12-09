@@ -4,8 +4,7 @@
   <div class="dk-foot-inner">
     <div class="dk-foot-grid">
       <div class="dk-foot-col">
-        <span class="dk-foot-logo">DC-<span>KNOWING</span></span>
-        <span class="dk-foot-tag">The bespoke partner</span>
+        <a href="{{ $dkHome }}" class="dk-foot-logo"><img src="{{ asset('images/dk/logo-dc-knowing-fond-noir.png') }}" alt="DC-KNOWING, The bespoke partner" width="720" height="248" loading="lazy"></a>
         <p>Cabinet agréé FDFP spécialisé dans l'accompagnement des entreprises en Côte d'Ivoire et zone UEMOA.</p>
       </div>
       <div class="dk-foot-col">
