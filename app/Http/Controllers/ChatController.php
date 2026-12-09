@@ -417,6 +417,18 @@ class ChatController extends Controller
     /** Tarifs CGA pour l'assistant, lus dans fee_settings (aucun montant en dur). */
     private function cgaTarifs(): string
     {
+        try {
+            return $this->cgaTarifsDepuisTable();
+        } catch (\Throwable $e) {
+            // Table des prix indisponible (base non migrée, panne) : l'assistant ne doit jamais échouer pour autant.
+            report($e);
+
+            return '- Tarifs CGA : donner le détail exact en renvoyant vers la page « cga » (simulateur de cotisation).';
+        }
+    }
+
+    private function cgaTarifsDepuisTable(): string
+    {
         $p = \App\Support\Tarifs::parametresCga();
         $f = fn ($n) => \App\Support\Tarifs::fcfa((int) $n, ' ');
         $lignes = [
@@ -432,6 +444,7 @@ class ChatController extends Controller
                 ->map(fn ($prix, $libelle) => $libelle.' : '.$prix)->implode(' ; ').'.',
         ];
 
-        return implode("\n", $lignes);
+        // Espaces insécables du formatage remplacés par des espaces simples pour le modèle.
+        return str_replace(["\u{00A0}", "\u{202F}"], ' ', implode("\n", $lignes));
     }
 }

@@ -7,10 +7,13 @@ use App\Support\Ressources;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ChatTest extends TestCase
 {
+    use RefreshDatabase; // tarifs CGA lus dans fee_settings
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -99,7 +102,9 @@ class ChatTest extends TestCase
         foreach ([
             'n° 296',
             'article 80 du CGI',
-            '60 000 FCFA',
+            '85 000 F CFA à l\'entrée',
+            '60 000 F CFA si le chiffre d\'affaires',
+            '200 000 000 F CFA',
             '250 000 FCFA',
             'Compta Flow',
             'Journées Portes Ouvertes',
