@@ -33,7 +33,7 @@ class TiretsCadratinTest extends TestCase
 
     public function test_aucun_fichier_du_site_ne_contient_de_tiret_cadratin(): void
     {
-        $dossiers = ['resources/views', 'resources/content', 'Modules/LandingPage/resources/views', 'config', 'app', 'public/js', 'lang'];
+        $dossiers = ['resources/views', 'resources/content', 'resources/prompts', 'Modules/LandingPage/resources/views', 'config', 'app', 'public/js', 'lang'];
         foreach ($dossiers as $dossier) {
             $fichiers = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(base_path($dossier), \FilesystemIterator::SKIP_DOTS));
             foreach ($fichiers as $f) {

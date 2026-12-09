@@ -242,7 +242,7 @@ class ChatController extends Controller
         return str_replace(
             [
                 '{{OFFRES}}', '{{GRILLE}}', '{{PAGES}}',
-                '{{ACTUALITES}}', '{{ARTICLES}}', '{{ARTICLES_INDEX}}', '{{TAGS_LEGEND}}',
+                '{{ACTUALITES}}', '{{ARTICLES}}', '{{ARTICLES_INDEX}}', '{{TAGS_LEGEND}}', '{{CGA_TARIFS}}',
             ],
             [
                 $offres,
@@ -256,6 +256,7 @@ class ChatController extends Controller
                 ),
                 AssistantKnowledge::articlesIndex($this->publishedArticles()),
                 $legend,
+                $this->cgaTarifs(),
             ],
             $tpl
         );
@@ -411,5 +412,26 @@ class ChatController extends Controller
                 ],
             ],
         ];
+    }
+
+    /** Tarifs CGA pour l'assistant, lus dans fee_settings (aucun montant en dur). */
+    private function cgaTarifs(): string
+    {
+        $p = \App\Support\Tarifs::parametresCga();
+        $f = fn ($n) => \App\Support\Tarifs::fcfa((int) $n, ' ');
+        $lignes = [
+            '- Entrée : droit d\'adhésion '.$f($p['droit_adhesion']).' (une fois) + socle des applications '
+                .$f($p['socle_mensuel']).' par mois, '.$p['mois_avance'].' mois payés d\'avance, soit '
+                .$f((int) $p['droit_adhesion'] + (int) $p['socle_mensuel'] * (int) $p['mois_avance']).' à l\'entrée.',
+            '- Cotisation annuelle : '.$f($p['cotisation_forfait']).' si le chiffre d\'affaires ne dépasse pas '
+                .$f($p['cotisation_seuil_ca']).', sinon '.\App\Support\Tarifs::nombre($p['cotisation_taux'])
+                .' % du chiffre d\'affaires ; facturée chaque mois (cotisation annuelle divisée par 12).',
+            '- CGA réservé aux entreprises dont le chiffre d\'affaires ne dépasse pas '.$f($p['plafond_eligibilite_ca'])
+                .' ; au-delà, orienter vers les offres du cabinet (page « nos-offres »).',
+            '- Prestations en plus, non comprises : '.collect(\App\Support\Tarifs::fraisHorsHonoraires(' '))
+                ->map(fn ($prix, $libelle) => $libelle.' : '.$prix)->implode(' ; ').'.',
+        ];
+
+        return implode("\n", $lignes);
     }
 }
