@@ -707,7 +707,7 @@
       }
 
 
-      // Toujours garder les 3 formules + grille + fidélité en haut quand on est sur TOUS ou COMPTABILITÉ
+      // Toujours garder les 3 formules + grille en haut quand on est sur TOUS ou COMPTABILITÉ
       const showGrille = filters.categorie === 'all' || filters.categorie === 'comptabilite';
       const formulesIds = DCK_CATALOGUE.formulesIds;
       const formules = showGrille ? filtered.filter(o => formulesIds.includes(o.id)) : [];
@@ -728,7 +728,6 @@
 
       if (showGrille) {
         grid.innerHTML += renderGrilleTarifaire();
-        grid.innerHTML += renderAvantagesFidelite();
       }
 
       initTarifMobileStory();
@@ -893,15 +892,6 @@
       tarifStoryResizeTimer = setTimeout(initTarifMobileStory, 160);
     });
 
-    function renderAvantagesFidelite() {
-      return '<div class="avantages-fidelite">' +
-        '<h3 class="grille-title"> Avantages fidélité</h3>' +
-        '<div class="fidelite-cards">' +
-        DCK_CATALOGUE.fidelite.map(([fort, suite]) =>
-          '<div class="fidelite-card"><span class="fidelite-icon"></span><strong>' + escHTML(fort) + '</strong> ' + escHTML(suite) + '</div>'
-        ).join('') +
-        '</div></div>';
-    }
 
 
     function initFiltres() {
@@ -1623,8 +1613,7 @@
         "Confidentialité absolue de vos informations",
         "Respect strict des échéances légales, fiscales et sociales",
         "Honoraires clairs, définis à l'avance, sans frais cachés",
-        "Points réguliers et livrables compréhensibles",
-        "Avantage fidélité : -10% pour engagement annuel, 1er mois offert pour 12 mois"
+        "Points réguliers et livrables compréhensibles"
       ]
     };
 

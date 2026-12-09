@@ -55,7 +55,7 @@ class OffresCatalogue
         return ['Dès ' . self::montant($min), $o['unite']];
     }
 
-    /** Données passées au JS de la page (grille, formules, fidélité). */
+    /** Données passées au JS de la page (grille, formules). */
     public static function pourJs(): array
     {
         return [
@@ -64,7 +64,6 @@ class OffresCatalogue
             'grille' => config('offres_catalogue.grille', []),
             'grilleFormules' => config('offres_catalogue.grille_formules', []),
             'grilleNote' => config('offres_catalogue.grille_note', ''),
-            'fidelite' => config('offres_catalogue.fidelite', []),
         ];
     }
 }

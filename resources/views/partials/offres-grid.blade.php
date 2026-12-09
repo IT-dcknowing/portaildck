@@ -1,7 +1,7 @@
 {{--
   Grille d'offres de l'accueil (onglet « Tous »), rendue côté serveur pour les
-  moteurs. Même balisage que renderCard() / renderGrilleTarifaire() /
-  renderAvantagesFidelite() du JS de la page, qui reprend la main au clic
+  moteurs. Même balisage que renderCard() / renderGrilleTarifaire()
+  du JS de la page, qui reprend la main au clic
   sur un onglet. Les éléments en ligne sont collés (pas d'espace ajoutée).
 --}}
 @php
@@ -72,12 +72,4 @@
     @endforeach
   </div>
   <p class="grille-note">{{ config('offres_catalogue.grille_note') }}</p>
-</div>
-<div class="avantages-fidelite">
-  <h3 class="grille-title"> Avantages fidélité</h3>
-  <div class="fidelite-cards">
-    @foreach(config('offres_catalogue.fidelite', []) as [$fort, $suite])
-    <div class="fidelite-card"><span class="fidelite-icon"></span><strong>{{ $fort }}</strong> {{ $suite }}</div>
-    @endforeach
-  </div>
 </div>

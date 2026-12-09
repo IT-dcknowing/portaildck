@@ -261,8 +261,6 @@ body.dk-page .dk-menu a.dk-navlink,
 .dk-page .grille-table th { background: #000; color: #FFF; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .dk-page .grille-table th, .dk-page .grille-table td { padding: 12px 14px; border-bottom: 1px solid var(--dk-line); color: #000; }
 .dk-page .grille-table tr:nth-child(even) td { background: #FAFAF7; }
-.dk-page .avantages-fidelite { grid-column: 1 / -1; }
-.dk-page .fidelite-card { background: var(--dk-yellow-tint); border: 1px solid var(--dk-yellow); border-radius: 20px; color: #000; }
 
 /* ---------- Mes devis ---------- */
 .dk-devis { padding-top: 24px; padding-bottom: 104px; }
@@ -515,4 +513,3 @@ body.dk-page a.dk-btn-flowline { color: #FFF; }
 .dk-page .grille-note { color: var(--dk-muted); }
 .dk-page .avantages-fidelite { background: transparent; border: 0; padding: 8px 0 0; }
 .dk-page .avantages-fidelite h3, .dk-page .avantages-fidelite h4 { font-family: "Montserrat", sans-serif; font-weight: 800; color: #000; }
-.dk-page .fidelite-card strong { color: var(--dk-gold-text); }

@@ -356,10 +356,4 @@ return [
 
     'grille_note' => 'Les montants sont indicatifs. Chaque proposition fait l’objet d’un devis personnalisé après diagnostic.',
 
-    // Avantages fidélité : [mise en avant, suite du texte].
-    'fidelite' => [
-        ['-10%', 'pour tout engagement annuel réglé d\'avance'],
-        ['1ᵉʳ mois offert', 'pour un engagement de 12 mois'],
-    ],
-
 ];
