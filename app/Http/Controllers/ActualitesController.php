@@ -70,13 +70,13 @@ class ActualitesController extends Controller
             type: 'evenement',
             data: $data,
             teamView: 'emails.team_notification',
-            teamViewData: ['label' => 'Inscription — ' . $e['titre'], 'sections' => [
+            teamViewData: ['label' => 'Inscription : ' . $e['titre'], 'sections' => [
                 'Événement'   => ['Événement' => $e['titre'], 'Créneau choisi' => $creneau, 'Lieu' => $e['lieu'] . ', ' . $e['adresse']],
                 'Participant' => FormSubmission::fields($data, [
                     'nom' => 'Nom', 'email' => 'E-mail', 'telephone' => 'Téléphone', 'entreprise' => 'Entreprise', 'message' => 'Message',
                 ]),
             ]],
-            subject: "Inscription {$e['titre']} — {$data['nom']} ({$jour['jour']} {$jour['date']})",
+            subject: "Inscription {$e['titre']} : {$data['nom']} ({$jour['jour']} {$jour['date']})",
             persist: fn () => InscriptionEvenement::create($data + ['evenement' => $slug]),
             clientEmail: $data['email'],
             clientName: $data['nom'],

@@ -53,7 +53,7 @@ class CreationController extends Controller
             data: $data,
             teamView: 'emails.team_notification',
             teamViewData: ['label' => FormSubmission::TYPES['creation'], 'sections' => $sections],
-            subject: 'Nouvelle demande de création — ' . $data['denomination'],
+            subject: 'Nouvelle demande de création : ' . $data['denomination'],
             persist: fn () => Entreprise::create([
                 'forme_juridique'      => $data['formejuridique'],
                 'denomination_sociale' => $data['denomination'],

@@ -21,7 +21,7 @@ class SeoController extends Controller
         $entrainement = ($cfg['ai_training'] ?? 'allow') === 'disallow' ? 'disallow' : 'allow';
 
         $l = [
-            '# robots.txt du portail DC-KNOWING — généré par Laravel (config/seo.php).',
+            '# robots.txt du portail DC-KNOWING : généré par Laravel (config/seo.php).',
             '# Consigne d\'exploration publique, pas un contrôle d\'accès.',
             '',
             '# Moteurs de recherche et robots de recherche / citation IA : pages publiques ouvertes.',

@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Mesure d'audience (GA4, pixel Meta) — soumise au consentement
+| Mesure d'audience (GA4, pixel Meta) : soumise au consentement
 |--------------------------------------------------------------------------
 | Identifiants vides par défaut : tant qu'ils le sont, aucun script tiers
 | n'est chargé et aucun bandeau de consentement n'est affiché.

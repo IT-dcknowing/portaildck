@@ -1,8 +1,8 @@
 {{--
-  Sprite d'icônes SVG partagé — DC-KNOWING
+  Sprite d'icônes SVG partagé : DC-KNOWING
   ----------------------------------------
   Remplace les émojis du site par des icônes vectorielles conformes à la charte
-  (tracé 24x24, stroke currentColor, épaisseur 1.8 — identique au sprite de la
+  (tracé 24x24, stroke currentColor, épaisseur 1.8 : identique au sprite de la
   page d'accueil).
 
   Usage :   <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg>

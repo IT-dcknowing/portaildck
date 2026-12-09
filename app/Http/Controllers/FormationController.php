@@ -28,7 +28,7 @@ class FormationController extends Controller
             data: $data,
             teamView: 'emails.team_notification',
             teamViewData: ['label' => FormSubmission::TYPES['formation'], 'sections' => ['Pré-inscription' => $rows]],
-            subject: 'Nouvelle pré-inscription formation — ' . $data['formation'],
+            subject: 'Nouvelle pré-inscription formation : ' . $data['formation'],
             clientEmail: $data['email'],
             clientName: $data['nom'],
             summary: FormSubmission::fields($data, ['formation' => 'Formation', 'ville' => 'Ville']),

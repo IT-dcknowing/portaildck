@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
- * Lot 1 — fondations techniques SEO / GEO : <head>, JSON-LD, robots.txt,
+ * Lot 1 : fondations techniques SEO / GEO : <head>, JSON-LD, robots.txt,
  * sitemaps, llms.txt, 404, en-têtes de sécurité, IndexNow.
  */
 class SeoTechnicalTest extends TestCase

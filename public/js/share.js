@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — Partage et « Résumer avec une IA » (cahier des charges §8.1-8.2)
+   DC-KNOWING : Partage et « Résumer avec une IA » (cahier des charges §8.1-8.2)
    Composant : resources/views/partials/ressources/partage.blade.php
    - Copier le lien ; LinkedIn / WhatsApp via leurs URLs de partage officielles.
    - Résumer : copie un prompt dans le presse-papiers ET ouvre l'assistant,

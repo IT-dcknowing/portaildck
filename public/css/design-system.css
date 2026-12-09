@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — DESIGN SYSTEM v2 « NOIR / BLANC / JAUNE »
+   DC-KNOWING : DESIGN SYSTEM v2 « NOIR / BLANC / JAUNE »
    Charte graphique : Design System JPO DC-KNOWING (v2.0).
 
    Règles :
@@ -19,7 +19,7 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. TOKENS — fond clair (par défaut)
+   1. TOKENS : fond clair (par défaut)
    -------------------------------------------------------------------------- */
 :root {
   /* Fond millimétré */
@@ -44,7 +44,7 @@
   --dck-on-gold:         #000000;
   --dck-on-ink:          #FFFFFF;
 
-  /* Jaune / Or — action & urgence */
+  /* Jaune / Or : action & urgence */
   --dck-gold:            #FFD700;
   --dck-gold-hover:      #F2C200;
   --dck-gold-light:      #FEF9E7;
@@ -119,7 +119,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. SURFACES NOIRES — mêmes noms de tokens, valeurs inversées
+   2. SURFACES NOIRES : mêmes noms de tokens, valeurs inversées
    .dck-band-dark : bandeaux (pied de page, La Suite Flow, contact, agréments)
    .dck-tile-dark : tuiles noires à reflet or (chiffres, dates)
    + cartes rendues par script : carte de tête du hero, offre « Recommandé »
@@ -152,7 +152,7 @@ body .offre-card.recommended {
 }
 
 /* --------------------------------------------------------------------------
-   3. ALIAS HISTORIQUES — noms utilisés par les pages, définis par RÔLE.
+   3. ALIAS HISTORIQUES : noms utilisés par les pages, définis par RÔLE.
    Redéclarés sur .dck-band-dark pour suivre l'inversion.
    -------------------------------------------------------------------------- */
 :root,
@@ -221,7 +221,7 @@ code, kbd, samp, .dck-mono { font-family: var(--dck-font-mono); }
 * { scrollbar-color: #C9C9C9 transparent; }
 
 /* --------------------------------------------------------------------------
-   5. TYPOGRAPHIE — utilitaires de la charte
+   5. TYPOGRAPHIE : utilitaires de la charte
    -------------------------------------------------------------------------- */
 .dck-micro,
 .dck-eyebrow {
@@ -233,7 +233,7 @@ code, kbd, samp, .dck-mono { font-family: var(--dck-font-mono); }
   color: var(--dck-text);
 }
 
-/* Mot manuscrit (« Votre », « Journées »…) — un seul mot à la fois */
+/* Mot manuscrit (« Votre », « Journées »…) : un seul mot à la fois */
 .dck-script {
   font-family: var(--dck-font-script);
   font-weight: 700;

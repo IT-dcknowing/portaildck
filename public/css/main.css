@@ -1,6 +1,6 @@
 @import url('design-system.css');
 /* ========================================
-   DC-KNOWING — Styles Principaux
+   DC-KNOWING : Styles Principaux
    Design system Noir & Or (design-system.css)
    Typographie : Sora + Plus Jakarta Sans (design-system.css)
    ======================================== */
@@ -1999,7 +1999,7 @@ input:checked + .toggle-slider:before {
   }
 
 /* ══════════════════════════════════════════════════════════════════════
-   ICÔNES SVG — sprite partagé (resources/views/partials/icon-sprite)
+   ICÔNES SVG : sprite partagé (resources/views/partials/icon-sprite)
    Remplace les émojis : rendu identique sur tous les OS, couleur héritée
    de la charte via currentColor, taille pilotée par le font-size du parent.
    ══════════════════════════════════════════════════════════════════════ */
@@ -2027,8 +2027,8 @@ input:checked + .toggle-slider:before {
    FAIL-SAFE CURSEUR
    `cursor: none` n'est légitime que si le curseur personnalisé tourne
    réellement. js/cursor.js pose .cursor-custom sur <html> une fois initialisé
-   (souris uniquement). Sans cette classe — script absent, erreur JS, écran
-   tactile — on rétablit le curseur natif pour ne jamais bloquer la navigation.
+   (souris uniquement). Sans cette classe : script absent, erreur JS, écran
+   tactile : on rétablit le curseur natif pour ne jamais bloquer la navigation.
    ══════════════════════════════════════════════════════════════════════ */
 html.cursor-custom body,
 html.cursor-custom a,

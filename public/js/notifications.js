@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — Notifications (toast)
+   DC-KNOWING : Notifications (toast)
    --------------------------------------------------------------------------
    Fichier référencé par les sous-pages mais absent du projet : showNotification()
    était donc indéfinie et les messages d'erreur des formulaires ne s'affichaient

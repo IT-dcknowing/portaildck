@@ -1,4 +1,4 @@
-# Centre de ressources — publier un article expert
+# Centre de ressources : publier un article expert
 
 Les articles du centre de ressources (`/ressources`) sont des fichiers Markdown
 rangés dans ce dossier, un fichier par article, avec un en-tête YAML entre deux
@@ -56,7 +56,7 @@ invisible, quel que soit son statut.
 | Statut | Production | Environnement local |
 | --- | --- | --- |
 | `publie` (+ auteur publié) | Page visible, listée, dans le sitemap. | Idem. |
-| `brouillon` | 404. | Aperçu avec bandeau « Brouillon — non publié », `noindex`. |
+| `brouillon` | 404. | Aperçu avec bandeau « Brouillon, non publié », `noindex`. |
 | `a_verifier` | 404 (article retiré le temps de la vérification). | Aperçu avec bandeau, `noindex`. |
 | `archive` | Page conservée avec avertissement, `noindex`, absente des listes. | Idem. |
 

@@ -72,7 +72,7 @@ class Actualites
         return trim($texte . ' ' . mb_strtolower($e['mois'] ?? ''));
     }
 
-    /** « 16, 17 et 18 déc. » — pour le bandeau de l'accueil. */
+    /** « 16, 17 et 18 déc. » : pour le bandeau de l'accueil. */
     public static function datesAbregees(array $e): string
     {
         $mois = mb_strtolower(mb_substr($e['mois'] ?? '', 0, 3));

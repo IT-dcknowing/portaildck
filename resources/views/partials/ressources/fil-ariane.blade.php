@@ -1,7 +1,7 @@
 {{--
   Fil d'Ariane visible + BreadcrumbList JSON-LD construits depuis la MÊME liste,
   pour qu'ils restent identiques (noms et ordre).
-  $items : [['nom' => 'Accueil', 'url' => url('/')], …] — le dernier élément est la page courante.
+  $items : [['nom' => 'Accueil', 'url' => url('/')], …] : le dernier élément est la page courante.
 --}}
 @php
   $base = rtrim(config('seo.base_url', 'https://portaildck.dc-knowing.com'), '/');

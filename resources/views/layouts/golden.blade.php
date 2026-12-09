@@ -17,7 +17,7 @@
   
   <style>
 /* ========================================
-   DC-KNOWING — Styles Principaux
+   DC-KNOWING : Styles Principaux
    Charte v2 noir / blanc / jaune (design-system.css)
    Typographie : Sora + Plus Jakarta Sans (design-system.css)
    ======================================== */

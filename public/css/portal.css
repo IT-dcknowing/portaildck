@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — HABILLAGE DU PORTAIL (charte v2 noir / blanc / jaune)
+   DC-KNOWING : HABILLAGE DU PORTAIL (charte v2 noir / blanc / jaune)
    --------------------------------------------------------------------------
    Chargé APRÈS les styles propres à chaque page : applique la charte aux
    composants communs (en-tête, boutons, cartes, champs, titres, pied de
@@ -386,7 +386,7 @@ body .step-dot { border-radius: var(--dck-r-full); }
 }
 
 /* ==========================================================================
-   v2.1 — PLUS DE NOIR, ANGLES DROITS (d'après les affiches JPO)
+   v2.1 : PLUS DE NOIR, ANGLES DROITS (d'après les affiches JPO)
    ========================================================================== */
 
 /* Bandeaux diagonaux : on rajoute la hauteur rognée par la diagonale */
@@ -500,7 +500,7 @@ body .hero-stats .stat-item { flex: 1 1 0; min-width: 0; padding: 12px 14px 10px
 @media (max-width: 640px) { body .hero-stats { flex-wrap: wrap; } body .hero-stats .stat-item { flex: 1 1 40%; } }
 
 /* ==========================================================================
-   JOURNÉES PORTES OUVERTES (partials/jpo-banner) — reprise des affiches
+   JOURNÉES PORTES OUVERTES (partials/jpo-banner) : reprise des affiches
    ========================================================================== */
 .jpo {
   position: relative;
@@ -737,7 +737,7 @@ body .actu-form input:not([type="submit"]):not([type="button"]):not([type="check
 }
 
 /* ==========================================================================
-   Lot 3 SEO — liens réels, fil d'Ariane, bandeau de consentement
+   Lot 3 SEO : liens réels, fil d'Ariane, bandeau de consentement
    ========================================================================== */
 
 /* Bouton d'offre devenu lien (« Consulter → ») : même rendu que le <button> */

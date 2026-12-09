@@ -111,7 +111,7 @@ class CGAController extends Controller
             data: $data,
             teamView: 'emails.team_notification',
             teamViewData: ['label' => FormSubmission::TYPES['cga'], 'sections' => $sections],
-            subject: 'Nouvelle adhésion CGA — ' . $data['entreprise'],
+            subject: 'Nouvelle adhésion CGA : ' . $data['entreprise'],
             persist: fn () => Client_CGA::create($data),
             clientEmail: $data['email'],
             clientName: $data['nom'],

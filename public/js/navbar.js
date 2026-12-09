@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — Barre de navigation des pages de services et du layout golden
+   DC-KNOWING : Barre de navigation des pages de services et du layout golden
    --------------------------------------------------------------------------
    - Ombre de la barre au défilement (couleurs : #navbar dans portal.css).
    - Menu mobile : sous 1024 px, les liens passent dans un panneau ouvert par

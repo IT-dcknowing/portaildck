@@ -36,7 +36,7 @@
   </div>
 @endforeach
 <div class="grille-tarifaire">
-  <h3 class="grille-title">Grille tarifaire — FCFA HT / mois</h3>
+  <h3 class="grille-title">Grille tarifaire (FCFA HT / mois)</h3>
   <div class="grille-scroll">
     <table class="grille-table">
       <thead><tr><th>Profil client</th><th>Chiffre d’affaires</th><th>Essentielle</th><th>Croissance</th><th>Premium</th></tr></thead>
@@ -59,7 +59,7 @@
       </div>
       <div class="tarif-formules">
         @foreach($dckGrilleFormules as $i => $formule)
-          @php $prix = $row[$formule['key']]; $indisponible = $prix === '—'; @endphp
+          @php $prix = $row[$formule['key']]; $indisponible = $prix === 'Non proposé'; @endphp
         <div class="tarif-formule{{ $indisponible ? ' is-unavailable' : '' }}">
           <span class="tarif-formule-eyebrow">Formule {{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
           <h5 class="tarif-formule-name">{{ $formule['name'] }}</h5>

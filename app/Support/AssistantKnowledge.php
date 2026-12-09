@@ -62,7 +62,7 @@ final class AssistantKnowledge
         return $articles
             ->groupBy('axe_nom')
             ->map(function (Collection $groupe, string $axe) {
-                $lignes = $groupe->map(fn (array $a) => '- '.$a['titre'].' — '.$a['url']);
+                $lignes = $groupe->map(fn (array $a) => '- '.$a['titre'].' : '.$a['url']);
 
                 return '**'.$axe.'**'."\n".$lignes->implode("\n");
             })

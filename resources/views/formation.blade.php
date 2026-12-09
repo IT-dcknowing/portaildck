@@ -165,8 +165,8 @@
           <div class="formule-name">Pack Forfaitaire</div>
           <div class="formule-desc">Formation intensive de 2 mois couvrant toutes les compétences essentielles de gestion d'entreprise.</div>
 
-          <div class="formule-detail"><strong>Durée :</strong> 2 mois — 3 séances/semaine</div>
-          <div class="formule-detail"><strong>Jours :</strong> Mardi, Mercredi, Jeudi — 9h à 12h</div>
+          <div class="formule-detail"><strong>Durée :</strong> 2 mois, 3 séances par semaine</div>
+          <div class="formule-detail"><strong>Jours :</strong> Mardi, mercredi et jeudi, de 9 h à 12 h</div>
           <div class="formule-detail"><strong>Mode :</strong> Présentiel + En ligne</div>
 
           <ul class="formule-modules">
@@ -200,7 +200,7 @@
               <div class="short-name">FNE</div>
               <div class="short-meta">
                 Facture Normalisée Électronique<br>
-                <strong style="color:var(--blanc);">1 journée</strong> — 9h à 17h<br>
+                <strong style="color:var(--blanc);">1 journée</strong>, de 9 h à 17 h<br>
                 Public : Dirigeants, comptables, DAF
               </div>
               <a href="#inscription" class="short-cta">Prochaine session →</a>
@@ -209,7 +209,7 @@
               <div class="short-name">E-impôts</div>
               <div class="short-meta">
                 Télédéclaration DGI<br>
-                <strong style="color:var(--blanc);">1 journée</strong> — 9h à 13h<br>
+                <strong style="color:var(--blanc);">1 journée</strong>, de 9 h à 13 h<br>
                 Public : Comptables, entrepreneurs
               </div>
               <a href="#inscription" class="short-cta">Prochaine session →</a>
@@ -241,7 +241,7 @@
     <section class="fm-section">
       <div class="fm-tag">Certification</div>
       <h2 class="fm-title">Certificat d'Aptitude Professionnelle en <em>Gestion</em></h2>
-      <p class="fm-intro">À l'issue du Pack Forfaitaire, les apprenants reçoivent le CAPG, certifié par DC-KNOWING Academy — cabinet agréé FDFP.</p>
+      <p class="fm-intro">À l'issue du Pack Forfaitaire, les apprenants reçoivent le CAPG, certifié par DC-KNOWING Academy, cabinet agréé FDFP.</p>
 
       <div class="capg-grid">
         <div class="capg-card">
@@ -304,19 +304,19 @@
       <div class="sessions-grid">
         <div class="session-card">
           <div class="session-name">Cohorte ALPHA</div>
-          <div class="session-dates">Avril — Juin 2026</div>
+          <div class="session-dates">Avril à juin 2026</div>
           <div class="session-places">38/50 places</div>
           <a href="#inscription" class="cta-primary" style="display:block;text-align:center;">Réserver ma place →</a>
         </div>
         <div class="session-card">
           <div class="session-name">Cohorte BETA</div>
-          <div class="session-dates">Juillet — Septembre 2026</div>
+          <div class="session-dates">Juillet à septembre 2026</div>
           <div class="session-places">50/50 places</div>
           <a href="#inscription" class="cta-primary" style="display:block;text-align:center;">Réserver ma place →</a>
         </div>
         <div class="session-card">
           <div class="session-name">Cohorte GAMMA</div>
-          <div class="session-dates">Octobre — Décembre 2026</div>
+          <div class="session-dates">Octobre à décembre 2026</div>
           <div class="session-places">50/50 places</div>
           <a href="#inscription" class="cta-primary" style="display:block;text-align:center;">Réserver ma place →</a>
         </div>
@@ -360,9 +360,9 @@
           <label>Formation souhaitée <span class="req">*</span></label>
           <select name="formation" required>
             <option value="">Sélectionner une formation</option>
-            <option value="pack_forfaitaire">Pack Forfaitaire (2 mois — CAPG)</option>
-            <option value="fne">Formation FNE — Facture Normalisée Électronique</option>
-            <option value="eimpots">Formation E-impôts — Télédéclaration DGI</option>
+            <option value="pack_forfaitaire">Pack Forfaitaire (2 mois, CAPG)</option>
+            <option value="fne">Formation FNE : Facture Normalisée Électronique</option>
+            <option value="eimpots">Formation E-impôts : télédéclaration DGI</option>
             <option value="syscohada">Formation SYSCOHADA Révisé</option>
             <option value="paie">Formation Gestion de Paie & CNPS/CMU</option>
           </select>

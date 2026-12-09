@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| DC-KNOWING — réglages des formulaires du portail
+| DC-KNOWING : réglages des formulaires du portail
 |--------------------------------------------------------------------------
 | Les destinataires des notifications internes peuvent être remplacés en
 | production via la variable DCK_NOTIFY_RECIPIENTS (adresses séparées par
@@ -28,7 +28,7 @@ return [
 
     /*
     |----------------------------------------------------------------------
-    | Suite Flow — solutions logicielles liées depuis le portail
+    | Suite Flow : solutions logicielles liées depuis le portail
     |----------------------------------------------------------------------
     | url : adresse publique de la solution. null = inconnue (à fournir par
     | le cabinet) : la carte renvoie alors vers le formulaire de contact
@@ -54,7 +54,7 @@ return [
             'prefixe' => 'RH',
             'icone' => 'users',
             'logo' => 'images/dk/flow/rh-flow.png',
-            'description' => 'Paie, CNPS, CMU, ITS — bulletins et déclarations au même endroit',
+            'description' => 'Paie, CNPS, CMU, ITS : bulletins et déclarations au même endroit',
             'fonctionnalites' => ['Paie', 'Déclarations CNPS/CMU', 'Contrats', 'Congés'],
             'url' => env('DCK_FLOW_RH_URL', 'https://rhflow.dc-knowing.com/'),
         ],

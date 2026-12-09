@@ -57,7 +57,7 @@ return [
     /*
     | Registre des pages publiques indexables, par nom de route.
     | nom : libellé court (llms.txt) · lastmod : date du dernier changement
-    | substantiel du contenu (Y-m-d) — à mettre à jour avec le contenu.
+    | substantiel du contenu (Y-m-d) : à mettre à jour avec le contenu.
     */
     'pages' => [
         'landingpage.index' => [

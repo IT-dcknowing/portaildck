@@ -83,7 +83,7 @@
   @if($registre->isNotEmpty())
     {{-- Aperçu local uniquement (jamais en production). --}}
     <aside class="res-registre" aria-label="Aperçu local : contenus non publiés">
-      <h2>Aperçu local — contenus non publiés</h2>
+      <h2>Aperçu local : contenus non publiés</h2>
       <ul>
         @foreach($registre as $r)
           <li>

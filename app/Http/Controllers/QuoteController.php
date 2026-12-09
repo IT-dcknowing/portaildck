@@ -34,7 +34,7 @@ class QuoteController extends Controller
             data: $data,
             teamView: 'emails.quote_request',
             teamViewData: ['devis' => $data],
-            subject: 'Nouvelle demande de devis — ' . ($data['offre'] ?? $data['client']),
+            subject: 'Nouvelle demande de devis : ' . ($data['offre'] ?? $data['client']),
             clientEmail: $data['email'],
             clientName: $data['client'],
             summary: FormSubmission::fields(

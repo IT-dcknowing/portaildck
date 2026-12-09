@@ -38,7 +38,7 @@ return [
         ],
         'affiches'  => [
             ['src' => 'images/jpo/affiche-jpo-invitation.webp', 'alt' => "Affiche : le cabinet DC-KNOWING vous invite aux Journées Portes Ouvertes, mercredi 16, jeudi 17 et vendredi 18 décembre, au siège, Cocody Riviera 2. Propulsé par La Suite Flow."],
-            ['src' => 'images/jpo/affiche-jpo-diagnostic.webp', 'alt' => "Affiche : on analyse la santé de votre entreprise — finances, conformité, performance. Journées Portes Ouvertes les 16, 17 et 18 décembre."],
+            ['src' => 'images/jpo/affiche-jpo-diagnostic.webp', 'alt' => "Affiche : on analyse la santé de votre entreprise : finances, conformité, performance. Journées Portes Ouvertes les 16, 17 et 18 décembre."],
         ],
     ],
 ];

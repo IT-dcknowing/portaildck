@@ -18,7 +18,7 @@
       Le contenu détaillé de cette page est en cours de finalisation et de validation par le pôle juridique du cabinet <strong>DC-KNOWING</strong>.
     </p>
     <div style="border-top:1px solid #E0E0E0;padding-top:20px;font-size:14px;line-height:1.7;color:#525252;">
-      <strong style="color:#000;">DC-KNOWING</strong> — Cabinet agréé FDFP<br>
+      <strong style="color:#000;">DC-KNOWING</strong>, cabinet agréé FDFP<br>
       Cocody Riviera 2, Abidjan, Côte d'Ivoire<br>
       E-mail : <a href="mailto:infos@dc-knowing.com" style="color:#000;font-weight:600;">infos@dc-knowing.com</a> · Tél. : <a href="tel:+2250767131993" style="color:#000;font-weight:600;">+225 07 67 13 19 93</a>
     </div>

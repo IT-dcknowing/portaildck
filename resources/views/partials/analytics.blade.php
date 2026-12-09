@@ -21,10 +21,10 @@
       <fieldset class="dck-consent__prefs">
         <legend class="dck-consent__legend">Vos préférences</legend>
         @if($dckGa4 !== '')
-        <label class="dck-consent__option"><input type="checkbox" name="analytics"> <span><strong>Mesure d'audience</strong> — statistiques de visite (Google Analytics 4)</span></label>
+        <label class="dck-consent__option"><input type="checkbox" name="analytics"> <span><strong>Mesure d'audience</strong> : statistiques de visite (Google Analytics 4)</span></label>
         @endif
         @if($dckPixel !== '')
-        <label class="dck-consent__option"><input type="checkbox" name="marketing"> <span><strong>Publicité</strong> — mesure et ciblage des campagnes (pixel Meta)</span></label>
+        <label class="dck-consent__option"><input type="checkbox" name="marketing"> <span><strong>Publicité</strong> : mesure et ciblage des campagnes (pixel Meta)</span></label>
         @endif
       </fieldset>
     </div>

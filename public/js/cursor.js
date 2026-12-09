@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — Curseur personnalisé (point + anneau élastique)
+   DC-KNOWING : Curseur personnalisé (point + anneau élastique)
    --------------------------------------------------------------------------
    Ce fichier était référencé par les sous-pages mais absent du projet : les
    deux éléments .cursor / .cursor-ring restaient donc figés en 0,0 (coin haut

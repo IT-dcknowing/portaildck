@@ -79,7 +79,7 @@ class PortalFormsTest extends TestCase
         $this->assertDatabaseHas('client_cga', [
             'entreprise' => 'ACME CI', 'email' => self::CLIENT, 'cabinet_compta' => 'Cabinet Exemple', 'cnps' => 'oui',
         ]);
-        $this->assertTeamAndClientNotified('Nouvelle adhésion CGA — ACME CI', 'Cabinet Exemple');
+        $this->assertTeamAndClientNotified('Nouvelle adhésion CGA : ACME CI', 'Cabinet Exemple');
         // Les codes des listes sont traduits en libellés lisibles dans l'e-mail.
         $this->assertStringContainsString('Réel normal', $this->sentMessages()[0]->getHtmlBody());
     }
@@ -120,7 +120,7 @@ class PortalFormsTest extends TestCase
         ])->assertRedirect('/creation')->assertSessionHas('success');
 
         $this->assertDatabaseHas('entreprises', ['denomination_sociale' => 'ACME SARL', 'email' => self::CLIENT]);
-        $this->assertTeamAndClientNotified('Nouvelle demande de création — ACME SARL', 'Commerce général');
+        $this->assertTeamAndClientNotified('Nouvelle demande de création : ACME SARL', 'Commerce général');
     }
 
     // ── Modification ──────────────────────────────────────────────────────
@@ -135,7 +135,7 @@ class PortalFormsTest extends TestCase
         $this->assertDatabaseHas('modifications_entreprise', [
             'denomination_sociale' => 'ACME', 'type_modification' => 'siege', 'email' => self::CLIENT,
         ]);
-        $this->assertTeamAndClientNotified('Nouvelle demande de modification — ACME', 'Transfert de siège social');
+        $this->assertTeamAndClientNotified('Nouvelle demande de modification : ACME', 'Transfert de siège social');
     }
 
     // ── Radiation ─────────────────────────────────────────────────────────
@@ -148,7 +148,7 @@ class PortalFormsTest extends TestCase
         ])->assertRedirect('/radiation')->assertSessionHas('success');
 
         $this->assertDatabaseHas('radiations', ['company_name' => 'ACME', 'legal_form' => 'GIE', 'contact_phone' => '0700000000']);
-        $this->assertTeamAndClientNotified('Nouvelle demande de radiation — ACME', 'GIE');
+        $this->assertTeamAndClientNotified('Nouvelle demande de radiation : ACME', 'GIE');
     }
 
     // ── Formulaires AJAX (JSON) ───────────────────────────────────────────
@@ -158,7 +158,7 @@ class PortalFormsTest extends TestCase
             'nom' => 'Awa Koné', 'email' => self::CLIENT, 'telephone' => '07', 'entreprise' => 'ACME', 'besoin' => 'Tenue comptable',
         ])->assertOk()->assertJson(['success' => true]);
 
-        $this->assertTeamAndClientNotified('Nouvelle demande de contact — Awa Koné', 'Tenue comptable');
+        $this->assertTeamAndClientNotified('Nouvelle demande de contact : Awa Koné', 'Tenue comptable');
     }
 
     public function test_pre_inscription_formation(): void
@@ -167,7 +167,7 @@ class PortalFormsTest extends TestCase
             'nom' => 'Awa Koné', 'email' => self::CLIENT, 'telephone' => '07', 'ville' => 'Abidjan', 'formation' => 'Fiscalité',
         ])->assertOk()->assertJson(['success' => true]);
 
-        $this->assertTeamAndClientNotified('Nouvelle pré-inscription formation — Fiscalité', 'Abidjan');
+        $this->assertTeamAndClientNotified('Nouvelle pré-inscription formation : Fiscalité', 'Abidjan');
     }
 
     public function test_demande_de_devis(): void
@@ -177,7 +177,7 @@ class PortalFormsTest extends TestCase
             'offre' => 'Formule Croissance', 'montant' => 250000, 'id' => 'DEV-1',
         ])->assertOk()->assertJson(['success' => true]);
 
-        $this->assertTeamAndClientNotified('Nouvelle demande de devis — Formule Croissance', '250 000');
+        $this->assertTeamAndClientNotified('Nouvelle demande de devis : Formule Croissance', '250 000');
     }
 
     public function test_formulaire_ajax_invalide_renvoie_un_message_lisible(): void
@@ -202,7 +202,7 @@ class PortalFormsTest extends TestCase
         $this->assertDatabaseHas('inscriptions_evenements', [
             'evenement' => 'journees-portes-ouvertes-2026', 'jour' => '17', 'email' => self::CLIENT,
         ]);
-        $this->assertTeamAndClientNotified('Inscription Journées Portes Ouvertes — Awa Koné (Jeudi 17)', 'Jeudi 17 décembre à 10H30');
+        $this->assertTeamAndClientNotified('Inscription Journées Portes Ouvertes : Awa Koné (Jeudi 17)', 'Jeudi 17 décembre à 10H30');
     }
 
     public function test_inscription_refusee_pour_un_jour_inexistant_ou_apres_l_evenement(): void

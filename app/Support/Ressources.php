@@ -211,7 +211,7 @@ class Ressources
                 'theme'                 => $a['axe_nom'],
                 'auteur'                => $a['auteur'],
                 'relecteur'             => $a['relecteur'],
-                'sources'               => collect($a['sources'])->map(fn ($s) => trim(($s['autorite'] ? $s['autorite'] . ' — ' : '') . $s['intitule'] . ($s['reference'] ? ', ' . $s['reference'] : '')))->all(),
+                'sources'               => collect($a['sources'])->map(fn ($s) => trim(($s['autorite'] ? $s['autorite'] . ' : ' : '') . $s['intitule'] . ($s['reference'] ? ', ' . $s['reference'] : '')))->all(),
                 'derniere_verification' => $a['derniere_verification'],
                 'prochaine_revision'    => $a['prochaine_revision'],
                 'statut'                => $a['statut'],

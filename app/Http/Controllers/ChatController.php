@@ -28,7 +28,7 @@ class ChatController extends Controller
     private ?Collection $articlesCache = null;
 
     /**
-     * POST /api/chat — relaie OpenRouter en SSE, sans jamais exposer la clé.
+     * POST /api/chat : relaie OpenRouter en SSE, sans jamais exposer la clé.
      */
     public function respond(Request $request)
     {
@@ -147,7 +147,7 @@ class ChatController extends Controller
     }
 
     /**
-     * POST /api/callback — demande de rappel (nom + téléphone uniquement).
+     * POST /api/callback : demande de rappel (nom + téléphone uniquement).
      */
     public function callback(Request $request)
     {
@@ -160,11 +160,11 @@ class ChatController extends Controller
 
         try {
             Mail::raw(
-                "Demande de rappel via le chat — {$data['nom']} ({$data['telephone']})",
+                "Demande de rappel via le chat : {$data['nom']} ({$data['telephone']})",
                 function ($mail) use ($data) {
                     $recipients = config('dck.notify_recipients') ?: ['infos@dc-knowing.com'];
                     $mail->to($recipients)
-                        ->subject('Rappel demandé via le chat — '.$data['nom']);
+                        ->subject('Rappel demandé via le chat : '.$data['nom']);
                 }
             );
         } catch (\Exception $e) {
@@ -228,7 +228,7 @@ class ChatController extends Controller
         $tpl = File::get(resource_path('prompts/assistant.md'));
 
         $offres = collect(config('offers'))
-            ->map(fn ($o) => '- '.$o['id'].' : '.$o['nom'].' — '.$this->priceLine($o))
+            ->map(fn ($o) => '- '.$o['id'].' : '.$o['nom'].' : '.$this->priceLine($o))
             ->implode("\n");
         $pages = collect($this->pages())
             ->map(fn ($p, $id) => "{$id} ({$p['label']})")
@@ -272,7 +272,7 @@ class ChatController extends Controller
         $lignes = collect(config('offres_catalogue.grille', []))
             ->map(function (array $row) {
                 $formules = collect(['essentielle', 'croissance', 'premium'])
-                    ->filter(fn ($cle) => isset($row[$cle]) && $row[$cle] !== '—')
+                    ->filter(fn ($cle) => isset($row[$cle]) && $row[$cle] !== 'Non proposé')
                     ->map(function ($cle) use ($row) {
                         $valeur = trim((string) $row[$cle]);
 
@@ -303,7 +303,7 @@ class ChatController extends Controller
         }
 
         return '- '.$evenement['titre'].' : '.Actualites::datesCourtes($evenement)
-            .' — '.$evenement['lieu'].' ('.$evenement['adresse'].'). '
+            .' : '.$evenement['lieu'].' ('.$evenement['adresse'].'). '
             .$evenement['accroche'].' Inscription : '
             .route('actualites.show', $evenement['slug']).'.';
     }

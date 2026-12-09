@@ -7,7 +7,7 @@
 --}}
 @php
   $nature = $nature ?? 'article';
-  $texteWhatsapp = trim($titre . (! empty($resume) ? ' — ' . \Illuminate\Support\Str::limit($resume, 160, '…') : '')) . ' ' . $url;
+  $texteWhatsapp = trim($titre . (! empty($resume) ? ' : ' . \Illuminate\Support\Str::limit($resume, 160, '…') : '')) . ' ' . $url;
 @endphp
 <div class="res-share" data-share data-share-url="{{ $url }}" data-share-title="{{ $titre }}" data-share-kind="{{ $nature }}">
   <div class="res-share-group" role="group" aria-label="Partager {{ $nature === 'evenement' ? 'cette page' : 'cet article' }}">

@@ -112,7 +112,7 @@ class RessourcesTest extends TestCase
             ->assertSee('Question de test ?')
             ->assertSee('Service CGA (test)')
             ->assertSee('ne constitue pas un conseil juridique, fiscal, social ou comptable individualisé', false)
-            ->assertDontSee('Brouillon — non publié')
+            ->assertDontSee('Brouillon, non publié')
             ->assertViewHas('seo', fn ($seo) => $seo['type'] === 'article' && empty($seo['robots'])
                 && $seo['canonical'] === 'https://portaildck.dc-knowing.com/ressources/article-test');
 
@@ -230,9 +230,9 @@ class RessourcesTest extends TestCase
 
         $this->app['env'] = 'local';
         $this->get('/ressources/article-brouillon')->assertOk()
-            ->assertSee('Brouillon — non publié')
+            ->assertSee('Brouillon, non publié')
             ->assertViewHas('seo', fn ($seo) => $seo['robots'] === 'noindex,follow');
-        $this->get('/ressources')->assertOk()->assertSee('Aperçu local — contenus non publiés');
+        $this->get('/ressources')->assertOk()->assertSee('Aperçu local : contenus non publiés');
     }
 
     public function test_article_archive_conserve_avec_avertissement_et_noindex(): void

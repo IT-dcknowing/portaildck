@@ -67,7 +67,7 @@ class RessourcesController extends Controller
             'e'        => $e,
             'articles' => Ressources::articlesPublies()->filter(fn ($a) => $a['auteur'] === $slug || $a['relecteur'] === $slug)->values(),
             'seo'      => array_filter([
-                'title'       => $e['nom'] . ' — ' . $e['fonction'],
+                'title'       => $e['nom'] . ', ' . $e['fonction'],
                 'description' => Str::limit(trim(preg_replace('/\s+/', ' ', $e['biographie'])), 300),
                 'canonical'   => Ressources::urlExpert($slug),
                 'type'        => 'website',

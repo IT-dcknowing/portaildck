@@ -65,7 +65,7 @@ class ModificationController extends Controller
             data: $data,
             teamView: 'emails.team_notification',
             teamViewData: ['label' => FormSubmission::TYPES['modification'], 'sections' => $sections],
-            subject: 'Nouvelle demande de modification — ' . $data['denomination'],
+            subject: 'Nouvelle demande de modification : ' . $data['denomination'],
             persist: fn () => ModificationEntreprise::create([
                 'forme_juridique'      => $data['forme_juridique'],
                 'denomination_sociale' => $data['denomination'],

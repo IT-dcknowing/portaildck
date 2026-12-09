@@ -70,7 +70,7 @@
         <p class="jpo-lead">{{ $a['accroche'] }}</p>
 
         @if($estEvenement)
-        <ol class="jpo-days" aria-label="Dates — {{ $a['mois'] }}">
+        <ol class="jpo-days" aria-label="Dates, {{ $a['mois'] }}">
           @foreach($a['jours'] as $i => $d)
           <li class="jpo-day {{ $i % 2 === 1 ? 'jpo-day--light' : '' }}">
             <span class="jpo-day-name">{{ $d['jour'] }}</span>

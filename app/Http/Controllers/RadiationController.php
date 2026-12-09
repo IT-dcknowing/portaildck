@@ -51,7 +51,7 @@ class RadiationController extends Controller
             data: $data,
             teamView: 'emails.team_notification',
             teamViewData: ['label' => FormSubmission::TYPES['radiation'], 'sections' => $sections],
-            subject: 'Nouvelle demande de radiation — ' . $data['company_name'],
+            subject: 'Nouvelle demande de radiation : ' . $data['company_name'],
             persist: fn () => Radiation::create([
                 'company_name'   => $data['company_name'],
                 'siret'          => $data['siret'],

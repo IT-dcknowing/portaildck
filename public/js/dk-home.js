@@ -1,5 +1,5 @@
 /*
- * DC-KNOWING — comportements de l'accueil (design v3) :
+ * DC-KNOWING : comportements de l'accueil (design v3) :
  * menu mobile, compteurs du hero, pile de cartes animée avec onglets minuteur.
  * Sans dépendance ; respecte prefers-reduced-motion.
  */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — Formulaires du portail
+   DC-KNOWING : Formulaires du portail
    --------------------------------------------------------------------------
    À ajouter sur un <form data-dck-form> :
    - Validation par étape : DckForms.validateStep(étape) vérifie TOUS les

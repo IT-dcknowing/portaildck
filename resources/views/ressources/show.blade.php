@@ -66,14 +66,14 @@
 
   @if($a['statut'] === 'archive')
     <div class="res-banner res-banner--archive" role="note">
-      Article archivé — son contenu n'est plus mis à jour et peut ne plus refléter les règles en vigueur.
+      Article archivé : son contenu n'est plus mis à jour et peut ne plus refléter les règles en vigueur.
       @if($remplacant)
         <p>Consultez la version à jour : <a href="{{ route('ressources.show', $remplacant['slug']) }}">{{ $remplacant['titre'] }}</a>.</p>
       @endif
     </div>
   @elseif(! $a['visible'])
     <div class="res-banner" role="note">
-      Brouillon — non publié
+      Brouillon, non publié
       <p>Aperçu local uniquement (statut : {{ Ressources::STATUTS[$a['statut']] }}{{ $a['auteur_publie'] ? '' : ' ; auteur non publié' }}). Cette page répond 404 en production et n'est pas indexée.</p>
     </div>
   @endif

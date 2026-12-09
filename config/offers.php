@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Offres DC-KNOWING — source de vérité pour l'assistant IA
+| Offres DC-KNOWING : source de vérité pour l'assistant IA
 |--------------------------------------------------------------------------
 | Miroir serveur de OFFRES_DATA (landing page). Toute modification de
 | prix/offre ici est injectée dans le prompt système du chat.

@@ -29,7 +29,7 @@
 </head>
 <body>
   <header class="err-top">
-    <a href="{{ url('/') }}"><img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING — The bespoke partner" width="600" height="196"></a>
+    <a href="{{ url('/') }}"><img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING, The bespoke partner" width="600" height="196"></a>
   </header>
   <main class="err-page">
     <p class="err-code" aria-hidden="true"><span>500</span></p>

@@ -56,7 +56,7 @@ class RecueilArticlesPiliersTest extends TestCase
             $this->get('/ressources/' . $a['slug'])->assertOk()
                 ->assertViewHas('seo', fn ($seo) => ! str_contains($seo['robots'] ?? 'index', 'noindex'));
         }
-        $this->get('/experts/dc-knowing')->assertOk()->assertSee('Pôle Conseil — DC-KNOWING CGA');
+        $this->get('/experts/dc-knowing')->assertOk()->assertSee('Pôle Conseil, DC-KNOWING CGA');
     }
 
     public function test_aucune_mention_a_valider_ni_donnee_non_conforme_dans_les_articles(): void

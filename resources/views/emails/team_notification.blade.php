@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Nouvelle demande — {{ $label }}</title>
+  <title>Nouvelle demande : {{ $label }}</title>
 </head>
 <body style="margin:0;padding:0;background:#F4F4F0;font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;color:#000000;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F4F0;padding:24px 12px;">

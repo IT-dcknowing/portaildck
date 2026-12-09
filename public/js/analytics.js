@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DC-KNOWING — Mesure d'audience soumise au consentement
+   DC-KNOWING : Mesure d'audience soumise au consentement
    --------------------------------------------------------------------------
    Configuration : window.DCK_ANALYTICS (partials/analytics, config/analytics.php).
    - Aucun script tiers (GA4, pixel Meta) n'est chargé si l'identifiant est

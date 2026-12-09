@@ -1,6 +1,6 @@
 ---
 # ─────────────────────────────────────────────────────────────────────────────
-# ARTICLE MODÈLE — statut « brouillon » : jamais publié, 404 en production.
+# ARTICLE MODÈLE : statut « brouillon » : jamais publié, 404 en production.
 # Tout le texte ci-dessous est du REMPLISSAGE marqué « [À remplacer] » :
 # il ne contient aucune règle de droit, aucun chiffre ni aucune source réelle.
 # Dupliquer ce fichier (nouveau nom = slug), remplacer chaque champ, puis

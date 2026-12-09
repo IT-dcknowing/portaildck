@@ -46,7 +46,7 @@
     <!-- ================= HEADER STICKY ================= -->
     <header class="dk-header">
       <nav aria-label="Navigation principale" class="dk-nav">
-        <a href="{{ url('/') }}" class="dk-brand"><img src="{{ asset('images/dk/logo-dc-knowing.png') }}" alt="DC-KNOWING — The bespoke partner" width="600" height="196"></a>
+        <a href="{{ url('/') }}" class="dk-brand"><img src="{{ asset('images/dk/logo-dc-knowing.png') }}" alt="DC-KNOWING, The bespoke partner" width="600" height="196"></a>
         <button type="button" class="dk-burger" id="dkBurger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="dk-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
         <div id="dk-menu" class="dk-menu">
           <div class="dk-dropdown">
@@ -85,12 +85,12 @@
 
           <div class="dk-in dk-d1 dk-eyebrow-line">
             <span class="dk-eyebrow-rule"></span>
-            <span class="dk-eyebrow-text">Cabinet agréé FDFP — Côte d'Ivoire</span>
+            <span class="dk-eyebrow-text">Cabinet agréé FDFP · Côte d'Ivoire</span>
           </div>
 
           <h1 class="dk-in dk-d2 dk-h1"><span class="dk-thin">Votre</span> Cabinet de gestion &amp; de conseil <span class="dk-mark-yellow">Premium</span></h1>
 
-          <p class="dk-in dk-d3 dk-lead">DC-KNOWING accompagne les entrepreneurs et dirigeants dans la création, la structuration et le développement de leur entreprise — avec <strong>rigueur juridique</strong>, <strong>excellence financière</strong> et <strong>innovation digitale</strong>.</p>
+          <p class="dk-in dk-d3 dk-lead">DC-KNOWING accompagne les entrepreneurs et dirigeants dans la création, la structuration et le développement de leur entreprise, avec <strong>rigueur juridique</strong>, <strong>excellence financière</strong> et <strong>innovation digitale</strong>.</p>
 
           <div class="dk-in dk-d4 dk-actions">
             <a class="dk-btn dk-btn-primary dk-btn-lg" href="#services">Découvrir nos services <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
@@ -242,7 +242,7 @@
         <article class="dk-reveal dk-cga">
           <div aria-hidden="true" class="dk-cga-glow"></div>
           <div class="dk-cga-main">
-            <span class="dk-cga-tag">01 — Centre de Gestion Agréé</span>
+            <span class="dk-cga-tag">01 · Centre de Gestion Agréé</span>
             <h3 class="dk-cga-title">Adhérez au CGA et réduisez votre TEE de 50&nbsp;%</h3>
             <p class="dk-cga-text">DC-KNOWING est un Centre de Gestion Agréé (agrément n° 296). Les entreprises adhérentes soumises à la Taxe d'État de l'Entreprenant bénéficient d'une réduction de 50 % de leur impôt, avec un suivi comptable, fiscal et social assuré par nos experts.</p>
             <div class="dk-cga-actions">
@@ -251,10 +251,10 @@
             </div>
           </div>
           <ul class="dk-cga-list">
-            <li><strong>−50 % de TEE</strong> — réduction pour les adhérents (art. 80 du CGI)</li>
-            <li><strong>RME à 4 %</strong> — au lieu de 6 % pour les entreprises suivies par un CGA</li>
-            <li><strong>Attestation d'adhésion</strong> — générée avec CGA Connect</li>
-            <li><strong>Adhésion en ligne</strong> — formulaire en 8 étapes</li>
+            <li><strong>−50 % de TEE</strong> : réduction pour les adhérents (art. 80 du CGI)</li>
+            <li><strong>RME à 4 %</strong> : au lieu de 6 % pour les entreprises suivies par un CGA</li>
+            <li><strong>Attestation d'adhésion</strong> : générée avec CGA Connect</li>
+            <li><strong>Adhésion en ligne</strong> : formulaire en 8 étapes</li>
           </ul>
         </article>
 
@@ -276,7 +276,7 @@
         <article class="dk-reveal dk-black">
           <div aria-hidden="true" class="dk-black-glow"></div>
           <div class="dk-black-main">
-            <span class="dk-black-tag">07 — Offre stratégique</span>
+            <span class="dk-black-tag">07 · Offre stratégique</span>
             <h3 class="dk-black-title">Structuration financière &amp; levées de fonds</h3>
             <p class="dk-black-text">Nous préparons votre entreprise à accéder aux financements bancaires, aux fonds d'investissement et aux subventions. Modélisation financière, mémorandum d'information, mise en relation investisseurs et success fee aligné sur vos résultats.</p>
             <div class="dk-black-actions">
@@ -288,7 +288,7 @@
             @foreach($dkFinance as $k => $f)
             <div class="dk-tick" style="--k: {{ $k }}">
               <span class="dk-tick-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg></span>
-              <span><strong>{{ $f[0] }}</strong> <span class="dk-muted-d">— {{ $f[1] }}</span></span>
+              <span><strong>{{ $f[0] }}</strong> <span class="dk-muted-d">: {{ $f[1] }}</span></span>
             </div>
             @endforeach
           </div>
@@ -302,7 +302,7 @@
         <div class="dk-offres-intro">
           <span class="dk-reveal dk-pill">Formules &amp; tarifs</span>
           <h2 class="dk-reveal dk-h2">Des offres <span class="dk-mark-sm">claires</span> à chaque stade</h2>
-          <p class="dk-reveal dk-p">Chaque formule est pensée pour délivrer une valeur mesurable — du conseil à l'acte jusqu'à l'abonnement qui vous protège au quotidien.</p>
+          <p class="dk-reveal dk-p">Chaque formule est pensée pour délivrer une valeur mesurable, du conseil à l'acte jusqu'à l'abonnement qui vous protège au quotidien.</p>
         </div>
       </div>
 
@@ -397,7 +397,7 @@
           <div class="dk-digital-head">
             <span class="dk-reveal dk-suite-badge"><img src="{{ asset('images/dk/flow/suite-flow.png') }}" alt="" width="28" height="28">LA SUITE <strong>FLOW</strong></span>
             <h2 class="dk-reveal dk-digital-title">Votre entreprise <span class="dk-digital-mark">digitalisée</span> dès aujourd'hui</h2>
-            <p class="dk-reveal dk-digital-lead">Toute votre entreprise, une seule suite. Des outils pensés pour les PME ivoiriennes — conformité OHADA native, interface en français, synchronisés avec votre équipe d'experts DC-KNOWING.</p>
+            <p class="dk-reveal dk-digital-lead">Toute votre entreprise, une seule suite. Des outils pensés pour les PME ivoiriennes : conformité OHADA native, interface en français, synchronisés avec votre équipe d'experts DC-KNOWING.</p>
             <div class="dk-reveal dk-flowlogos">
               @foreach($dkFlows as $fl)
               <span><img src="{{ asset($fl['logo']) }}" alt="" width="44" height="44">{{ $fl['nom'] }}</span>
@@ -486,7 +486,7 @@
           <div class="dk-contact-items">
             <div class="dk-contact-item">
               <span class="dk-contact-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
-              <span class="dk-contact-txt"><span class="dk-contact-k">Adresse</span>Siège : Cocody Riviera 2, Collège André Malraux — Abidjan, Côte d'Ivoire</span>
+              <span class="dk-contact-txt"><span class="dk-contact-k">Adresse</span>Siège : Cocody Riviera 2, Collège André Malraux, Abidjan, Côte d'Ivoire</span>
             </div>
             <div class="dk-contact-item">
               <span class="dk-contact-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg></span>
@@ -508,7 +508,7 @@
           </div>
           <label>Service souhaité<select class="dk-in-field" name="service">
             <option value="">Choisir un service</option>
-            <option>Juridique &amp; Corporate</option><option>Comptabilité &amp; Finance</option><option>CGA — Centre de Gestion Agréé</option>
+            <option>Juridique &amp; Corporate</option><option>Comptabilité &amp; Finance</option><option>CGA (Centre de Gestion Agréé)</option>
             <option>Paie &amp; RH</option><option>La Suite Flow</option><option>Formation professionnelle</option><option>Levée de fonds</option>
           </select></label>
           <label>Votre besoin<textarea class="dk-in-field" name="besoin" rows="4" placeholder="Décrivez brièvement votre projet ou besoin..." style="padding: 12px 16px; min-height: 104px; resize: vertical"></textarea></label>
@@ -558,7 +558,7 @@
       <button type="button" class="chatbot-send" aria-label="Envoyer le message">→</button>
     </div>
     <div class="chatbot-footer">
-      Réponses indicatives — à confirmer avec un conseiller
+      Réponses indicatives, à confirmer avec un conseiller
     </div>
   </div>
 
@@ -617,7 +617,7 @@
 
   <script>
     // =============================================
-    // DC-KNOWING — JavaScript Principal
+    // DC-KNOWING : JavaScript Principal
     // Curseur élastique lerp + Animations fluides
     // =============================================
 
@@ -804,7 +804,7 @@
         GRILLE_TARIFAIRE.map((row, profileIndex) => {
           const formulesHtml = formules.map((formule, formuleIndex) => {
             const prix = row[formule.key];
-            const indisponible = prix === '—';
+            const indisponible = prix === 'Non proposé';
             const prixAffiche = indisponible ? 'Non inclus pour ce profil' : prix;
 
             return '<div class="tarif-formule' + (indisponible ? ' is-unavailable' : '') + '">' +
@@ -831,7 +831,7 @@
 
     function renderGrilleTarifaire() {
       return '<div class="grille-tarifaire">' +
-        '<h3 class="grille-title">Grille tarifaire — FCFA HT / mois</h3>' +
+        '<h3 class="grille-title">Grille tarifaire (FCFA HT / mois)</h3>' +
 
         '<div class="grille-scroll">' +
         '<table class="grille-table">' +
@@ -928,7 +928,7 @@
       currentModalStep = 1;
       formData = { offre: currentOffreData };
 
-      document.getElementById('modalTitle').textContent = `Souscrire — ${currentOffreData.nom}`;
+      document.getElementById('modalTitle').textContent = `Souscrire : ${currentOffreData.nom}`;
       renderModalStep();
 
       const overlay = document.getElementById('modalOverlay');
@@ -1371,7 +1371,7 @@
       <div style="margin-top:32px;padding:16px;background:rgba(255,215,0,0.05);border:1px solid var(--ligne);font-size:11px;color:var(--dck-text-muted);line-height:1.7;">
         <strong style="color:var(--dck-accent-text);">Conditions :</strong>
         Règlement par virement bancaire ou Mobile Money (Orange / MTN / Wave) à réception du devis signé.
-        Validité 30 jours. DC-KNOWING — Cabinet agréé FDFP — Abidjan, Côte d'Ivoire.
+        Validité 30 jours. DC-KNOWING, cabinet agréé FDFP, Abidjan, Côte d'Ivoire.
       </div>
 
       <!-- Signature -->
@@ -1453,7 +1453,7 @@
     }
 
     // ════════════════════════════════════════════
-    // CSS DYNAMIQUE — animation shake pour inputs
+    // CSS DYNAMIQUE : animation shake pour inputs
     // ════════════════════════════════════════════
     const styleSheet = document.createElement('style');
     styleSheet.textContent = `
@@ -1480,7 +1480,7 @@
     }
 
     // ════════════════════════════════════════════
-    // FORMULAIRE DE CONTACT — AJAX
+    // FORMULAIRE DE CONTACT : AJAX
     // ════════════════════════════════════════════
     function handleContactSubmit(e) {
       e.preventDefault();
@@ -1534,15 +1534,15 @@
 
 
     // ============================================
-    // IA DC-KNOWING — Moteur + Chatbot Actif
+    // IA DC-KNOWING : Moteur + Chatbot Actif
     // ============================================
 
     // -- ia-knowledge.js --
-    //  IA DC-KNOWING — Base de connaissance & System Prompt
+    //  IA DC-KNOWING : Base de connaissance & System Prompt
 
     const DC_KNOWING_KNOWLEDGE = {
       cabinet: {
-        nom: "DC-KNOWING — Conseil & Assistance en Gestion des Entreprises",
+        nom: "DC-KNOWING : Conseil & Assistance en Gestion des Entreprises",
         slogan: "Votre gestion entre de bonnes mains, votre énergie au service de votre croissance",
         creation: "Cabinet ivoirien de référence",
         stats: "Accompagnement d'entrepreneurs, TPE, PME et structures en croissance",
@@ -1585,30 +1585,30 @@
       },
 
       services_description: {
-        essentielle: "**Formule Essentielle** — Sécurisez vos bases : tenue comptable SYSCOHADA, télédéclarations fiscales (e-impôts DGI), déclarations sociales CNPS, assistance à la formalisation, veille sur les échéances. Pour entrepreneurs, TPE, activités en formalisation. Forfait mensuel accessible.",
-        croissance: "**Formule Croissance** — Pilotez votre développement : tout Essentielle + tableaux de bord mensuels, suivi budgétaire, gestion prévisionnelle de trésorerie, états financiers annuels et liasse fiscale SYSCOHADA. Pour PME structurées en croissance.",
-        premium: "**Formule Premium** — Votre direction financière externalisée (DFE) : tout Croissance + business plans, recherche de financement, contrôle de gestion, conseil et optimisation fiscale, assistance aux contrôles, participation aux comités de direction. Pour PME établies et projets d'investissement.",
+        essentielle: "**Formule Essentielle** : Sécurisez vos bases : tenue comptable SYSCOHADA, télédéclarations fiscales (e-impôts DGI), déclarations sociales CNPS, assistance à la formalisation, veille sur les échéances. Pour entrepreneurs, TPE, activités en formalisation. Forfait mensuel accessible.",
+        croissance: "**Formule Croissance** : Pilotez votre développement : tout Essentielle + tableaux de bord mensuels, suivi budgétaire, gestion prévisionnelle de trésorerie, états financiers annuels et liasse fiscale SYSCOHADA. Pour PME structurées en croissance.",
+        premium: "**Formule Premium** : Votre direction financière externalisée (DFE) : tout Croissance + business plans, recherche de financement, contrôle de gestion, conseil et optimisation fiscale, assistance aux contrôles, participation aux comités de direction. Pour PME établies et projets d'investissement.",
         juridique: "Création d'entreprises (SARL, SA, SAS, SASU, GIE, EI), modifications statutaires, secrétariat juridique annuel, rédaction d'actes et PV d'assemblée.  Exception : Les contrats de bails ne sont pas pris en charge.",
         prestations: "Prestations ponctuelles : diagnostic initial (à partir de 100 000 FCFA), assistance formalisation (150 000-500 000 FCFA), états financiers annuels (à partir de 300 000 FCFA), business plan (à partir de 500 000 FCFA), montage dossier financement (à partir de 500 000 FCFA), assistance contrôle fiscal (100 000-150 000 FCFA/jour), formation (150 000-300 000 FCFA/jour), consultation (50 000-200 000 FCFA).",
         formation: "Programmes certifiés agréés FDFP en comptabilité, fiscalité, droit des affaires et management. Formations IA, bureautique, logiciels de gestion."
       },
 
       tarifs_rapides: {
-        "essentielle_tpe": "100 000 – 150 000 FCFA HT/mois — Formule Essentielle pour TPE (CA < 50M)",
-        "essentielle_pe": "150 001 – 200 000 FCFA HT/mois — Formule Essentielle pour Petite Entreprise (CA 50-200M)",
-        "essentielle_pme": "200 000 – 500 000 FCFA HT/mois — Formule Essentielle pour PME (CA 200M-1Md)",
-        "croissance_pe": "250 000 – 500 000 FCFA HT/mois — Formule Croissance pour Petite Entreprise",
-        "croissance_pme": "500 001 – 1 000 000 FCFA HT/mois — Formule Croissance pour PME (RECOMMANDÉ)",
-        "premium_pme": "1 000 000 – 1 500 000 FCFA HT/mois — Formule Premium (DFE)",
-        "secretariat": "180 000 FCFA HT/an — Secrétariat Juridique Annuel",
-        "diagnostic": "À partir de 100 000 FCFA HT — Diagnostic initial de gestion",
-        "formalisation": "150 000 – 500 000 FCFA HT — Assistance à la formalisation",
-        "etats_financiers": "À partir de 300 000 FCFA HT — États financiers annuels et liasse fiscale",
-        "business_plan": "À partir de 500 000 FCFA HT — Business plan et étude de rentabilité",
-        "financement": "À partir de 500 000 FCFA HT — Montage dossier de financement (+ success fee)",
-        "controle_fiscal": "100 000 – 150 000 FCFA HT/jour — Assistance contrôle fiscal ou social",
-        "formation": "150 000 – 300 000 FCFA HT/jour — Formation du personnel",
-        "consultation": "50 000 – 200 000 FCFA HT — Consultation ponctuelle"
+        "essentielle_tpe": "100 000 – 150 000 FCFA HT/mois : Formule Essentielle pour TPE (CA < 50M)",
+        "essentielle_pe": "150 001 – 200 000 FCFA HT/mois : Formule Essentielle pour Petite Entreprise (CA 50-200M)",
+        "essentielle_pme": "200 000 – 500 000 FCFA HT/mois : Formule Essentielle pour PME (CA 200M-1Md)",
+        "croissance_pe": "250 000 – 500 000 FCFA HT/mois : Formule Croissance pour Petite Entreprise",
+        "croissance_pme": "500 001 – 1 000 000 FCFA HT/mois : Formule Croissance pour PME (RECOMMANDÉ)",
+        "premium_pme": "1 000 000 – 1 500 000 FCFA HT/mois : Formule Premium (DFE)",
+        "secretariat": "180 000 FCFA HT/an : Secrétariat Juridique Annuel",
+        "diagnostic": "À partir de 100 000 FCFA HT : Diagnostic initial de gestion",
+        "formalisation": "150 000 – 500 000 FCFA HT : Assistance à la formalisation",
+        "etats_financiers": "À partir de 300 000 FCFA HT : États financiers annuels et liasse fiscale",
+        "business_plan": "À partir de 500 000 FCFA HT : Business plan et étude de rentabilité",
+        "financement": "À partir de 500 000 FCFA HT : Montage dossier de financement (+ success fee)",
+        "controle_fiscal": "100 000 – 150 000 FCFA HT/jour : Assistance contrôle fiscal ou social",
+        "formation": "150 000 – 300 000 FCFA HT/jour : Formation du personnel",
+        "consultation": "50 000 – 200 000 FCFA HT : Consultation ponctuelle"
       },
 
       processus: [
@@ -1629,7 +1629,7 @@
     };
 
     // -- ia-core.js --
-    //  IA DC-KNOWING — Moteur Core (appels OpenRouter + parsing actions)
+    //  IA DC-KNOWING : Moteur Core (appels OpenRouter + parsing actions)
 
     const DC_IA_CONFIG = {
       model: 'meta-llama/llama-3.1-8b-instruct', // recommandé par OpenRouter
@@ -1963,12 +1963,12 @@
       try {
         await iaCallOpenRouterStream(
           userMessage,
-          // onToken — appelé à chaque morceau de texte
+          // onToken : appelé à chaque morceau de texte
           (delta, accumulated) => {
             fullText = accumulated;
             if (onToken) onToken(delta, accumulated);
           },
-          // onDone — appelé quand le stream est terminé
+          // onDone : appelé quand le stream est terminé
           (accumulated, toolCalls) => {
             fullText = accumulated;
 
@@ -1982,7 +1982,7 @@
               const fallbackAction = detectFallbackAction(userMessage);
               if (fallbackAction) {
                 immediate.push(fallbackAction);
-                // Ne pas modifier cleanText — l'IA n'a pas écrit d'action donc rien à nettoyer
+                // Ne pas modifier cleanText : l'IA n'a pas écrit d'action donc rien à nettoyer
               }
             }
 
@@ -2087,7 +2087,7 @@
     };
 
     // -- ia-tools.js --
-    //  IA DC-KNOWING — Fonctions exposées à l'agent IA
+    //  IA DC-KNOWING : Fonctions exposées à l'agent IA
 
     // Liste blanche des destinations (générée côté serveur via route()).
     // Protège d'une réponse détournée par un message malveillant.
@@ -2330,7 +2330,7 @@
     window.iaRechercherInfos = DC_IA_Tools.rechercherInfos;
 
     // -- chatbot.js --
-    //  DC-KNOWING — Chatbot Agent IA
+    //  DC-KNOWING : Chatbot Agent IA
     // Connecté à ia-core.js (moteur IA) et ia-tools.js (actions)
 
     const CHATBOT_STORAGE_KEY = 'dc_knowing_chat_history';
@@ -2755,7 +2755,7 @@
                             card.querySelectorAll('input').forEach(inp => { inp.disabled = false; });
                             const first = card.querySelector('input');
                             if (first) first.focus();
-                            btn.textContent = 'Modifié — vérifiez puis Confirmez';
+                            btn.textContent = 'Modifié : vérifiez puis confirmez';
                           }
 
                           // Après 2 à 3 échanges : proposer un rappel (nom + numéro)

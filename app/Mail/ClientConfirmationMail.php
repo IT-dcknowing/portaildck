@@ -65,7 +65,7 @@ class ClientConfirmationMail extends Mailable
         $label = FormSubmission::TYPES[$this->type] ?? 'Votre demande';
 
         return new Envelope(
-            subject: "DC-KNOWING — {$label} : demande bien reçue",
+            subject: "{$label} : demande bien reçue (DC-KNOWING)",
             replyTo: [new Address(config('dck.reply_to'), 'DC-KNOWING')],
         );
     }

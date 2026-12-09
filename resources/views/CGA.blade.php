@@ -834,7 +834,7 @@
         <div class="trust-card">
           <div class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-laptop"></use></svg></div>
           <div class="trust-title">Outils Flow propriétaires</div>
-          <div class="trust-desc">Compta Flow, RH Flow, Sell Flow — des plateformes SaaS conçues pour les réalités des PME africaines.</div>
+          <div class="trust-desc">Compta Flow, RH Flow, Sell Flow : des plateformes SaaS conçues pour les réalités des PME africaines.</div>
         </div>
       </div>
     </section>
@@ -924,7 +924,7 @@
     const fields = [
       ['Entreprise', fd.get('entreprise')],
       ['Forme juridique', fd.get('statut')],
-      ['Capital', fd.get('capital') ? parseInt(fd.get('capital')).toLocaleString('fr-FR') + ' FCFA' : '—'],
+      ['Capital', fd.get('capital') ? parseInt(fd.get('capital')).toLocaleString('fr-FR') + ' FCFA' : 'Non renseigné'],
       ['RCCM', fd.get('rccm')],
       ['Dirigeant', fd.get('nom')],
       ['Email', fd.get('email')],
@@ -936,7 +936,7 @@
     document.getElementById('recapContent').innerHTML = fields.map(([k, v]) => `
       <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--dck-line);font-size:13px;">
         <span style="color:var(--dck-text-muted);">${k}</span>
-        <span style="font-weight:600;">${v || '—'}</span>
+        <span style="font-weight:600;">${v || 'Non renseigné'}</span>
       </div>
     `).join('');
   }

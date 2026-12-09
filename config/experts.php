@@ -29,7 +29,7 @@
 /*
  * ─── Auteur des articles du recueil ───────────────────────────────────────────
  * Il n'y a pas d'équipe de rédaction distincte : les articles sont signés
- * « Rédigé par le Pôle Conseil — DC-KNOWING CGA », sans validation nominative.
+ * « Rédigé par le Pôle Conseil, DC-KNOWING CGA », sans validation nominative.
  * L'auteur est le cabinet lui-même (`organisation` => true : balisage
  * Organization). Informations fournies par la direction du cabinet.
  */
@@ -46,7 +46,7 @@ return [
     ],
 
     'dc-knowing' => [
-        'nom'            => 'Pôle Conseil — DC-KNOWING CGA',
+        'nom'            => 'Pôle Conseil, DC-KNOWING CGA',
         'fonction'       => 'Cabinet de conseil en gestion, comptabilité, fiscalité, droit des affaires, RH et transformation digitale',
         'qualifications' => [
             'Société à responsabilité limitée au capital de 1 000 000 F CFA, immatriculée au RCCM sous le n° CI-ABJ-2018-B-31734',

@@ -28,7 +28,7 @@ class ContactController extends Controller
             data: $data,
             teamView: 'emails.team_notification',
             teamViewData: ['label' => FormSubmission::TYPES['contact'], 'sections' => ['Demande' => $rows]],
-            subject: 'Nouvelle demande de contact — ' . $data['nom'],
+            subject: 'Nouvelle demande de contact : ' . $data['nom'],
             clientEmail: $data['email'],
             clientName: $data['nom'],
             summary: FormSubmission::fields($data, ['entreprise' => 'Entreprise', 'service' => 'Service souhaité', 'besoin' => 'Votre message']),
