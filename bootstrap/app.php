@@ -17,5 +17,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Erreurs serveur visibles dans le journal du back-office (catégorie « technique »).
+        // Pour une erreur SQL, seule la requête sans ses valeurs est gardée (pas de donnée personnelle).
+        $exceptions->report(function (\Throwable $e) {
+            $message = $e instanceof \Illuminate\Database\QueryException
+                ? 'Erreur base de données ('.$e->getCode().') : '.$e->getSql()
+                : class_basename($e).' : '.$e->getMessage();
+            \App\Support\Journal::technique('erreur.serveur', 'erreur', mb_substr($message, 0, 500), [
+                'fichier' => basename($e->getFile()).':'.$e->getLine(),
+                'chemin' => request()?->path(),
+            ]);
+        });
     })->create();

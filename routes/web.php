@@ -25,6 +25,9 @@ use App\Models\Plan;
 use Illuminate\Support\Facades\Route;
 use Modules\LandingPage\Http\Controllers\LandingPageController;
 
+// ── Espace d'administration (/admin) : voir routes/admin.php ──────────
+Route::prefix('admin')->name('admin.')->group(base_path('routes/admin.php'));
+
 // ── Pages ──────────────────────────────────────────────────────────────
 Route::get('/', [LandingPageController::class, 'index'])->name('landingpage.index');
 // Ancienne copie de l'accueil, accessible en production avant la refonte : 301 vers l'équivalent exact.
