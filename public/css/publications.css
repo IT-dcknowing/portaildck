@@ -1,0 +1,16 @@
+/* Publications du back-office (articles et actualités en HTML) : complète
+   ressources.css sans modifier les pages existantes. */
+.dk-pub { overflow-wrap: break-word; }
+.dk-pub img, .dk-pub video, .dk-pub iframe { max-width: 100%; }
+.dk-pub img, .dk-pub video { height: auto; }
+.dk-pub iframe { border: 0; }
+.dk-pub figure { margin: 0 0 24px; }
+.dk-pub figcaption { font-size: var(--dck-fs-sm); color: var(--dck-text-muted); margin-top: 8px; }
+.dk-pub > :first-child { margin-top: 0; }
+/* Listes du HTML collé : puces et numéros visibles (le CSS complémentaire peut les changer). */
+.dk-pub.res-prose ul { list-style: disc; }
+.dk-pub.res-prose ol { list-style: decimal; }
+.actu-detail .pub-actu-titre { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.02; overflow-wrap: anywhere; }
+.pub-actu-date { font-weight: 700; margin: 0 0 18px; }
+.pub-actu-corps { max-width: 820px; margin: 8px 0 48px; }
+.pub-apercu { position: sticky; top: 0; z-index: 30; }

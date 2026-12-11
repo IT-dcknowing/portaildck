@@ -143,7 +143,10 @@ class Seo
             ])
             : collect();
 
-        return $pages->concat($actualites)->values();
+        // Actualités publiées depuis le back-office (après celles de config/actualites.php).
+        $publications = Route::has('actualites.show') ? Publications::entreesSeo('actualite') : collect();
+
+        return $pages->concat($actualites)->concat($publications)->values();
     }
 
     /** Ressources éditoriales (lot Ressources), si la classe existe. Même format. */
@@ -171,6 +174,11 @@ class Seo
                 'description' => null,
             ])
             : collect();
+
+        // Articles publiés depuis le back-office (les articles Markdown restent prioritaires).
+        if (Route::has('ressources.show')) {
+            $articles = $articles->concat(Publications::entreesSeo('article')->map(fn ($a) => array_diff_key($a, ['groupe' => true])));
+        }
 
         $index = Route::has('ressources.index') && $articles->isNotEmpty()
             ? collect([[

@@ -51,3 +51,5 @@ target/
 /public/build
 /public/storage
 /public/hot
+# Médias importés depuis le back-office (à sauvegarder, non versionnés)
+/public/medias
