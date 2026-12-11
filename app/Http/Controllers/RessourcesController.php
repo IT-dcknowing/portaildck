@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Publications;
 use App\Support\Ressources;
 use Illuminate\Support\Str;
 
@@ -14,7 +15,12 @@ class RessourcesController extends Controller
 {
     public function index()
     {
+        // Articles Markdown + articles publiés depuis le back-office (même tri : mise à jour la plus récente d'abord).
         $publies = Ressources::articlesPublies();
+        $publications = Publications::articlesPourListe();
+        if ($publications->isNotEmpty()) {
+            $publies = $publies->concat($publications)->sortByDesc(fn ($a) => $a['mis_a_jour'] . ' ' . $a['titre'])->values();
+        }
         $base = Ressources::base();
 
         return view('ressources.index', [
@@ -36,7 +42,13 @@ class RessourcesController extends Controller
     public function show(string $slug)
     {
         $a = Ressources::trouverArticle($slug);
-        abort_if(! $a, 404);
+        if (! $a) {
+            // Article publié depuis le back-office (les articles Markdown restent prioritaires).
+            $publication = in_array($slug, Ressources::articles()->pluck('slug')->all(), true) ? null : Publications::trouver('article', $slug);
+            abort_if(! $publication, 404);
+
+            return Publications::vue($publication);
+        }
 
         $nonPublie = ! $a['visible'];
 

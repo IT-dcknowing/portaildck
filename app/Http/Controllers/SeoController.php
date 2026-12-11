@@ -107,6 +107,10 @@ class SeoController extends Controller
                 $l[] = '- [' . Seo::titreActualite($a) . '](' . Seo::url(route('actualites.show', $a['slug'], false)) . '): '
                     . $a['accroche'] . $quand;
             }
+            // Actualités publiées depuis le back-office.
+            foreach ($pages->where('groupe', 'actualites')->filter(fn ($p) => ! Actualites::trouver(basename($p['loc']))) as $p) {
+                $l[] = $ligne($p);
+            }
         }
 
         $flow = config('seo.flow', []);

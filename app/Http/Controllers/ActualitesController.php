@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\InscriptionEvenement;
 use App\Services\FormSubmission;
 use App\Support\Actualites;
+use App\Support\Publications;
 use App\Support\Seo;
 use Illuminate\Http\Request;
 
@@ -12,8 +13,19 @@ class ActualitesController extends Controller
 {
     public function index()
     {
+        // Actualités de config/actualites.php + actualités publiées depuis le back-office,
+        // avec le tri habituel : événements à venir / en cours d'abord, puis du plus récent au plus ancien.
+        $actualites = Actualites::toutes();
+        $publications = Publications::actualitesPourListe();
+        if ($publications->isNotEmpty()) {
+            $actualites = $actualites->concat($publications)->sortBy([
+                fn ($a, $b) => (int) ($a['statut'] === 'termine') <=> (int) ($b['statut'] === 'termine'),
+                fn ($a, $b) => strcmp($b['date_tri'], $a['date_tri']),
+            ])->values();
+        }
+
         return view('actualites.index', [
-            'actualites' => Actualites::toutes(),
+            'actualites' => $actualites,
             'seo'        => Seo::page('actualites.index') + ['canonical' => Seo::url(route('actualites.index', [], false))],
         ]);
     }
@@ -21,7 +33,12 @@ class ActualitesController extends Controller
     public function show(string $slug)
     {
         $actualite = Actualites::trouver($slug);
-        abort_if(! $actualite, 404);
+        if (! $actualite) {
+            $publication = Publications::trouver('actualite', $slug);
+            abort_if(! $publication, 404);
+
+            return Publications::vue($publication);
+        }
 
         $estEvenement = ($actualite['type'] ?? null) === 'evenement';
 
