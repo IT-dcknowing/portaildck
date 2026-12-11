@@ -284,7 +284,10 @@ function handleOffreSubmit(e) {
     .then(r => r.json().catch(() => ({})))
     .then(res => {
         if (res.success) {
-            if (typeof window.dckTrack === 'function') window.dckTrack('request_quote', { offer_family: data.offre || 'catalogue' });
+            if (typeof window.dckTrack === 'function') {
+                window.dckTrack('request_quote', { offer_family: data.offre || 'catalogue' });
+                window.dckTrack('generate_lead', { form_name: 'devis', offer_family: data.offre || 'catalogue' });
+            }
             alert('Votre demande a bien été envoyée. Notre équipe vous contactera sous 24h.');
             form.reset();
             closeModal();

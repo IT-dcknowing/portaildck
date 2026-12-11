@@ -207,7 +207,10 @@
           ? res.message + ' Un e-mail de confirmation vous a été envoyé.'
           : (res.message || 'Inscription impossible pour le moment. Appelez-nous.');
         msg.classList.add(res.success ? 'is-ok' : 'is-error');
-        if (res.success) form.reset();
+        if (res.success) {
+          form.reset();
+          if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_name: 'inscription_evenement' });
+        }
       })
       .catch(function (err) {
         msg.textContent = (err && err.name === 'AbortError')

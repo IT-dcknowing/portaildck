@@ -2,6 +2,7 @@
 <html lang="fr-CI">
 <head>
   <meta charset="UTF-8">
+  @include('partials.gtm.head')
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   @include('partials.seo.head', ['seo' => $seo ?? []])
 
@@ -33,6 +34,7 @@
   <link rel="stylesheet" href="{{ asset('css/dk-pages.css') }}">
 </head>
 <body class="dk-page dk-inner">
+  @include('partials.gtm.body')
 
   @include('partials.icon-sprite')
 

@@ -150,7 +150,7 @@
     {{-- Mesure : ticket émis (aucune donnée personnelle). --}}
     <script>
       window.addEventListener('load', function () {
-        if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { type: 'cga', form_type: 'cga' });
+        if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_name: 'adhesion_cga', offer_id: 'cga' });
       });
     </script>
   @endpush

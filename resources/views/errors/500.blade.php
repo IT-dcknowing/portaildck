@@ -3,6 +3,7 @@
 <html lang="fr-CI">
 <head>
   <meta charset="UTF-8">
+  @include('partials.gtm.head')
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Erreur temporaire | DC-KNOWING</title>
   <meta name="robots" content="noindex,nofollow">
@@ -28,6 +29,7 @@
   </style>
 </head>
 <body>
+  @include('partials.gtm.body')
   <header class="err-top">
     <a href="{{ url('/') }}"><img src="{{ asset('images/logo-dc-knowing-noir.png') }}" alt="DC-KNOWING, The bespoke partner" width="600" height="196"></a>
   </header>

@@ -481,7 +481,7 @@ class AdhesionCgaTest extends TestCase
             ->assertSee('25/12/2026')
             ->assertSee('Bientôt disponible', false)
             ->assertSee(config('dck.cga.adresse'))
-            ->assertSee("dckTrack('generate_lead', { type: 'cga', form_type: 'cga' })", false);
+            ->assertSee("dckTrack('generate_lead', { form_name: 'adhesion_cga', offer_id: 'cga' })", false);
         $this->get($ticket->lien())->assertDontSee("dckTrack('generate_lead'", false);
         $this->get('/cga/ticket/' . $ticket->reference)->assertForbidden();
         $this->get($ticket->lienPdf())->assertOk()->assertHeader('Content-Type', 'application/pdf');

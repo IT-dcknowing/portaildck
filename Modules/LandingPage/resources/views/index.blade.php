@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  @include('partials.gtm.head')
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   @include('partials.seo.head', ['seo' => $seo ?? []])
 
@@ -19,6 +20,7 @@
 </head>
 
 <body class="dk-page">
+  @include('partials.gtm.body')
   <!-- Sprite d'icônes SVG local : aucun émoji ni dépendance externe. -->
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
@@ -1175,7 +1177,10 @@
             renderDevisList();
             closeModal();
             showNotification('Devis créé et envoyé par email avec succès !', 'success');
-            if (typeof window.dckTrack === 'function') window.dckTrack('request_quote', { offer_family: devis.categorie });
+            if (typeof window.dckTrack === 'function') {
+              window.dckTrack('request_quote', { offer_family: devis.categorie });
+              window.dckTrack('generate_lead', { form_name: 'devis', offer_family: devis.categorie });
+            }
 
             setTimeout(() => {
               document.getElementById('mes-devis')?.scrollIntoView({ behavior: 'smooth' });
@@ -1501,7 +1506,7 @@
         .then(r => r.json().catch(() => ({})))
         .then(res => {
           if (res.success) {
-            if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_type: 'contact' });
+            if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_name: 'contact' });
             showNotification('Votre demande a été envoyée ! Nous vous contactons sous 24h.', 'success');
             form.reset();
           } else {
@@ -2789,6 +2794,7 @@
                               });
                               if (!res.ok) throw new Error('callback ' + res.status);
                               try { sessionStorage.setItem(CHAT_CALLBACK_KEY, '1'); } catch { /* ignore */ }
+                              if (typeof window.dckTrack === 'function') window.dckTrack('generate_lead', { form_name: 'rappel_assistant' });
                               pushMessage('assistant', 'Merci ' + nom + ' ! Un expert vous rappellera au ' + tel + ' sous 24 h.', true);
                             } catch (e) {
                               err.textContent = 'Envoi impossible. Réessayez ou écrivez-nous sur WhatsApp.';

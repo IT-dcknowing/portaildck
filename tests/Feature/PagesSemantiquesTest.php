@@ -304,7 +304,7 @@ class PagesSemantiquesTest extends TestCase
     #[DataProvider('pages')]
     public function test_aucun_traceur_ni_bandeau_sans_identifiant(string $url): void
     {
-        config(['analytics.ga4_measurement_id' => '', 'analytics.meta_pixel_id' => '']);
+        config(['analytics.gtm_container_id' => '', 'analytics.ga4_measurement_id' => '', 'analytics.meta_pixel_id' => '']);
         $html = $this->get($url)->getContent();
 
         $this->assertStringNotContainsString('googletagmanager', $html);
@@ -317,7 +317,8 @@ class PagesSemantiquesTest extends TestCase
     #[DataProvider('pages')]
     public function test_avec_identifiants_bandeau_et_lien_mais_aucun_script_dans_le_html(string $url): void
     {
-        config(['analytics.ga4_measurement_id' => 'G-TEST1234', 'analytics.meta_pixel_id' => '123456789']);
+        // Sans conteneur GTM : chargement direct de GA4 / du pixel après consentement.
+        config(['analytics.gtm_container_id' => '', 'analytics.ga4_measurement_id' => 'G-TEST1234', 'analytics.meta_pixel_id' => '123456789']);
         $html = $this->get($url)->getContent();
 
         $this->assertStringContainsString('id="dck-consent"', $html);
@@ -348,13 +349,16 @@ class PagesSemantiquesTest extends TestCase
         $js = file_get_contents(public_path('js/analytics.js'));
 
         $this->assertStringContainsString('window.dckTrack = dckTrack', $js);
-        $this->assertStringContainsString("var ALLOWED = { form_type: 1, offer_family: 1, location: 1, solution: 1 }", $js);
-        foreach (['generate_lead', 'request_quote', 'click_demo', 'view_solution'] as $evt) {
+        preg_match('/var ALLOWED = \{(.*?)\};/s', $js, $m);
+        foreach (['nom', 'name', 'email', 'telephone', 'phone', 'entreprise', 'societe', 'message'] as $interdit) {
+            $this->assertDoesNotMatchRegularExpression('/\b'.$interdit.'\s*:/', $m[1]);
+        }
+        foreach (['generate_lead', 'request_quote', 'demo_request', 'view_solution'] as $evt) {
             $this->assertStringContainsString($evt, $js);
         }
         // Les appels des pages ne passent que le type de demande / la famille d'offre.
         $accueil = $this->get('/')->getContent();
-        $this->assertStringContainsString("dckTrack('generate_lead', { form_type: 'contact' })", $accueil);
+        $this->assertStringContainsString("dckTrack('generate_lead', { form_name: 'contact' })", $accueil);
         $this->assertStringContainsString("dckTrack('request_quote', { offer_family: devis.categorie })", $accueil);
     }
 
