@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // En-têtes de sécurité + X-Robots-Tag sur /api. Enregistré en global :
         // couvre tout le groupe web ET les pages d'erreur (404 hors route).
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        // Provenance marketing (utm_*, gclid, fbclid) mémorisée en session pour les demandes.
+        $middleware->web(append: [\App\Http\Middleware\CaptureProvenance::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // Erreurs serveur visibles dans le journal du back-office (catégorie « technique »).

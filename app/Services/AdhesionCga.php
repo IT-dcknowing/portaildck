@@ -187,6 +187,7 @@ class AdhesionCga
             clientEmail: $d->email,
             clientName: $d->signataire_nom ?: $d->raison_sociale,
             clientMail: new TicketCgaMail($ticket, 'emission'),
+            demande: self::optionsDemande($ticket),
         );
 
         AuditLog::noter($ticket, 'ticket_envoye', 'systeme', [
@@ -194,6 +195,44 @@ class AdhesionCga
         ]);
 
         return $result;
+    }
+
+    /**
+     * Dossier complet conservé dans le module « Demandes » du back-office au moment
+     * de l'émission du ticket : toutes les réponses, les pièces (nom, taille, stockage) et le ticket.
+     */
+    public static function optionsDemande(Ticket $ticket): array
+    {
+        $d = $ticket->adhesion;
+        $payload = collect($d->attributesToArray())
+            ->except(['id', 'ip', 'created_at', 'updated_at'])
+            ->all();
+        $payload['ticket'] = [
+            'reference' => $ticket->reference,
+            'total' => $ticket->total,
+            'emis_le' => optional($ticket->emis_at)->toDateTimeString(),
+            'date_limite' => optional($ticket->expire_at)->toDateTimeString(),
+        ];
+        $payload['pieces'] = $d->documents()->get()->mapWithKeys(fn (Document $doc) => [$doc->type => [
+            '_fichier' => true,
+            'libelle' => $doc->libelle(),
+            'nom' => $doc->nom_original,
+            'taille' => $doc->taille,
+            'type' => $doc->mime,
+            'stockage' => $doc->disk . ':' . $doc->chemin,
+        ]])->all();
+
+        return [
+            'payload' => $payload,
+            'offre' => ['cga', 'Adhésion CGA'],
+            'contact' => [
+                'nom' => $d->signataire_nom,
+                'entreprise' => $d->raison_sociale,
+                'email' => $d->email,
+                'telephone' => $d->telephone,
+            ],
+            'origine' => $d,
+        ];
     }
 
     /** PDF du ticket (dompdf). */
