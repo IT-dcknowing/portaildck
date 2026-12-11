@@ -171,6 +171,11 @@ class ChatController extends Controller
             Log::error('chat.callback: envoi email impossible', ['error' => $e->getMessage()]);
         }
 
+        // Conservée dans le back-office (module « Demandes ») ; n'échoue jamais.
+        app(\App\Services\EnregistreurDemandes::class)->enregistrer('rappel', $data, [
+            'offre' => ['rappel', 'Demande de rappel (assistant)'],
+        ]);
+
         return response()->json(['success' => true]);
     }
 

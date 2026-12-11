@@ -81,6 +81,7 @@ class ActualitesController extends Controller
             clientEmail: $data['email'],
             clientName: $data['nom'],
             summary: ['Événement' => $e['titre'], 'Créneau' => $creneau, 'Lieu' => $e['lieu'] . ', ' . $e['adresse']],
+            demande: ['complements' => ['evenement' => $slug, 'evenement_titre' => $e['titre'], 'creneau' => $creneau]],
         );
 
         return $this->jsonResult($result->received(), "Votre place est réservée pour le {$creneau}.");

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Mail\ClientConfirmationMail;
+use App\Support\Journal;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -44,6 +45,7 @@ class FormSubmission
      * @param  string|null    $clientName    Nom du client (formule d'appel)
      * @param  array          $summary       Récapitulatif [libellé => valeur] montré au client
      * @param  Mailable|null  $clientMail    E-mail client sur mesure (ex. ticket CGA avec PDF) à la place de l'accusé de réception
+     * @param  array|false    $demande       Options de conservation dans le module « Demandes » (voir EnregistreurDemandes), false pour ne rien conserver
      */
     public function handle(
         string $type,
@@ -55,18 +57,26 @@ class FormSubmission
         ?string $clientEmail = null,
         ?string $clientName = null,
         array $summary = [],
-        ?Mailable $clientMail = null
+        ?Mailable $clientMail = null,
+        array|false $demande = []
     ): FormSubmissionResult {
         $result = new FormSubmissionResult();
 
         // 1. Base de données
+        $origine = null;
         if ($persist) {
             try {
-                $persist();
+                $origine = $persist();
                 $result->persisted = true;
             } catch (Throwable $e) {
                 Log::error("[Formulaire {$type}] Enregistrement impossible : " . $e->getMessage(), ['data' => $data]);
+                Journal::technique('formulaire.enregistrement', 'erreur', EnregistreurDemandes::messageSansDonnees($e), ['formulaire' => $type]);
             }
+        }
+
+        // 1 bis. Conservation intégrale de la soumission (back-office, module « Demandes ») : n'échoue jamais.
+        if ($demande !== false) {
+            $result->demande = app(EnregistreurDemandes::class)->enregistrer($type, $data, $demande + ['origine' => $origine]);
         }
 
         // 2. Équipe DC-KNOWING
@@ -82,6 +92,7 @@ class FormSubmission
             Log::info("[Formulaire {$type}] Notification équipe envoyée.", ['to' => $recipients]);
         } catch (Throwable $e) {
             Log::error("[Formulaire {$type}] Notification équipe impossible : " . $e->getMessage(), ['data' => $data]);
+            Journal::technique('formulaire.notification', 'erreur', EnregistreurDemandes::messageSansDonnees($e), ['formulaire' => $type]);
         }
 
         // 3. Confirmation au client
