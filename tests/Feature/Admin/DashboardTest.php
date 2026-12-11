@@ -3,14 +3,12 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\Demande;
+use App\Models\Publication;
 use App\Models\User;
 use App\Support\Actualites;
 use App\Support\Journal;
 use App\Support\Ressources;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /** Tableau de bord : chiffres réels, dernières demandes et opérations, accès rapides. */
@@ -34,9 +32,8 @@ class DashboardTest extends TestCase
         ], $attrs));
     }
 
-    public function test_chiffres_reels_sans_table_publications(): void
+    public function test_chiffres_reels_sans_publication_en_base(): void
     {
-        $this->assertFalse(Schema::hasTable('publications'));
         $this->demande();
         $this->demande(['lu_le' => now()]);
         $ancienne = $this->demande(['nom' => 'Ancienne']);
@@ -60,23 +57,16 @@ class DashboardTest extends TestCase
             ->assertSee('Article : publication')->assertSee('Article test')
             ->assertDontSee('Ne doit pas apparaître dans les opérations')
             ->assertSee('Consulter les demandes')->assertSee('Journal des activités')
-            ->assertDontSee('Nouvel article');
+            ->assertSee('Nouvel article')->assertSee('Nouvelle actualité');
     }
 
-    public function test_publications_comptees_si_la_table_existe(): void
+    public function test_publications_publiees_comptees(): void
     {
-        Schema::create('publications', function (Blueprint $t) {
-            $t->id();
-            $t->string('type');
-            $t->string('statut');
-            $t->timestamp('publie_le')->nullable();
-        });
-        DB::table('publications')->insert([
-            ['type' => 'article', 'statut' => 'publie', 'publie_le' => now()->subDay()],
-            ['type' => 'article', 'statut' => 'publie', 'publie_le' => now()->addDay()], // programmé
-            ['type' => 'article', 'statut' => 'brouillon', 'publie_le' => null],
-            ['type' => 'actualite', 'statut' => 'publie', 'publie_le' => now()->subHour()],
-        ]);
+        $base = ['html' => '<p>Texte</p>'];
+        Publication::create($base + ['type' => 'article', 'titre' => 'Publié', 'slug' => 'pub-a', 'statut' => 'publie', 'publie_le' => now()->subDay()]);
+        Publication::create($base + ['type' => 'article', 'titre' => 'Programmé', 'slug' => 'pub-b', 'statut' => 'publie', 'publie_le' => now()->addDay()]);
+        Publication::create($base + ['type' => 'article', 'titre' => 'Brouillon', 'slug' => 'pub-c', 'statut' => 'brouillon', 'publie_le' => null]);
+        Publication::create($base + ['type' => 'actualite', 'titre' => 'Actu', 'slug' => 'pub-d', 'statut' => 'publie', 'publie_le' => now()->subHour()]);
 
         $this->actingAs($this->admin());
         $kpi = $this->get('/admin')->assertOk()->viewData('kpi');

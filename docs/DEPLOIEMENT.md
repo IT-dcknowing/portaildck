@@ -85,6 +85,24 @@ php artisan optimize
 
 Toute modification du `.env` demande de relancer `php artisan optimize` (la configuration est mise en cache).
 
+## 4 bis. Mise en service du back-office (/admin), une seule fois
+
+```bash
+php artisan migrate --force                        # tables du back-office (demandes, journal, publications, médias)
+php artisan admin:creer prenom.nom@dc-knowing.com --nom="Prénom Nom"   # un compte par administrateur
+php artisan demandes:importer-anciennes --simulation   # voir ce qui serait repris
+php artisan demandes:importer-anciennes                # reprendre les anciennes demandes (sans doublon)
+mkdir -p public/medias && chmod 775 public/medias  # images importées depuis l'administration
+```
+
+- Il n'y a aucune inscription publique : seuls les comptes créés par `admin:creer` accèdent à `/admin`.
+  `php artisan admin:creer adresse@… --retirer` retire un accès.
+- Le dossier `public/medias/` (images importées) n'est pas dans Git : il doit être inclus dans les
+  sauvegardes LWS, avec la base de données.
+- Google Tag Manager (`GTM-KR238HPC`) est actif par défaut ; `GTM_CONTAINER_ID=` dans le `.env` le coupe.
+  Réglages côté GTM : `docs/admin/google-tag-manager.md`.
+- Notices : `docs/admin/demandes-et-journal.md`, `docs/admin/articles-actualites-medias.md`.
+
 ## 5. Vérifications après la mise en ligne
 
 1. Ouvrir l'accueil, `/nos-offres`, `/cga`, `/formation`, `/creation`, `/actualites`, `/ressources` : chaque page répond 200.
@@ -93,9 +111,11 @@ Toute modification du `.env` demande de relancer `php artisan optimize` (la conf
 4. `https://…/robots.txt`, `/sitemap_index.xml` et `/llms.txt` répondent 200.
 5. `php artisan ressources:registre` : aucune alerte sur les articles publiés.
 6. Une fois le site en ligne et la clé `INDEXNOW_KEY` renseignée : `php artisan seo:indexnow`.
+7. `/admin` redirige vers la page de connexion ; après connexion, le tableau de bord affiche les chiffres.
+8. Aperçu Google Tag Manager (Tag Assistant) sur l'accueil : la balise est détectée.
 
 ## 6. Documents utiles
 
 - `README.md` : pages, formulaires, design system, tests.
 - `resources/content/ressources/README.md` : publier un article ; `docs/seo/` : procédures SEO et points à valider.
-- `php artisan test` (avec un `.env` de développement) : 166 tests.
+- `php artisan test` (avec un `.env` de développement) : 249 tests.
