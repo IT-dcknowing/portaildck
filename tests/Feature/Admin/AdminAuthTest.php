@@ -84,10 +84,18 @@ class AdminAuthTest extends TestCase
     public function test_commande_creation_admin(): void
     {
         $this->artisan('admin:creer', ['email' => 'nouvel.admin@example.test', '--nom' => 'Nouvel Admin'])
-            ->expectsQuestion('Mot de passe (12 caractères minimum, laisser vide pour en générer un)', 'un-mot-de-passe-long')
+            ->expectsQuestion('Mot de passe (8 caractères minimum, 12 conseillés ; laisser vide pour en générer un)', 'un-mot-de-passe-long')
             ->assertSuccessful();
         $u = User::where('email', 'nouvel.admin@example.test')->first();
         $this->assertSame('admin', $u->role);
         $this->assertNotSame('un-mot-de-passe-long', $u->getAuthPassword());
+    }
+
+    public function test_commande_refuse_un_mot_de_passe_trop_court(): void
+    {
+        $this->artisan('admin:creer', ['email' => 'court@example.test'])
+            ->expectsQuestion('Mot de passe (8 caractères minimum, 12 conseillés ; laisser vide pour en générer un)', 'Abc123')
+            ->assertFailed();
+        $this->assertNull(User::where('email', 'court@example.test')->first());
     }
 }

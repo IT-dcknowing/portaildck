@@ -89,13 +89,15 @@ Toute modification du `.env` demande de relancer `php artisan optimize` (la conf
 
 ```bash
 php artisan migrate --force                        # tables du back-office (demandes, journal, publications, médias)
-php artisan admin:creer prenom.nom@dc-knowing.com --nom="Prénom Nom"   # un compte par administrateur
+php artisan admin:creer it.dcknowing@gmail.com --nom="IT DC-KNOWING"  # compte administrateur définitif (saisir le mot de passe convenu)
 php artisan demandes:importer-anciennes --simulation   # voir ce qui serait repris
 php artisan demandes:importer-anciennes                # reprendre les anciennes demandes (sans doublon)
 mkdir -p public/medias && chmod 775 public/medias  # images importées depuis l'administration
 ```
 
 - Il n'y a aucune inscription publique : seuls les comptes créés par `admin:creer` accèdent à `/admin`.
+  Le mot de passe se saisit au clavier (il n'est jamais écrit dans le code ni dans Git). Relancer la
+  même commande sur une adresse existante change son mot de passe.
   `php artisan admin:creer adresse@… --retirer` retire un accès.
 - Le dossier `public/medias/` (images importées) n'est pas dans Git : il doit être inclus dans les
   sauvegardes LWS, avec la base de données.

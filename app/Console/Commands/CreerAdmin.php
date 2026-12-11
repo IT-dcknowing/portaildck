@@ -44,16 +44,19 @@ class CreerAdmin extends Command
             return self::SUCCESS;
         }
 
-        $motDePasse = (string) $this->secret('Mot de passe (12 caractères minimum, laisser vide pour en générer un)');
+        $motDePasse = (string) $this->secret('Mot de passe (8 caractères minimum, 12 conseillés ; laisser vide pour en générer un)');
         $genere = false;
         if ($motDePasse === '') {
             $motDePasse = Str::password(16, symbols: false);
             $genere = true;
         }
-        if (mb_strlen($motDePasse) < 12) {
-            $this->error('Le mot de passe doit contenir au moins 12 caractères.');
+        if (mb_strlen($motDePasse) < 8) {
+            $this->error('Le mot de passe doit contenir au moins 8 caractères.');
 
             return self::FAILURE;
+        }
+        if (mb_strlen($motDePasse) < 12) {
+            $this->warn('Mot de passe court : 12 caractères ou plus sont conseillés pour un accès administrateur.');
         }
 
         $nom = trim((string) ($this->option('nom') ?: ($user->name ?? Str::before($email, '@'))));
