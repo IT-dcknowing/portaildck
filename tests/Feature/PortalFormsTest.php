@@ -74,10 +74,19 @@ class PortalFormsTest extends TestCase
             'formejuridique' => 'sarl', 'denomination' => 'ACME SARL', 'capital' => '1000000', 'nombre_associes' => '2',
             'objet_social' => 'Commerce général', 'nom' => 'Awa Koné', 'siege_social' => 'Cocody', 'ville' => 'Abidjan',
             'duree' => '99', 'email' => self::CLIENT, 'telephone' => '0700000000', 'certification' => '1',
-        ])->assertRedirect('/creation')->assertSessionHas('success');
+        ])->assertRedirect('/creation/confirmation');
 
         $this->assertDatabaseHas('entreprises', ['denomination_sociale' => 'ACME SARL', 'email' => self::CLIENT]);
-        $this->assertTeamAndClientNotified('Nouvelle demande de création : ACME SARL', 'Commerce général');
+        // Équipe + accusé de réception, puis le dossier de création : e-mail « pièces et paiement »
+        // au client et notification de la nouvelle demande (équipe, faute de conseiller attribué).
+        $messages = $this->sentMessages();
+        $this->assertCount(4, $messages);
+        $this->assertStringContainsString('Nouvelle demande de création : ACME SARL', $messages[0]->getSubject());
+        $this->assertSame([self::CLIENT], $this->addresses($messages[0]->getReplyTo()));
+        $this->assertStringContainsString('demande bien reçue', $messages[1]->getSubject());
+        $this->assertSame([self::CLIENT], $this->addresses($messages[2]->getTo()));
+        $this->assertStringContainsString('pièces et paiement', $messages[2]->getSubject());
+        $this->assertSame(['equipe@dc-knowing.test', 'direction@dc-knowing.test'], $this->addresses($messages[3]->getTo()));
     }
 
     // ── Modification ──────────────────────────────────────────────────────
