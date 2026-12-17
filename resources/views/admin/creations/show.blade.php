@@ -293,7 +293,7 @@
         @else
           <dl class="a-dl">
             @foreach($dossier->infos as $cle => $valeur)
-              <dt>{{ \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) $cle)) }}</dt><dd>@include('admin.creations._valeur', ['valeur' => $valeur])</dd>
+              <dt>{{ $libellesFormulaire[$cle] ?? \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) $cle)) }}</dt><dd>@include('admin.creations._valeur', ['valeur' => $valeur])</dd>
             @endforeach
           </dl>
         @endif
@@ -304,9 +304,10 @@
         @if(empty($dossier->formulaire))
           <p class="a-muted">Aucune réponse enregistrée.</p>
         @else
+          @php($libellesFormulaire = (array) config('demandes.libelles_par_type.'.($dossier->source === 'devis' ? 'devis' : 'creation'), []) + (array) config('demandes.libelles', []) + ['ville' => 'Ville', 'email' => 'E-mail', 'telephone' => 'Téléphone'])
           <dl class="a-dl">
             @foreach($dossier->formulaire as $cle => $valeur)
-              <dt>{{ \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) $cle)) }}</dt><dd>@include('admin.creations._valeur', ['valeur' => $valeur])</dd>
+              <dt>{{ $libellesFormulaire[$cle] ?? \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) $cle)) }}</dt><dd>@include('admin.creations._valeur', ['valeur' => $valeur])</dd>
             @endforeach
           </dl>
         @endif
