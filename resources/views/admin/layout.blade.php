@@ -19,10 +19,12 @@
   $aMenu = [
     ['admin.dashboard', 'Tableau de bord', 'admin.dashboard'],
     ['admin.demandes.index', 'Demandes', 'admin.demandes.*'],
+    ['admin.creations.index', "Création d'entreprise", 'admin.creations.*'],
     ['admin.articles.index', 'Articles', 'admin.articles.*'],
     ['admin.actualites.index', 'Actualités', 'admin.actualites.*'],
     ['admin.medias.index', 'Médias', 'admin.medias.*'],
     ['admin.journal.index', 'Journal', 'admin.journal.*'],
+    ['admin.profil', 'Mon profil', 'admin.profil*'],
   ];
 @endphp
 <div class="a-shell">

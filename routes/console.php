@@ -40,3 +40,10 @@ Schedule::command('cga:relancer-tickets')
     ->timezone('Africa/Abidjan')
     ->withoutOverlapping()
     ->onOneServer();
+
+// Création d'entreprise : relances J+2 et J+5, alerte au conseiller à J+7, casier judiciaire à J+60.
+Schedule::command('creation:relancer')
+    ->dailyAt('08:41')
+    ->timezone('Africa/Abidjan')
+    ->withoutOverlapping()
+    ->onOneServer();

@@ -10,6 +10,11 @@
     <a class="a-kpi" href="{{ route('admin.demandes.index') }}"><b>{{ number_format($kpi['demandes'], 0, ',', ' ') }}</b><span>Demandes reçues au total</span></a>
     <a class="a-kpi" href="{{ route('admin.demandes.index', ['du' => now()->timezone(\App\Models\Demande::TZ)->subDays(6)->format('Y-m-d')]) }}"><b>{{ number_format($kpi['recentes'], 0, ',', ' ') }}</b><span>Demandes des 7 derniers jours</span></a>
     <a class="a-kpi" href="{{ route('admin.demandes.index', ['etat' => 'non_lu']) }}"><b>{{ number_format($kpi['non_lues'], 0, ',', ' ') }}</b><span>Demandes non lues</span></a>
+    @if($creations)
+      <a class="a-kpi" href="{{ route('admin.creations.index', ['attente' => 'en_cours']) }}"><b>{{ $creations['en_cours'] }}</b><span>Dossiers de création en cours</span></a>
+      <a class="a-kpi" href="{{ route('admin.creations.index', ['statut' => 'paiement_en_verification']) }}"><b>{{ $creations['paiement'] }}</b><span>Paiements à vérifier (création)</span></a>
+      <a class="a-kpi" href="{{ route('admin.creations.index', ['attente' => 'pieces']) }}"><b>{{ $creations['pieces'] }}</b><span>Dossiers avec pièces reçues à vérifier</span></a>
+    @endif
     <div class="a-kpi"><b>{{ $kpi['articles'] }}</b><span>Articles publiés
       @if($kpi['articles_fichiers'])<br><small class="a-muted">dont {{ $kpi['articles_fichiers'] }} du centre de ressources (fichiers)</small>@endif</span></div>
     <div class="a-kpi"><b>{{ $kpi['actualites'] }}</b><span>Actualités publiées

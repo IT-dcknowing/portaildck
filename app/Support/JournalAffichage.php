@@ -26,6 +26,20 @@ class JournalAffichage
         'formulaire.enregistrement' => "Échec d'enregistrement d'un formulaire",
         'formulaire.notification' => "Échec d'envoi de la notification à l'équipe",
         'erreur.serveur' => 'Erreur serveur',
+        'creation.statut' => 'Création : changement de statut',
+        'creation.conseiller' => 'Création : conseiller attribué',
+        'creation.devis' => 'Création : devis enregistré',
+        'creation.devis_publie' => 'Création : devis publié',
+        'creation.piece' => 'Création : pièce traitée',
+        'creation.piece_fichier' => 'Création : fichier ajouté à une pièce',
+        'creation.fichier_consulte' => 'Création : pièce consultée',
+        'creation.preuve_consultee' => 'Création : preuve de paiement consultée',
+        'creation.paiement_valide' => 'Création : paiement validé',
+        'creation.paiement_refuse' => 'Création : paiement refusé',
+        'creation.document' => 'Création : document final déposé',
+        'creation.refus' => 'Création : opération refusée',
+        'creation.relances' => 'Création : relances automatiques',
+        'profil.modification' => 'Profil du conseiller modifié',
     ];
 
     private const MOTS = [

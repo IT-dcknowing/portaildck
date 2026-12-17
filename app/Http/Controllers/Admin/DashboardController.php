@@ -24,6 +24,7 @@ class DashboardController extends Controller
 
         $accesRapides = array_values(array_filter([
             ['admin.demandes.index', 'Consulter les demandes'],
+            ['admin.creations.index', 'Dossiers de création'],
             ['admin.articles.create', 'Nouvel article'],
             ['admin.actualites.create', 'Nouvelle actualité'],
             ['admin.medias.index', 'Bibliothèque de médias'],
@@ -42,10 +43,28 @@ class DashboardController extends Controller
                 'actualites_base' => $actualitesBase,
                 'actualites_fichiers' => $actualitesFichiers,
             ],
+            'creations' => $this->creations(),
             'dernieresDemandes' => Demande::latest('created_at')->latest('id')->limit(8)->get(),
             'dernieresOperations' => JournalActivite::where('categorie', 'admin')->orderByDesc('created_at')->orderByDesc('id')->limit(8)->get(),
             'accesRapides' => $accesRapides,
         ]);
+    }
+
+    /** Dossiers de création : en cours, paiement à vérifier, pièces reçues à vérifier (null si le module est absent). */
+    private function creations(): ?array
+    {
+        if (! Route::has('admin.creations.index') || ! $this->compterSansErreur(fn () => Schema::hasTable('dossiers_creation'))) {
+            return null;
+        }
+        $termines = ['cloture', 'annule'];
+
+        return [
+            'en_cours' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->whereNotIn('statut', $termines)->count()),
+            'paiement' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->where('statut', 'paiement_en_verification')->count()),
+            'pieces' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->whereNotIn('statut', $termines)
+                ->whereExists(fn ($q) => $q->select(DB::raw(1))->from('dossier_pieces')->whereColumn('dossier_pieces.dossier_id', 'dossiers_creation.id')->where('dossier_pieces.statut', 'recue'))
+                ->count()),
+        ];
     }
 
     /** Publications du back-office en ligne (table « publications », module Articles et Actualités). */
