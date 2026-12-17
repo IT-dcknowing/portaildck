@@ -75,7 +75,7 @@
             <form method="POST" action="{{ route('storeSociete') }}" id="creationForm" data-dck-form data-dck-lead="creation">
                 @csrf
 
-                <div x-data="{ step: 1 }" id="creationSteps" class="bg-white border border-[#E0E0E0] rounded-none shadow-sm p-8">
+                <div x-data="{ step: 1, forme: '' }" id="creationSteps" class="bg-white border border-[#E0E0E0] rounded-none shadow-sm p-8">
                     
                     <!-- Étape 1 -->
                     <div x-show="step === 1" x-transition data-step="1">
@@ -92,27 +92,27 @@
                         <div class="space-y-6">
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2">Forme juridique *</label>
-                                <select name="formejuridique" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
+                                <select name="formejuridique" x-model="forme" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" required>
                                     <option value="">Sélectionner</option>
-                                    <option value="sasu">SASU</option>
-                                    <option value="sas">SAS</option>
-                                    <option value="sarl">SARL</option>
-                                    <option value="sa">SA</option>
-                                    <option value="autre">Autre</option>
+                                    @foreach(config('creation.formes', []) as $cle => $libelle)
+                                        <option value="{{ $cle }}">{{ $libelle }}</option>
+                                    @endforeach
                                 </select>
+                                <p class="text-xs text-neutral-600 mt-2">Après l'envoi, vous voyez aussitôt la liste des pièces à fournir pour cette forme et les moyens de paiement.</p>
                             </div>
                             <div>
-                                <label class="block text-neutral-600 text-sm font-medium mb-2">Dénomination sociale *</label>
+                                <label class="block text-neutral-600 text-sm font-medium mb-2"><span x-text="forme === 'ei' ? 'Nom commercial' : 'Dénomination sociale'">Dénomination sociale</span> *</label>
                                 <input name="denomination" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Ex: MON ENTREPRISE SARL" required>
                             </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" x-show="forme !== 'ei'">
                                 <div>
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Capital social (FCFA) *</label>
-                                    <input name="capital" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="1 000 000" required>
+                                    <input name="capital" type="number" min="0" :required="forme !== 'ei'" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="1 000 000">
                                 </div>
                                 <div>
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Associés *</label>
-                                    <input name="nombre_associes" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nombre" required>
+                                    <input name="nombre_associes" type="number" min="1" :max="['sarlu', 'sasu'].includes(forme) ? 1 : 500" :required="forme !== 'ei'" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nombre">
+                                    <p class="text-xs text-neutral-600 mt-1" x-show="['sarlu', 'sasu'].includes(forme)">Associé unique : indiquez 1.</p>
                                 </div>
                             </div>
                             <div>
@@ -147,7 +147,7 @@
                                 <input name="nom" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Nom et prénoms" required>
                             </div>
                             <div>
-                                <label class="block text-neutral-600 text-sm font-medium mb-2">Siège social *</label>
+                                <label class="block text-neutral-600 text-sm font-medium mb-2"><span x-text="forme === 'ei' ? 'Adresse du local' : 'Siège social'">Siège social</span> *</label>
                                 <input name="siege_social" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Adresse complète" required>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -155,9 +155,9 @@
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Ville *</label>
                                     <input name="ville" type="text" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Abidjan" required>
                                 </div>
-                                <div>
+                                <div x-show="forme !== 'ei'">
                                     <label class="block text-neutral-600 text-sm font-medium mb-2">Durée (Années) *</label>
-                                    <input name="duree" type="number" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Généralement 99" required>
+                                    <input name="duree" type="number" min="1" max="99" :required="forme !== 'ei'" class="w-full px-4 py-3 rounded-none bg-white border border-[#E0E0E0] text-black focus:border-black outline-none" placeholder="Généralement 99">
                                 </div>
                             </div>
                             <div class="flex space-x-4 pt-4">

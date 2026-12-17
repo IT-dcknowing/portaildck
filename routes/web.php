@@ -15,6 +15,7 @@ use App\Http\Controllers\CGAController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CreationController;
+use App\Http\Controllers\CreationSuiviController;
 use App\Http\Controllers\FormationController;
 use App\Http\Controllers\ModificationController;
 use App\Http\Controllers\QuoteController;
@@ -48,6 +49,24 @@ Route::middleware('signed')->group(function () {
 });
 Route::get('/formation', fn () => view('formation'))->name('services.formation');
 Route::get('/creation', [CreationController::class, 'index'])->name('services.creation');
+// Parcours création : confirmation (session, juste après l'envoi) et espace « Suivi de mon dossier »
+// (référence en ?ref=, code à 6 chiffres reçu par e-mail ; noindex, sans script tiers).
+Route::get('/creation/confirmation', [CreationController::class, 'confirmation'])->name('creation.confirmation');
+Route::get('/creation/suivi', [CreationSuiviController::class, 'index'])->name('creation.suivi');
+Route::get('/creation/suivi/documents/{document}', [CreationSuiviController::class, 'document'])->whereNumber('document')->name('creation.suivi.document');
+Route::post('/creation/suivi/connexion', [CreationSuiviController::class, 'connexion'])->middleware('throttle:10,1,creation-connexion')->name('creation.suivi.connexion');
+Route::post('/creation/suivi/code', [CreationSuiviController::class, 'code'])->middleware('throttle:5,10,creation-code')->name('creation.suivi.code');
+Route::post('/creation/suivi/deconnexion', [CreationSuiviController::class, 'deconnexion'])->name('creation.suivi.deconnexion');
+// Compteurs séparés (préfixe) : les actions de l'espace ne bloquent pas les autres formulaires.
+Route::middleware('throttle:30,1,creation-actions')->group(function () {
+    Route::post('/creation/suivi/infos', [CreationSuiviController::class, 'infos'])->name('creation.suivi.infos');
+    Route::post('/creation/suivi/devis/accepter', [CreationSuiviController::class, 'accepterDevis'])->name('creation.suivi.devis');
+    Route::post('/creation/suivi/paiement/cabinet', [CreationSuiviController::class, 'paiementCabinet'])->name('creation.suivi.paiement.cabinet');
+});
+Route::middleware('throttle:15,1,creation-depots')->group(function () {
+    Route::post('/creation/suivi/paiement/preuve', [CreationSuiviController::class, 'paiementPreuve'])->name('creation.suivi.paiement.preuve');
+    Route::post('/creation/suivi/pieces/{piece}', [CreationSuiviController::class, 'deposerPiece'])->whereNumber('piece')->name('creation.suivi.piece');
+});
 Route::get('/modification', [ModificationController::class, 'index'])->name('services.modification');
 Route::get('/radiation', [RadiationController::class, 'index'])->name('services.radiation');
 // Ancienne page « Services juridiques » : doublon des formulaires de création, modification et radiation.
