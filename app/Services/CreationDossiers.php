@@ -209,8 +209,9 @@ class CreationDossiers
     public function envoyerClient(DossierCreation $dossier, string $evenement, array $donnees = []): void
     {
         try {
-            Mail::to($dossier->client_email, $dossier->client_nom)->send(new DossierCreationMail($dossier->fresh(['pieces', 'conseiller']), $evenement, $donnees));
-            $this->evenement($dossier, 'message', 'systeme', null, 'E-mail envoyé au client : '.$evenement);
+            $mail = new DossierCreationMail($dossier->fresh(['pieces', 'conseiller']), $evenement, $donnees);
+            Mail::to($dossier->client_email, $dossier->client_nom)->send($mail);
+            $this->evenement($dossier, 'message', 'systeme', null, 'E-mail envoyé au client : « '.$mail->contenu()[1].' »', ['evenement' => $evenement]);
         } catch (Throwable $e) {
             Journal::technique('creation.mail_client', 'erreur', 'Envoi impossible ('.$evenement.') pour '.$dossier->reference.' : '.class_basename($e));
         }
