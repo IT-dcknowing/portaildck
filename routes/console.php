@@ -48,7 +48,7 @@ Schedule::command('creation:envoyer-confirmations')
     ->withoutOverlapping(10)
     ->onOneServer();
 
-// Réponses des prospects : relève IMAP (sans effet tant que DCK_INBOUND_IMAP_HOST est vide).
+// Réponses des prospects : relève IMAP (sans effet tant que DCK_INBOUND_IMAP_PASSWORD est vide).
 Schedule::command('creation:relever-reponses')
     ->everyFiveMinutes()
     ->withoutOverlapping(15)

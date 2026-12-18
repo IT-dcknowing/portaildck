@@ -88,7 +88,7 @@ class CreationDossiers
     /** Adresse où le prospect répond (Reply-To), affichée en clair dans l'e-mail. */
     public static function adresseReception(): string
     {
-        return (string) (config('creation.confirmation.reply_to') ?: config('dck.reply_to', 'infos@dc-knowing.com'));
+        return (string) (config('creation.confirmation.reply_to') ?: config('dck.contact_email', 'infos@dc-knowing.com'));
     }
 
     // ── 1. Ouverture silencieuse du dossier ──────────────────────────

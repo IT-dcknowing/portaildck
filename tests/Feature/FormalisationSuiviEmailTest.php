@@ -333,7 +333,7 @@ class FormalisationSuiviEmailTest extends TestCase
         $this->webhook($donnees, [])->assertStatus(401);
         $this->webhook($donnees, ['X-Webhook-Secret' => 'mauvais'])->assertStatus(401);
         $this->webhook(['subject' => 'Sans expéditeur'])->assertStatus(422);
-        $this->postJson('/webhooks/email-entrant?secret='.self::SECRET, $donnees)->assertOk()->assertJson(['statut' => 'non_rattache']);
+        $this->postJson('/webhooks/email-entrant?secret='.self::SECRET, $donnees)->assertOk()->assertJson(['statut' => 'ignore', 'raison' => 'hors_sujet']);
 
         config(['creation.reception.webhook_secret' => '']);
         $this->webhook($donnees)->assertNotFound();
@@ -404,7 +404,7 @@ class FormalisationSuiviEmailTest extends TestCase
     public function test_email_non_rattache_conserve_et_cabinet_prevenu(): void
     {
         $this->webhook([
-            'from' => 'inconnu@exemple.ci', 'subject' => 'Question', 'text' => 'Bonjour, je voudrais créer une entreprise.',
+            'from' => 'inconnu@exemple.ci', 'subject' => 'Question', 'text' => 'Bonjour, je voudrais des informations sur la formalisation de mon entreprise.',
             'message_id' => 'inconnu-1@exemple.ci',
             'attachments' => [['filename' => 'plan.png', 'content_type' => 'image/png', 'content' => base64_encode(str_repeat('x', 20000))]],
         ])->assertOk()->assertJson(['statut' => 'non_rattache', 'raison' => 'inconnu']);
@@ -485,29 +485,81 @@ class FormalisationSuiviEmailTest extends TestCase
         $boite = new BoiteSimulee([
             [EmailEntrant::depuisTableau(['from' => self::PROSPECT, 'subject' => 'RE: votre demande', 'text' => 'Mes pièces', 'message_id' => '<imap-1@x>', 'in_reply_to' => "<{$id}>",
                 'attachments' => [['filename' => 'casier.pdf', 'content' => $this->pdf()]]]), 'm1'],
-            [null, 'm2'], // message illisible : laissé lu dans la boîte
+            [null, 'm2'], // illisible : laissé dans la boîte
+            // Courrier ordinaire de la boîte partagée (infos@) : ni enregistré, ni rangé.
+            [EmailEntrant::depuisTableau(['from' => 'fournisseur@exemple.ci', 'subject' => 'Facture de décembre', 'text' => 'Bonjour, ci-joint notre facture.', 'message_id' => '<facture@x>']), 'm3'],
         ]);
         $this->app->instance(BoiteReception::class, $boite);
 
-        config(['creation.reception.imap.host' => '']);
-        $this->artisan('creation:relever-reponses')->expectsOutputToContain('désactivée')->assertSuccessful();
-        $this->assertSame([], $boite->archives);
+        config(['creation.reception.imap.host' => 'mail.exemple.test', 'creation.reception.imap.username' => 'infos@exemple.test', 'creation.reception.imap.password' => '']);
+        $this->artisan('creation:relever-reponses')->expectsOutputToContain('DCK_INBOUND_IMAP_PASSWORD')->assertSuccessful();
+        $this->assertSame([], $boite->avances);
 
-        config(['creation.reception.imap.host' => 'mail.exemple.test']);
+        config(['creation.reception.imap.password' => 'secret']);
         $this->artisan('creation:relever-reponses')->assertSuccessful();
 
-        $this->assertSame(['m1'], $boite->archives);
-        $this->assertSame(['m2'], $boite->lus);
+        $this->assertSame(['m1'], $boite->ranges);
+        $this->assertSame(['m1', 'm2', 'm3'], $boite->avances);
         $rep = DossierMessage::where('sens', 'entrant')->sole();
         $this->assertSame(['imap', $d->id], [$rep->canal, $rep->dossier_id]);
         $this->assertSame('documents_recus', $d->fresh()->statut);
+        $this->assertSame(0, EmailNonRattache::count(), 'Le courrier ordinaire de la boîte partagée reste à l\'équipe.');
         $this->assertDatabaseHas('journal_activites', ['action' => 'creation.releve', 'resultat' => 'erreur']);
 
-        // Relève suivante avec le même message (encore non lu) : doublon, rangé sans nouveau rattachement.
+        // Le même message revu (boîte recréée…) : doublon, rangé sans nouveau rattachement.
         $boite->messages = [[EmailEntrant::depuisTableau(['from' => self::PROSPECT, 'subject' => 'RE', 'text' => 'Mes pièces', 'message_id' => '<imap-1@x>']), 'm1bis']];
         $this->artisan('creation:relever-reponses')->assertSuccessful();
         $this->assertSame(1, DossierMessage::where('sens', 'entrant')->count());
-        $this->assertSame(['m1', 'm1bis'], $boite->archives);
+        $this->assertSame(['m1', 'm1bis'], $boite->ranges);
+    }
+
+    public function test_releve_imap_erreur_passagere_reessayee_puis_abandonnee(): void
+    {
+        $this->deposer();
+        config(['creation.reception.imap' => ['host' => 'h', 'username' => 'u', 'password' => 'p'] + config('creation.reception.imap')]);
+        $message = EmailEntrant::depuisTableau(['from' => self::PROSPECT, 'subject' => 'x', 'text' => 'x', 'message_id' => '<e@x>']);
+        $boite = new BoiteSimulee([[$message, 'm1'], [$message, 'm2']]);
+        $boite->echecsMax = 2;
+        $this->app->instance(BoiteReception::class, $boite);
+        $this->mock(\App\Services\ReponsesEntrantes::class)->shouldReceive('traiter')->andThrow(new \RuntimeException('base indisponible'));
+
+        $this->artisan('creation:relever-reponses')->assertSuccessful();
+        $this->assertSame([], $boite->avances, 'Erreur passagère : arrêt, nouvel essai à la relève suivante.');
+        $this->artisan('creation:relever-reponses')->assertSuccessful();
+        $this->assertSame(['m1'], array_slice($boite->avances, 0, 1), 'Abandonné après plusieurs échecs.');
+    }
+
+    public function test_boite_partagee_courrier_ordinaire_ignore_mais_demande_liee_conservee(): void
+    {
+        $this->webhook(['from' => 'banque@exemple.ci', 'subject' => 'Relevé', 'text' => 'Votre relevé', 'message_id' => 'b1@x'])
+            ->assertJson(['statut' => 'ignore', 'raison' => 'hors_sujet']);
+        $this->webhook(['from' => 'nouveau@exemple.ci', 'subject' => 'Question sur la formalisation', 'text' => 'Bonjour', 'message_id' => 'b2@x'])
+            ->assertJson(['statut' => 'non_rattache']);
+        $this->webhook(['from' => 'MAILER-DAEMON@x.ci', 'subject' => 'Undelivered Mail', 'text' => 'Newsletter non remise', 'message_id' => 'b3@x'])
+            ->assertJson(['statut' => 'ignore', 'raison' => 'hors_sujet']);
+        $this->assertSame(1, EmailNonRattache::count());
+        $this->assertDatabaseMissing('journal_activites', ['action' => 'creation.email_ignore']);
+
+        // Boîte dédiée : tout message non rattaché est conservé.
+        config(['creation.reception.boite_partagee' => false]);
+        $this->webhook(['from' => 'banque@exemple.ci', 'subject' => 'Relevé', 'text' => 'Votre relevé', 'message_id' => 'b4@x'])
+            ->assertJson(['statut' => 'non_rattache', 'raison' => 'inconnu']);
+    }
+
+    public function test_diagnostic_de_mise_en_service(): void
+    {
+        config(['creation.reception.imap.password' => '', 'creation.confirmation.reply_to' => 'infos@dc-knowing.com', 'creation.reception.imap.username' => 'infos@dc-knowing.com']);
+        $this->artisan('formalisation:verifier')
+            ->expectsOutputToContain('Tables présentes')
+            ->expectsOutputToContain('MAIL_MAILER=array')
+            ->expectsOutputToContain('DCK_INBOUND_IMAP_PASSWORD')
+            ->assertFailed();
+
+        $this->artisan('formalisation:verifier', ['--email' => 'dev@exemple.ci'])->expectsOutputToContain('2 e-mails envoyés')->assertFailed();
+        $envoyes = $this->envoyes();
+        $this->assertCount(2, $envoyes);
+        $this->assertStringContainsString('[CRE-0000-00000]', $envoyes[1]->getSubject());
+        $this->assertSame(0, DossierCreation::count(), 'Le dossier d\'exemple n\'est pas enregistré.');
     }
 
     public function test_entetes_imap_utiles(): void
@@ -581,25 +633,36 @@ class FormalisationSuiviEmailTest extends TestCase
 /** Boîte de réception simulée (relève IMAP). */
 class BoiteSimulee implements BoiteReception
 {
-    public array $archives = [];
+    public array $ranges = [];
 
-    public array $lus = [];
+    public array $avances = [];
+
+    public array $echecs = [];
+
+    public int $echecsMax = 3;
 
     public function __construct(public array $messages) {}
 
-    public function nonLus(int $limite): iterable
+    public function nouveaux(int $limite): iterable
     {
-        return array_slice($this->messages, 0, $limite);
+        return array_values(array_filter(array_slice($this->messages, 0, $limite), fn ($m) => ! in_array($m[1], $this->avances, true)));
     }
 
-    public function archiver(mixed $poignee): void
+    public function ranger(mixed $poignee): void
     {
-        $this->archives[] = $poignee;
+        $this->ranges[] = $poignee;
     }
 
-    public function marquerLu(mixed $poignee): void
+    public function avancer(mixed $poignee): void
     {
-        $this->lus[] = $poignee;
+        $this->avances[] = $poignee;
+    }
+
+    public function echec(mixed $poignee): bool
+    {
+        $this->echecs[$poignee] = ($this->echecs[$poignee] ?? 0) + 1;
+
+        return $this->echecs[$poignee] >= $this->echecsMax;
     }
 }
 

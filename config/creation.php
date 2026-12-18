@@ -131,27 +131,38 @@ return [
     'confirmation' => [
         'delai_minutes' => (int) env('DCK_FORMALISATION_DELAI_MINUTES', 5),
         'tentatives_max' => 5,
-        'reply_to' => env('DCK_FORMALISATION_REPLY_TO') ?: env('DCK_REPLY_TO', 'infos@dc-knowing.com'),
+        // Par défaut : l'adresse de contact du cabinet (infos@dc-knowing.com), relevée en IMAP ci-dessous.
+        'reply_to' => env('DCK_FORMALISATION_REPLY_TO') ?: env('DCK_CONTACT_EMAIL', 'infos@dc-knowing.com'),
     ],
 
     /*
     | Réception des réponses du prospect (docs/creation/reception-emails.md).
-    | IMAP : relevé toutes les 5 minutes, désactivé tant que l'hôte est vide.
+    | IMAP : relevé toutes les 5 minutes de la boîte infos@dc-knowing.com (préréglée
+    | pour LWS) ; active seulement quand hôte, identifiant ET mot de passe sont renseignés :
+    | en pratique, seul DCK_INBOUND_IMAP_PASSWORD reste à saisir.
     | Webhook : POST /webhooks/email-entrant, désactivé tant que le secret est vide.
     */
     'reception' => [
         'imap' => [
-            'host' => env('DCK_INBOUND_IMAP_HOST', ''),
+            'host' => env('DCK_INBOUND_IMAP_HOST', 'mail.dc-knowing.com'),
             'port' => (int) env('DCK_INBOUND_IMAP_PORT', 993),
             'encryption' => env('DCK_INBOUND_IMAP_ENCRYPTION', 'ssl'),
             'validate_cert' => (bool) env('DCK_INBOUND_IMAP_VALIDATE_CERT', true),
-            'username' => env('DCK_INBOUND_IMAP_USERNAME', ''),
+            'username' => env('DCK_INBOUND_IMAP_USERNAME', env('DCK_CONTACT_EMAIL', 'infos@dc-knowing.com')),
             'password' => env('DCK_INBOUND_IMAP_PASSWORD', ''),
             'folder' => env('DCK_INBOUND_IMAP_FOLDER', 'INBOX'),
-            // Dossier où ranger les messages traités (créé au besoin) ; vide : marqués lus seulement.
+            // Dossier où ranger les messages rattachés à un dossier (créé au besoin) ; vide : laissés en place.
+            // Les autres messages de la boîte ne sont jamais touchés (ni lus, ni déplacés).
             'folder_traites' => env('DCK_INBOUND_IMAP_FOLDER_TRAITES', 'Traites'),
             'messages_par_releve' => 30,
         ],
+        /*
+        | Boîte partagée (infos@ reçoit aussi le courrier ordinaire du cabinet) : un e-mail sans
+        | lien avec une demande de formalisation (ni fil, ni référence, ni expéditeur connu, ni mot
+        | « formalisation ») est laissé à l'équipe, sans être enregistré ni signalé.
+        | false pour une boîte dédiée : tout message non rattaché est conservé et signalé.
+        */
+        'boite_partagee' => (bool) env('DCK_INBOUND_BOITE_PARTAGEE', true),
         'webhook_secret' => env('DCK_INBOUND_WEBHOOK_SECRET', ''),
         // Adresses du cabinet : un message qui en vient n'est jamais traité (boucle).
         'adresses_cabinet' => array_values(array_filter(array_map('trim', explode(',', (string) env('DCK_INBOUND_ADRESSES_CABINET', ''))))),

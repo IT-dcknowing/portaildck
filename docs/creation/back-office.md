@@ -1,7 +1,8 @@
 # Demandes de formalisation : suivi dans l'administration
 
 Guide pour les conseillers du cabinet. Cahier des charges : `docs/creation/automatisation-formalisation.md`
-(18/12/2026). Réception des réponses par e-mail : `docs/creation/reception-emails.md`.
+(18/12/2026). Mise en service (développeur) : `docs/creation/MISE-EN-SERVICE-FORMALISATION.md` ;
+détails de la réception : `docs/creation/reception-emails.md`.
 
 Menu **Création d'entreprise** dans `/admin` (route `admin.creations.index`).
 
@@ -73,8 +74,10 @@ Règles :
 ## 4. E-mails non rattachés
 
 Page **E-mails non rattachés** (`/admin/creations/emails-non-rattaches`) : e-mails reçus à l'adresse de
-réception qu'aucun dossier ne permet de rattacher (pas de référence, autre adresse d'expéditeur,
-adresse liée à plusieurs dossiers ouverts, avis de non-remise). L'équipe est prévenue à chaque fois.
+réception qui parlent d'une demande de formalisation (référence `CRE-` inconnue, mot « formalisation »,
+avis de non-remise d'un e-mail du portail, adresse liée à plusieurs dossiers ouverts) mais qu'aucun
+dossier ne permet de rattacher. L'équipe est prévenue à chaque fois. Le courrier ordinaire de la boîte
+infos@ (sans lien avec une demande) n'apparaît pas ici : il reste dans la boîte, intact, pour l'équipe.
 
 - **Rattacher à ce dossier** : saisissez la référence `CRE-…` (le lien « la liste des demandes »
   cherche les dossiers de l'expéditeur). L'e-mail et ses pièces jointes rejoignent le fil du dossier,
@@ -109,8 +112,10 @@ rattaché ou écarté ; et côté système : envois des confirmations, échecs, 
 | Commande | Planification (`routes/console.php`) | Rôle |
 |---|---|---|
 | `creation:envoyer-confirmations` | chaque minute | Envoie les confirmations arrivées à échéance |
-| `creation:relever-reponses` | toutes les 5 minutes | Relève IMAP de la boîte de réception (inactive sans `DCK_INBOUND_IMAP_HOST`) |
+| `creation:relever-reponses` | toutes les 5 minutes | Relève IMAP de la boîte de réception (inactive sans `DCK_INBOUND_IMAP_PASSWORD`) |
 | `creation:alerter-sans-reponse` | chaque jour à 8 h 41 (Abidjan) | Prévient le cabinet des prospects sans réponse depuis 5 jours |
+
+| `formalisation:verifier [--email=…]` | à la main | Diagnostic : réglages, tables, SMTP (envoi de test), IMAP, cron |
 
 Toutes reposent sur la tâche cron `schedule:run` (voir `docs/DEPLOIEMENT.md`). Aucune file d'attente
 ni aucun worker n'est nécessaire.

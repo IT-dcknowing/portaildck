@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Suivi par e-mail des demandes de formalisation (cahier du 18/12/2026) :
  * dossier, e-mails échangés (envoyés et reçus, avec pièces jointes),
- * e-mails reçus impossibles à rattacher, et historique.
+ * e-mails reçus impossibles à rattacher, progression de la relève IMAP et historique.
  * users.whatsapp et users.photo : page « Mon profil » du conseiller.
  */
 return new class extends Migration
@@ -102,6 +102,20 @@ return new class extends Migration
             $t->timestamps();
         });
 
+        // Progression de la relève IMAP (boîte partagée : aucun message n'est marqué ni déplacé sans raison).
+        Schema::create('releves_imap', function (Blueprint $t) {
+            $t->id();
+            $t->string('compte', 191);                            // identifiant IMAP
+            $t->string('dossier', 191);                           // ex. INBOX
+            $t->unsignedBigInteger('uid_validite')->default(0);
+            $t->unsignedBigInteger('dernier_uid')->default(0);    // dernier message examiné
+            $t->unsignedBigInteger('uid_en_echec')->nullable();
+            $t->unsignedTinyInteger('echecs')->default(0);
+            $t->timestamp('derniere_releve_le')->nullable();
+            $t->timestamps();
+            $t->unique(['compte', 'dossier']);
+        });
+
         Schema::create('dossier_evenements', function (Blueprint $t) {
             $t->id();
             $t->foreignId('dossier_id')->constrained('dossiers_creation')->cascadeOnDelete();
@@ -119,6 +133,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('dossier_evenements');
+        Schema::dropIfExists('releves_imap');
         Schema::dropIfExists('emails_non_rattaches');
         Schema::dropIfExists('dossier_messages');
         Schema::dropIfExists('dossiers_creation');

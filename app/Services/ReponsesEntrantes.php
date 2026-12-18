@@ -47,17 +47,27 @@ class ReponsesEntrantes
             return ['statut' => self::DOUBLON];
         }
         if ($this->vientDuCabinet($email)) {
-            return $this->ignorer('boucle', $canal);
+            return $this->ignorer('boucle', $canal, $email);
         }
         if ($email->estAvisNonRemise()) {
+            // Boîte partagée : seuls les avis qui concernent un e-mail de formalisation sont gardés.
+            if (config('creation.reception.boite_partagee', true) && ! $this->sembleLie($email) && ! $this->citeUnEnvoi($email)) {
+                return ['statut' => self::IGNORE, 'raison' => 'hors_sujet'];
+            }
+
             return $this->nonRattache($email, $canal, 'non_remise');
         }
         if ($email->estReponseAutomatique()) {
-            return $this->ignorer('reponse_automatique', $canal);
+            return $this->ignorer('reponse_automatique', $canal, $email);
         }
 
         [$dossier, $motif] = $this->trouverDossier($email);
         if (! $dossier) {
+            // Boîte partagée (infos@) : le courrier ordinaire du cabinet reste à l'équipe, sans trace dans le portail.
+            if ($motif === 'inconnu' && config('creation.reception.boite_partagee', true) && ! $this->sembleLie($email)) {
+                return ['statut' => self::IGNORE, 'raison' => 'hors_sujet'];
+            }
+
             return $this->nonRattache($email, $canal, $motif);
         }
 
@@ -145,6 +155,23 @@ class ReponsesEntrantes
         return DossierMessage::where('message_id', $id)->exists() || EmailNonRattache::where('message_id', $id)->exists();
     }
 
+    /** L'avis de non-remise cite le Message-ID d'un e-mail envoyé par le portail. */
+    private function citeUnEnvoi(EmailEntrant $email): bool
+    {
+        if ($email->idsCites() && DossierMessage::whereIn('message_id', $email->idsCites())->exists()) {
+            return true;
+        }
+        $corps = $email->texte.' '.$email->html;
+
+        return (bool) preg_match('/cre-\d{4}-\d{5}\.[a-z0-9]{16}@/i', $corps);
+    }
+
+    /** E-mail sans dossier trouvé mais qui parle visiblement d'une demande de formalisation. */
+    private function sembleLie(EmailEntrant $email): bool
+    {
+        return (bool) preg_match('/\bCRE-\d{4}-\d{3,5}\b|formalisation/iu', $email->objet.' '.mb_substr($email->texteLisible(), 0, 20000));
+    }
+
     /** Message envoyé depuis une adresse du cabinet (copie, boucle de réponse automatique) : jamais traité. */
     private function vientDuCabinet(EmailEntrant $email): bool
     {
@@ -156,9 +183,12 @@ class ReponsesEntrantes
         return $email->de !== '' && in_array($email->de, $nos, true);
     }
 
-    private function ignorer(string $raison, string $canal): array
+    private function ignorer(string $raison, string $canal, EmailEntrant $email): array
     {
-        Journal::technique('creation.email_ignore', 'succes', 'E-mail entrant ignoré ('.$raison.', '.$canal.').');
+        // Boîte partagée : seuls les messages liés à une demande de formalisation laissent une trace.
+        if (! config('creation.reception.boite_partagee', true) || $this->sembleLie($email)) {
+            Journal::technique('creation.email_ignore', 'succes', 'E-mail entrant ignoré ('.$raison.', '.$canal.').');
+        }
 
         return ['statut' => self::IGNORE, 'raison' => $raison];
     }

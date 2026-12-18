@@ -11,8 +11,9 @@ use Throwable;
 
 /**
  * Relève IMAP des réponses des prospects (planifiée toutes les 5 minutes).
- * Désactivée tant que DCK_INBOUND_IMAP_HOST est vide. Ne lit que les messages
- * non lus ; chaque message traité est marqué lu et rangé (dossier « Traites »).
+ * Désactivée tant que l'hôte, l'identifiant ou le mot de passe IMAP manque. Lit les messages
+ * arrivés depuis la relève précédente sans les marquer lus ; seuls ceux pris en charge par le
+ * portail sont rangés (dossier « Traites ») : le reste de la boîte partagée n'est pas touché.
  */
 class ReleverReponsesFormalisation extends Command
 {
@@ -23,7 +24,7 @@ class ReleverReponsesFormalisation extends Command
     public function handle(ReponsesEntrantes $reponses): int
     {
         if (! BoiteReceptionImap::configuree()) {
-            $this->info('Relève IMAP désactivée (DCK_INBOUND_IMAP_HOST vide).');
+            $this->info('Relève IMAP désactivée (à renseigner : '.implode(', ', BoiteReceptionImap::manquants()).').');
 
             return self::SUCCESS;
         }
@@ -33,23 +34,35 @@ class ReleverReponsesFormalisation extends Command
 
         try {
             $boite = app(BoiteReception::class);
-            foreach ($boite->nonLus($limite) as [$email, $poignee]) {
-                try {
-                    if (! $email) {
-                        throw new \RuntimeException('message illisible');
-                    }
-                    $resultat = $reponses->traiter($email, 'imap');
-                    $bilan[$resultat['statut']]++;
-                    $boite->archiver($poignee);
-                } catch (Throwable $e) {
-                    // Laissé lu dans la boîte : à traiter à la main, sans boucle d'erreurs.
+            foreach ($boite->nouveaux($limite) as [$email, $poignee]) {
+                if (! $email) {
+                    // Illisible : laissé dans la boîte pour l'équipe.
                     $bilan['erreurs']++;
-                    Journal::technique('creation.releve', 'erreur', "Message entrant non traité (laissé dans la boîte) : ".class_basename($e));
-                    try {
-                        $boite->marquerLu($poignee);
-                    } catch (Throwable) {
-                    }
+                    Journal::technique('creation.releve', 'erreur', 'Message entrant illisible, laissé dans la boîte.');
+                    $boite->avancer($poignee);
+
+                    continue;
                 }
+                try {
+                    $resultat = $reponses->traiter($email, 'imap');
+                } catch (Throwable $e) {
+                    // Erreur passagère (base indisponible…) : on réessaie à la relève suivante, puis on abandonne.
+                    $bilan['erreurs']++;
+                    $abandon = $boite->echec($poignee);
+                    Journal::technique('creation.releve', 'erreur', 'Message entrant non traité'.($abandon ? ' après plusieurs essais, laissé dans la boîte' : ', nouvel essai à la prochaine relève').' : '.class_basename($e));
+                    if (! $abandon) {
+                        break;
+                    }
+                    $boite->avancer($poignee);
+
+                    continue;
+                }
+                $bilan[$resultat['statut']]++;
+                // Pris en charge par le portail (fiche du dossier ou « E-mails non rattachés ») : rangé.
+                if (in_array($resultat['statut'], [ReponsesEntrantes::RATTACHE, ReponsesEntrantes::NON_RATTACHE, ReponsesEntrantes::DOUBLON], true)) {
+                    $boite->ranger($poignee);
+                }
+                $boite->avancer($poignee);
             }
         } catch (Throwable $e) {
             Journal::technique('creation.releve', 'erreur', 'Relève IMAP impossible : '.class_basename($e).' : '.mb_substr($e->getMessage(), 0, 200));
@@ -59,7 +72,7 @@ class ReleverReponsesFormalisation extends Command
         }
 
         $resume = "{$bilan['rattache']} rattaché(s), {$bilan['non_rattache']} non rattaché(s), {$bilan['doublon']} doublon(s), {$bilan['ignore']} ignoré(s), {$bilan['erreurs']} erreur(s).";
-        if (array_sum($bilan) > 0) {
+        if (array_sum($bilan) - $bilan['ignore'] > 0) {
             Journal::technique('creation.releve', $bilan['erreurs'] ? 'erreur' : 'succes', $resume);
         }
         $this->info($resume);

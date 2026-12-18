@@ -206,7 +206,7 @@ class FormalisationAdminTest extends TestCase
         $d = $this->dossier();
         foreach (['inconnu-1@x', 'inconnu-2@x'] as $id) {
             $this->withHeaders(['X-Webhook-Secret' => self::SECRET])->postJson('/webhooks/email-entrant', [
-                'from' => 'cousin@gmail.com', 'subject' => 'Documents de ma cousine', 'text' => 'Voici le bail', 'message_id' => $id,
+                'from' => 'cousin@gmail.com', 'subject' => 'Documents de ma cousine', 'text' => 'Voici le bail pour sa demande de formalisation', 'message_id' => $id,
                 'attachments' => [['filename' => 'bail.pdf', 'content' => base64_encode('%PDF bail')]],
             ])->assertJson(['statut' => 'non_rattache']);
         }
@@ -260,7 +260,7 @@ class FormalisationAdminTest extends TestCase
         $this->repondre($repondu);
         $echec = $this->dossier(['email' => 'zoe@exemple.ci'], false);
         $echec->forceFill(['confirmation_tentatives' => 5])->save();
-        $this->withHeaders(['X-Webhook-Secret' => self::SECRET])->postJson('/webhooks/email-entrant', ['from' => 'x@y.ci', 'subject' => 'Bonjour', 'text' => 'x', 'message_id' => 'nr@x']);
+        $this->withHeaders(['X-Webhook-Secret' => self::SECRET])->postJson('/webhooks/email-entrant', ['from' => 'x@y.ci', 'subject' => 'Ma formalisation', 'text' => 'x', 'message_id' => 'nr@x']);
 
         $this->actingAs($this->admin)->get('/admin')->assertOk()
             ->assertSeeInOrder(['1', 'Formalisation : en attente de réponse du prospect'])

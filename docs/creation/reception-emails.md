@@ -12,55 +12,58 @@ au bon dossier. Deux entrées, au choix, alimentent **le même traitement**
 | Délai | 5 minutes au plus | Immédiat |
 | Infrastructure | Aucune en plus (cron déjà en place) | Un service externe |
 
-Sans réglage, **rien n'est relevé** : les réponses arrivent seulement dans la boîte du cabinet, comme
-un e-mail ordinaire. Tout le reste (confirmation à 5 minutes, administration) fonctionne déjà.
+Mise en service pas à pas : **`docs/creation/MISE-EN-SERVICE-FORMALISATION.md`**. Ce document-ci
+détaille le fonctionnement.
 
-## 1. Choisir l'adresse de réception
+## 1. Adresse de réception
 
 L'adresse figure en **Reply-To** des e-mails envoyés au prospect et **en clair** dans leur texte.
+Préréglage : **`infos@dc-knowing.com`** (`DCK_FORMALISATION_REPLY_TO`), la boîte que le cabinet relève
+déjà. Cette boîte reçoit aussi le courrier ordinaire : elle est traitée en **boîte partagée**
+(`DCK_INBOUND_BOITE_PARTAGEE=true`) :
 
-- Recommandé : une **boîte dédiée**, par exemple `formalisation@dc-knowing.com`, créée dans le panneau
-  LWS. Le portail ne traite que ce qu'elle reçoit ; rien d'autre ne s'y mélange.
-- Possible : `infos@dc-knowing.com` (valeur par défaut). Mais alors **tous** les e-mails reçus sur cette
-  adresse passent par le traitement : ceux sans référence finissent en « E-mails non rattachés »
-  (l'équipe est prévenue à chaque fois). À éviter si la boîte reçoit beaucoup d'autres messages.
+- un e-mail sans lien avec une demande de formalisation (pas de fil, pas de référence `CRE-`, expéditeur
+  sans dossier ouvert, mot « formalisation » absent) est **laissé tel quel** : ni lu, ni déplacé,
+  ni enregistré, ni signalé ;
+- seuls les e-mails pris en charge par le portail (rattachés, ou conservés en « non rattachés »)
+  sont marqués lus et rangés dans le dossier `Traites`.
+
+Pour une boîte **dédiée** (ex. `formalisation@dc-knowing.com`) : changer `DCK_FORMALISATION_REPLY_TO`
+et `DCK_INBOUND_IMAP_USERNAME`, et mettre `DCK_INBOUND_BOITE_PARTAGEE=false` (tout message non
+rattaché est alors conservé et signalé).
+
+## 2. Option A : relève IMAP (préréglée)
+
+Valeurs préremplies dans `.env.production.example` (et par défaut dans `config/creation.php`) :
 
 ```
-DCK_FORMALISATION_REPLY_TO=formalisation@dc-knowing.com
-```
-
-## 2. Option A : relève IMAP de la boîte LWS
-
-Renseigner dans `.env` (valeurs du panneau LWS, rubrique « Messagerie », « Configuration des clients ») :
-
-```
-DCK_INBOUND_IMAP_HOST=mail.dc-knowing.com     # serveur IMAP LWS indiqué dans le panneau
+DCK_INBOUND_IMAP_HOST=mail.dc-knowing.com     # hôte habituel des boîtes LWS : à vérifier dans le panneau
 DCK_INBOUND_IMAP_PORT=993
 DCK_INBOUND_IMAP_ENCRYPTION=ssl
-DCK_INBOUND_IMAP_USERNAME=formalisation@dc-knowing.com
-DCK_INBOUND_IMAP_PASSWORD=…                   # mot de passe de la boîte, jamais dans git
+DCK_INBOUND_IMAP_USERNAME=infos@dc-knowing.com
+DCK_INBOUND_IMAP_PASSWORD=                    # SEULE VALEUR À SAISIR (jamais dans git)
 DCK_INBOUND_IMAP_FOLDER=INBOX
-DCK_INBOUND_IMAP_FOLDER_TRAITES=Traites       # créé au premier passage ; vide = messages seulement marqués lus
+DCK_INBOUND_IMAP_FOLDER_TRAITES=Traites       # créé automatiquement ; vide = rien n'est déplacé
 ```
 
-Puis `php artisan config:cache` et un essai : `php artisan creation:relever-reponses`.
+La relève s'active quand hôte, identifiant **et** mot de passe sont renseignés. Vérification :
+`php artisan formalisation:verifier`.
 
 Fonctionnement (commande `creation:relever-reponses`, toutes les 5 minutes, `withoutOverlapping`) :
 
-- seuls les messages **non lus** du dossier `INBOX` sont lus (30 au plus par passage) ;
-- chaque message traité (rattaché, non rattaché, doublon ou ignoré) est **marqué lu et rangé** dans
-  `Traites` : la boîte de réception reste propre, et l'on retrouve tout dans `Traites` ;
-- un message illisible ou en erreur est **marqué lu mais laissé dans `INBOX`** (journal technique) :
-  à regarder à la main dans le webmail ;
+- **non destructif** : le portail retient le dernier message examiné (UID IMAP, table `releves_imap`)
+  et ne lit que les messages arrivés depuis, **sans les marquer comme lus** (lecture « peek ») ; qu'un
+  membre de l'équipe ait déjà lu un message dans son webmail ne change rien ;
+- la **première relève** part de maintenant : l'historique de la boîte n'est jamais repris ;
+- 30 messages au plus par passage (les suivants au passage d'après) ;
+- message pris en charge : marqué lu et rangé dans `Traites` ; courrier ordinaire : intact ;
+- message illisible : laissé dans la boîte (journal technique) ; erreur passagère (base indisponible) :
+  nouvel essai au passage suivant, abandon après 3 échecs sur le même message ;
 - un message déjà traité n'est jamais rattaché deux fois (Message-ID conservé en base).
 
-Bibliothèque : `webklex/php-imap` (pur PHP, n'exige pas l'extension PHP `imap`, absente sur beaucoup
-d'hébergements). Si le certificat du serveur ne correspond pas au nom d'hôte, utiliser le nom indiqué
-par LWS ; `DCK_INBOUND_IMAP_VALIDATE_CERT=false` est un dernier recours.
-
-Attention : ne lisez pas la boîte dédiée depuis un logiciel de messagerie qui marque les messages
-comme lus **avant** le passage du portail (le portail ne lit que les non lus). Consultez plutôt le
-dossier `Traites`, ou l'administration du portail.
+Bibliothèque : `webklex/php-imap` (pur PHP, n'exige pas l'extension PHP `imap`). Si le certificat du
+serveur ne correspond pas au nom d'hôte, utiliser le nom indiqué par LWS ;
+`DCK_INBOUND_IMAP_VALIDATE_CERT=false` est un dernier recours.
 
 ## 3. Option B : webhook d'un fournisseur
 
@@ -89,8 +92,7 @@ deux fois.
 
 Brevo (« Inbound parsing »), Mailgun (« Routes »), Postmark (« Inbound ») et SendGrid (« Inbound Parse »)
 envoient chacun leur propre format : il faut un petit adaptateur (quelques lignes, chez le fournisseur
-ou dans le portail) pour le ramener à celui-ci. Ce choix est à faire avec le cabinet ; l'option A suffit
-dans la plupart des cas.
+ou dans le portail) pour le ramener à celui-ci. L'option A suffit dans la plupart des cas.
 
 ## 4. Comment une réponse est rattachée
 
@@ -101,7 +103,7 @@ Dans l'ordre :
 2. **Référence** `CRE-AAAA-NNNNN` dans l'objet, puis dans le corps ;
 3. **Adresse de l'expéditeur** égale à celle d'**un seul** dossier ouvert (ni clos ni annulé).
 
-Sinon l'e-mail est conservé dans **E-mails non rattachés** (avec ses pièces jointes, dans
+Sinon, s'il parle d'une demande de formalisation (ou si la boîte est dédiée), l'e-mail est conservé dans **E-mails non rattachés** (avec ses pièces jointes, dans
 `storage/app/private/emails-entrants/non-rattaches/`), l'équipe est prévenue, et un conseiller le
 rattache ou l'écarte depuis l'administration (`docs/creation/back-office.md` §4).
 
