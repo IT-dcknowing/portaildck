@@ -1,7 +1,8 @@
 # Mise en service : suivi par e-mail des demandes de formalisation
 
-Ce fichier s'adresse au développeur qui déploie le portail. **Tout est préconfiguré** : en pratique,
-il reste à saisir **un mot de passe** et à lancer **une commande de vérification**.
+Ce fichier s'adresse au développeur qui déploie le portail. **Tout est préconfiguré** : si le SMTP
+du site fonctionne et que le cron `schedule:run` tourne, **il n'y a rien d'autre à faire**.
+La relève automatique des réponses (IMAP) est une option, désactivée par défaut.
 
 ## En bref : ce que fait la fonctionnalité
 
@@ -9,11 +10,16 @@ il reste à saisir **un mot de passe** et à lancer **une commande de vérificat
    « Mes devis » / « Nos offres »). Rien ne change pour lui à l'écran ; le cabinet reçoit sa
    notification habituelle (`DCK_NOTIFY_RECIPIENTS`). Un dossier `CRE-AAAA-NNNNN` est créé.
 2. **5 minutes plus tard**, la tâche planifiée lui envoie un e-mail : documents à fournir selon la forme
-   juridique et questions complémentaires. Aucun prix, aucun devis. Reply-To : `infos@dc-knowing.com`.
-3. Le prospect **répond par e-mail** avec ses pièces jointes, à `infos@dc-knowing.com`.
-4. Toutes les 5 minutes, le portail **relève la boîte infos@ en IMAP**, rattache la réponse au dossier,
-   range les pièces jointes et prévient le cabinet (`DCK_NOTIFY_RECIPIENTS`, ou le conseiller attribué).
-5. Le cabinet suit tout dans `/admin/creations` (guide : `docs/creation/back-office.md`).
+   juridique et questions complémentaires. Aucun prix, aucun devis. Reply-To : `dcknowing@gmail.com` (la boîte la plus suivie par le cabinet).
+   Une **copie cachée** de cet e-mail part à `dcknowing@gmail.com` : le
+   cabinet voit passer tout ce qui est envoyé au prospect (`DCK_FORMALISATION_COPIE_CABINET=true`).
+3. Le prospect **répond par e-mail** à `dcknowing@gmail.com` avec ses pièces jointes, en indiquant
+   pour chaque document « joint », « plus tard » ou « je ne l'ai pas » (un modèle de réponse est fourni).
+   La réponse arrive dans la boîte Gmail du cabinet.
+4. **Option** : si un mot de passe d'application Gmail est renseigné, le portail relève aussi la boîte toutes
+   les 5 minutes, rattache la réponse au dossier et range les pièces jointes dans `/admin/creations`.
+   Sans cette option, le cabinet traite les réponses depuis sa messagerie et met à jour le statut du
+   dossier à la main dans `/admin/creations` (guide : `docs/creation/back-office.md`).
 
 Aucune file d'attente, aucun worker, aucune nouvelle dépendance système : le cron `schedule:run`
 (déjà exigé pour l'adhésion CGA) suffit.
@@ -23,30 +29,30 @@ Aucune file d'attente, aucun worker, aucune nouvelle dépendance système : le c
 | # | À faire | Où |
 |---|---|---|
 | 1 | SMTP configuré comme pour le reste du site (`MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS=infos@dc-knowing.com`) | `.env` |
-| 2 | **`DCK_INBOUND_IMAP_PASSWORD=`** le mot de passe de la boîte `infos@dc-knowing.com` | `.env` |
-| 3 | Vérifier l'hôte IMAP : `DCK_INBOUND_IMAP_HOST=mail.dc-knowing.com` est l'hôte habituel des boîtes LWS ; le panneau LWS (Messagerie, « Configuration des clients ») donne la valeur exacte | `.env` |
-| 4 | `php artisan migrate --force` (tables `dossiers_creation`, `dossier_messages`, `emails_non_rattaches`, `dossier_evenements`, `releves_imap`) puis `php artisan config:cache` | serveur |
-| 5 | Cron présent : `* * * * * cd /chemin/vers/portaildck && php artisan schedule:run >> /dev/null 2>&1` | panneau LWS |
-| 6 | **`php artisan formalisation:verifier --email=votre@adresse`** : tout doit être `OK` | serveur |
+| 2 | `php artisan migrate --force` (tables `dossiers_creation`, `dossier_messages`, `emails_non_rattaches`, `dossier_evenements`, `releves_imap`) puis `php artisan config:cache` | serveur |
+| 3 | Cron présent : `* * * * * cd /chemin/vers/portaildck && php artisan schedule:run >> /dev/null 2>&1` | panneau LWS |
+| 4 | **`php artisan formalisation:verifier --email=votre@adresse`** : l'envoi et le cron doivent être `OK` (la relève IMAP apparaît « désactivée », c'est normal) | serveur |
+| (option) | Relève automatique de dcknowing@gmail.com : activer IMAP dans Gmail (Paramètres, Transfert et POP/IMAP), créer un **mot de passe d'application** (compte Google, Sécurité, validation en deux étapes requise) et le mettre dans `DCK_INBOUND_IMAP_PASSWORD=` | `.env` |
 
 Le reste est déjà réglé dans `.env.production.example` et `config/creation.php` :
 
 | Variable | Préréglage | Rôle |
 |---|---|---|
-| `DCK_FORMALISATION_REPLY_TO` | `infos@dc-knowing.com` | adresse où le prospect répond (affichée dans l'e-mail) |
-| `DCK_INBOUND_IMAP_HOST` | `mail.dc-knowing.com` | serveur IMAP (à vérifier) |
+| `DCK_FORMALISATION_REPLY_TO` | `dcknowing@gmail.com` | adresse où le prospect répond (affichée dans l'e-mail) |
+| `DCK_INBOUND_IMAP_HOST` | `imap.gmail.com` | serveur IMAP (option) |
 | `DCK_INBOUND_IMAP_PORT` / `_ENCRYPTION` | `993` / `ssl` | |
-| `DCK_INBOUND_IMAP_USERNAME` | `infos@dc-knowing.com` | doit être la même boîte que le Reply-To |
-| `DCK_INBOUND_IMAP_PASSWORD` | **à saisir** | la relève reste inactive tant qu'il est vide |
+| `DCK_INBOUND_IMAP_USERNAME` | `dcknowing@gmail.com` | doit être la même boîte que le Reply-To |
+| `DCK_FORMALISATION_COPIE_CABINET` | `true` | copie cachée de chaque e-mail envoyé au prospect à l'adresse de réception |
+| `DCK_INBOUND_IMAP_PASSWORD` | vide (option) | la relève reste inactive tant qu'il est vide |
 | `DCK_INBOUND_IMAP_FOLDER` | `INBOX` | dossier relevé |
 | `DCK_INBOUND_IMAP_FOLDER_TRAITES` | `Traites` | les réponses prises en charge y sont rangées ; **créé automatiquement** |
-| `DCK_INBOUND_BOITE_PARTAGEE` | `true` | infos@ reçoit aussi le courrier ordinaire, qui n'est **jamais touché** |
+| `DCK_INBOUND_BOITE_PARTAGEE` | `true` | la boîte Gmail reçoit aussi le courrier ordinaire, qui n'est **jamais touché** |
 | `DCK_NOTIFY_RECIPIENTS` | inchangé (infos@, dcknowing@gmail.com, adresses pro…) | reçoivent les notifications de réponse, d'échec, d'e-mail non rattaché |
 | `DCK_CREATION_CONSEILLER` | vide | facultatif : e-mail d'un compte admin à qui attribuer les dossiers (il reçoit alors les notifications à la place de l'équipe) |
 | `DCK_INBOUND_WEBHOOK_SECRET` | vide | facultatif, voir « Variante webhook » |
 | `DCK_FORMALISATION_DELAI_MINUTES` / `_ALERTE_JOURS` | `5` / `5` | délai avant la confirmation ; alerte au cabinet sans réponse du prospect |
 
-## La boîte infos@ est partagée : ce qui est garanti
+## Si la relève est activée : la boîte de réponse est partagée, ce qui est garanti
 
 - La relève **ne marque rien comme lu** et ne déplace que les e-mails qu'elle prend en charge
   (réponses rattachées à un dossier, ou e-mails mentionnant une demande de formalisation qu'elle n'a
@@ -54,9 +60,9 @@ Le reste est déjà réglé dans `.env.production.example` et `config/creation.p
 - Elle suit le dernier message examiné (UID IMAP, table `releves_imap`) : qu'un membre de l'équipe lise
   un message avant elle ne pose aucun problème. **La première relève part de maintenant**,
   l'historique de la boîte n'est jamais importé.
-- Les e-mails envoyés par le portail lui-même (notifications à `infos@`, copies) sont reconnus et ignorés
+- Les e-mails envoyés par le portail lui-même (notifications, copies cachées) sont reconnus et ignorés
   (expéditeur = `MAIL_FROM_ADDRESS` ou l'adresse de la boîte).
-- À savoir : un e-mail envoyé à infos@ par un prospect **qui a un dossier ouvert** est rattaché à ce dossier
+- À savoir : un e-mail envoyé à la boîte de réponse par un prospect **qui a un dossier ouvert** est rattaché à ce dossier
   (règle « même expéditeur »), même s'il parle d'autre chose. Il reste consultable dans le dossier `Traites`.
 
 ## Variantes
@@ -98,7 +104,7 @@ format du fournisseur : `docs/creation/reception-emails.md` §3. On peut alors l
 4. **Répondre** à cet e-mail depuis votre messagerie avec un PDF joint.
 5. Attendre la relève (5 minutes) ou lancer `php artisan creation:relever-reponses` : le dossier passe en
    « Documents reçus », la réponse et le PDF apparaissent dans la fiche, l'équipe est prévenue, et le
-   message est rangé dans `Traites` de la boîte infos@.
+   message est rangé dans le libellé `Traites` de la boîte de réponse.
 6. Clore ou annuler le dossier de test depuis la fiche.
 
 Commandes utiles : `php artisan schedule:list` (les trois tâches `creation:*` doivent apparaître),

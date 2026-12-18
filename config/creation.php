@@ -131,24 +131,28 @@ return [
     'confirmation' => [
         'delai_minutes' => (int) env('DCK_FORMALISATION_DELAI_MINUTES', 5),
         'tentatives_max' => 5,
-        // Par défaut : l'adresse de contact du cabinet (infos@dc-knowing.com), relevée en IMAP ci-dessous.
-        'reply_to' => env('DCK_FORMALISATION_REPLY_TO') ?: env('DCK_CONTACT_EMAIL', 'infos@dc-knowing.com'),
+        // Adresse où le prospect répond : dcknowing@gmail.com, la boîte la plus suivie par le cabinet.
+        'reply_to' => env('DCK_FORMALISATION_REPLY_TO') ?: 'dcknowing@gmail.com',
+        // Copie cachée de chaque e-mail envoyé au prospect à l'adresse de réception (infos@,
+        // redirigée vers l'équipe) : le cabinet voit passer tout ce qui est envoyé.
+        'copie_cabinet' => filter_var(env('DCK_FORMALISATION_COPIE_CABINET', true), FILTER_VALIDATE_BOOLEAN),
     ],
 
     /*
     | Réception des réponses du prospect (docs/creation/reception-emails.md).
-    | IMAP : relevé toutes les 5 minutes de la boîte infos@dc-knowing.com (préréglée
-    | pour LWS) ; active seulement quand hôte, identifiant ET mot de passe sont renseignés :
-    | en pratique, seul DCK_INBOUND_IMAP_PASSWORD reste à saisir.
+    | OPTION, désactivée par défaut : relève IMAP toutes les 5 minutes de la boîte de réponse
+    | dcknowing@gmail.com (imap.gmail.com) ; active seulement quand le mot de passe d'application
+    | Gmail est renseigné (DCK_INBOUND_IMAP_PASSWORD). Sans elle, les réponses arrivent simplement
+    | dans la boîte Gmail.
     | Webhook : POST /webhooks/email-entrant, désactivé tant que le secret est vide.
     */
     'reception' => [
         'imap' => [
-            'host' => env('DCK_INBOUND_IMAP_HOST', 'mail.dc-knowing.com'),
+            'host' => env('DCK_INBOUND_IMAP_HOST', 'imap.gmail.com'),
             'port' => (int) env('DCK_INBOUND_IMAP_PORT', 993),
             'encryption' => env('DCK_INBOUND_IMAP_ENCRYPTION', 'ssl'),
             'validate_cert' => (bool) env('DCK_INBOUND_IMAP_VALIDATE_CERT', true),
-            'username' => env('DCK_INBOUND_IMAP_USERNAME', env('DCK_CONTACT_EMAIL', 'infos@dc-knowing.com')),
+            'username' => env('DCK_INBOUND_IMAP_USERNAME', 'dcknowing@gmail.com'),
             'password' => env('DCK_INBOUND_IMAP_PASSWORD', ''),
             'folder' => env('DCK_INBOUND_IMAP_FOLDER', 'INBOX'),
             // Dossier où ranger les messages rattachés à un dossier (créé au besoin) ; vide : laissés en place.

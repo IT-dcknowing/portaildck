@@ -57,6 +57,7 @@
       @endforeach
     </table>
     <p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#525252;">Les actes (statuts, déclarations, formulaires officiels) sont préparés par le cabinet : vous n'avez pas à les fournir.@if($dossier->forme === 'autre') La liste sera précisée dès que la forme juridique sera arrêtée avec vous.@endif</p>
+    <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#000;"><strong>Dans votre réponse, indiquez pour chaque document : « joint », « plus tard » ou « je ne l'ai pas ».</strong></p>
   </td></tr>
   @endif
 
@@ -81,6 +82,26 @@
         @foreach($groupe['questions'] as $q)<li>{{ $q }}</li>@endforeach
       </ul>
     @endforeach
+  </td></tr>
+  @endif
+
+  @if($confirmation && ($pieces || $questions))
+  <tr><td style="padding:8px 32px 16px;">
+    <div style="{{ $sousTitre }}">Modèle de réponse à compléter</div>
+    <p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#525252;">Copiez ce modèle dans votre réponse et complétez chaque ligne.</p>
+    <div style="background:#FAFAF7;border:1px dashed #B0B0B0;padding:12px 14px;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.7;color:#000;">
+      @if($pieces)
+        <strong>Documents</strong><br>
+        @foreach($pieces as $piece){{ $piece['libelle'] }} : joint / plus tard / je ne l'ai pas<br>@endforeach
+        <br>
+      @endif
+      @foreach($questions as $i => $groupe)
+        <strong>{{ $lettres[$i] }}. {{ $groupe['titre'] }}</strong><br>
+        @foreach($groupe['questions'] as $q){{ $q }}<br>Réponse :<br>@endforeach
+        <br>
+      @endforeach
+    </div>
+    <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#000;"><strong>Merci de nous répondre même si vous n'avez pas encore tous les documents</strong> : nous avançons avec ce que vous avez.</p>
   </td></tr>
   @endif
 

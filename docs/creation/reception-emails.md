@@ -18,9 +18,10 @@ détaille le fonctionnement.
 ## 1. Adresse de réception
 
 L'adresse figure en **Reply-To** des e-mails envoyés au prospect et **en clair** dans leur texte.
-Préréglage : **`infos@dc-knowing.com`** (`DCK_FORMALISATION_REPLY_TO`), la boîte que le cabinet relève
-déjà. Cette boîte reçoit aussi le courrier ordinaire : elle est traitée en **boîte partagée**
-(`DCK_INBOUND_BOITE_PARTAGEE=true`) :
+Préréglage : **`dcknowing@gmail.com`** (`DCK_FORMALISATION_REPLY_TO`), la boîte la plus suivie par le
+cabinet ; chaque e-mail envoyé au prospect y est aussi copié en copie cachée. Sans relève (réglage par
+défaut), les réponses arrivent simplement dans cette boîte. Si la relève est activée, la boîte, qui
+reçoit aussi le courrier ordinaire, est traitée en **boîte partagée** (`DCK_INBOUND_BOITE_PARTAGEE=true`) :
 
 - un e-mail sans lien avec une demande de formalisation (pas de fil, pas de référence `CRE-`, expéditeur
   sans dossier ouvert, mot « formalisation » absent) est **laissé tel quel** : ni lu, ni déplacé,
@@ -32,16 +33,16 @@ Pour une boîte **dédiée** (ex. `formalisation@dc-knowing.com`) : changer `DCK
 et `DCK_INBOUND_IMAP_USERNAME`, et mettre `DCK_INBOUND_BOITE_PARTAGEE=false` (tout message non
 rattaché est alors conservé et signalé).
 
-## 2. Option A : relève IMAP (préréglée)
+## 2. Option A : relève IMAP (préréglée, désactivée tant que le mot de passe est vide)
 
 Valeurs préremplies dans `.env.production.example` (et par défaut dans `config/creation.php`) :
 
 ```
-DCK_INBOUND_IMAP_HOST=mail.dc-knowing.com     # hôte habituel des boîtes LWS : à vérifier dans le panneau
+DCK_INBOUND_IMAP_HOST=imap.gmail.com
 DCK_INBOUND_IMAP_PORT=993
 DCK_INBOUND_IMAP_ENCRYPTION=ssl
-DCK_INBOUND_IMAP_USERNAME=infos@dc-knowing.com
-DCK_INBOUND_IMAP_PASSWORD=                    # SEULE VALEUR À SAISIR (jamais dans git)
+DCK_INBOUND_IMAP_USERNAME=dcknowing@gmail.com
+DCK_INBOUND_IMAP_PASSWORD=                    # mot de passe d'application Gmail (jamais dans git)
 DCK_INBOUND_IMAP_FOLDER=INBOX
 DCK_INBOUND_IMAP_FOLDER_TRAITES=Traites       # créé automatiquement ; vide = rien n'est déplacé
 ```

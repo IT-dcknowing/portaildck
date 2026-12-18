@@ -628,6 +628,35 @@ class FormalisationSuiviEmailTest extends TestCase
         $this->assertSame(['equipe@dc-knowing.test'], $this->adresses($envoyes[0]->getTo()));
         $this->assertNotNull($d->fresh()->alerte_sans_reponse_le);
     }
+
+    // ── Copie au cabinet et modèle de réponse (demande du 18/12/2026) ──
+
+    public function test_confirmation_copiee_au_cabinet_avec_modele_de_reponse(): void
+    {
+        $this->confirmer($this->deposer());
+        $mail = collect($this->envoyes())->first(fn (Email $e) => in_array(self::PROSPECT, $this->adresses($e->getTo()), true));
+        $this->assertNotNull($mail);
+        $this->assertSame(['formalisation@dc-knowing.com'], $this->adresses($mail->getBcc()));
+        $this->assertSame(['formalisation@dc-knowing.com'], $this->adresses($mail->getReplyTo()));
+        foreach ([$mail->getHtmlBody(), $mail->getTextBody()] as $corps) {
+            $corps = html_entity_decode((string) $corps, ENT_QUOTES);
+            $this->assertStringContainsString('joint / plus tard / je ne l\'ai pas', $corps);
+            $this->assertStringContainsString('même si vous n\'avez pas encore tous les documents', $corps);
+        }
+    }
+
+    public function test_copie_au_cabinet_desactivable_et_adresse_par_defaut(): void
+    {
+        config(['creation.confirmation.copie_cabinet' => false]);
+        $this->confirmer($this->deposer());
+        $mail = collect($this->envoyes())->first(fn (Email $e) => in_array(self::PROSPECT, $this->adresses($e->getTo()), true));
+        $this->assertSame([], $mail->getBcc());
+
+        // Sans réglage, le prospect répond à dcknowing@gmail.com.
+        $config = require config_path('creation.php');
+        $this->assertSame('dcknowing@gmail.com', $config['confirmation']['reply_to']);
+    }
+
 }
 
 /** Boîte de réception simulée (relève IMAP). */

@@ -76,7 +76,8 @@ class VerifierFormalisation extends Command
             $this->attention('La boîte relevée ('.$cfg['username'].') n\'est pas l\'adresse de réponse ('.CreationDossiers::adresseReception().') : les réponses n\'y arriveront pas.');
         }
         if ($manquants = BoiteReceptionImap::manquants()) {
-            $this->ko('Relève inactive : à renseigner dans .env : '.implode(', ', $manquants).'.');
+            // Option : sans relève, les réponses arrivent simplement dans la boîte de réception (et sa redirection).
+            $this->attention('Relève automatique désactivée (option) : les réponses arrivent directement dans '.CreationDossiers::adresseReception().'. Pour l\'activer, renseigner dans .env : '.implode(', ', $manquants).'.');
         } else {
             try {
                 $boite = app(BoiteReception::class);

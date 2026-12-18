@@ -271,7 +271,11 @@ class CreationDossiers
             ->reorder()->orderByDesc('date_message')->orderByDesc('id')->limit(10)->pluck('message_id')->reverse()->values()->all();
         $mail = new DossierCreationMail($dossier, $type, $donnees, $messageId, $fil);
 
-        $envoye = Mail::to($dossier->client_email, $dossier->client_nom)->send($mail);
+        $envoi = Mail::to($dossier->client_email, $dossier->client_nom);
+        if (config('creation.confirmation.copie_cabinet', true) && strcasecmp(self::adresseReception(), $dossier->client_email) !== 0) {
+            $envoi->bcc(self::adresseReception());
+        }
+        $envoye = $envoi->send($mail);
         $idReel = $envoye?->getMessageId() ? trim($envoye->getMessageId(), '<>') : $messageId;
 
         return $dossier->messages()->create([

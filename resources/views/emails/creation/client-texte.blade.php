@@ -31,6 +31,7 @@ DOCUMENTS À FOURNIR @if($dossier->forme !== 'autre')({!! $dossier->libelleForme
 
 @endforeach
 Les actes (statuts, déclarations, formulaires officiels) sont préparés par le cabinet : vous n'avez pas à les fournir.
+Dans votre réponse, indiquez pour chaque document : « joint », « plus tard » ou « je ne l'ai pas ».
 @endif
 @if($piecesDemandees)
 
@@ -48,6 +49,25 @@ INFORMATIONS COMPLÉMENTAIRES
 - {!! $q !!}
 @endforeach
 @endforeach
+@endif
+@if($confirmation && ($pieces || $questions))
+
+MODÈLE DE RÉPONSE À COMPLÉTER (copiez-le dans votre réponse)
+@if($pieces)
+Documents
+@foreach($pieces as $piece)
+- {!! $piece['libelle'] !!} : joint / plus tard / je ne l'ai pas
+@endforeach
+@endif
+@foreach($questions as $i => $groupe)
+{!! $lettres[$i] !!}. {!! $groupe['titre'] !!}
+@foreach($groupe['questions'] as $q)
+- {!! $q !!}
+  Réponse :
+@endforeach
+@endforeach
+
+Merci de nous répondre même si vous n'avez pas encore tous les documents : nous avançons avec ce que vous avez.
 @endif
 
 COMMENT NOUS RÉPONDRE
