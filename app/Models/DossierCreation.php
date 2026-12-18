@@ -6,40 +6,31 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-/** Dossier de création d'entreprise suivi par un conseiller (voir App\Services\CreationDossiers). */
+/**
+ * Demande de formalisation suivie par e-mail (voir App\Services\CreationDossiers
+ * et docs/creation/automatisation-formalisation.md).
+ */
 class DossierCreation extends Model
 {
     protected $table = 'dossiers_creation';
 
     protected $guarded = ['id'];
 
-    protected $hidden = ['code_hash'];
-
     protected $casts = [
         'formulaire' => 'array',
-        'infos' => 'array',
-        'devis_envoye_le' => 'datetime',
-        'devis_accepte_le' => 'datetime',
-        'immatricule_le' => 'datetime',
-        'code_expire_le' => 'datetime',
-        'derniere_relance_le' => 'datetime',
-        'alerte_conseiller_le' => 'datetime',
-        'relance_casier_le' => 'datetime',
+        'pieces_recues' => 'array',
+        'confirmation_prevue_le' => 'datetime',
+        'confirmation_envoyee_le' => 'datetime',
+        'confirmation_verrou_le' => 'datetime',
+        'confirmation_alerte_le' => 'datetime',
+        'derniere_reponse_le' => 'datetime',
+        'attente_depuis_le' => 'datetime',
+        'alerte_sans_reponse_le' => 'datetime',
     ];
 
-    public function pieces()
+    public function messages()
     {
-        return $this->hasMany(DossierPiece::class, 'dossier_id')->orderBy('ordre');
-    }
-
-    public function paiements()
-    {
-        return $this->hasMany(DossierPaiement::class, 'dossier_id')->latest();
-    }
-
-    public function documents()
-    {
-        return $this->hasMany(DossierDocument::class, 'dossier_id')->latest();
+        return $this->hasMany(DossierMessage::class, 'dossier_id')->orderBy('date_message')->orderBy('id');
     }
 
     public function evenements()
@@ -62,10 +53,16 @@ class DossierCreation extends Model
         return config('creation.formes.'.$this->forme, strtoupper((string) $this->forme));
     }
 
-    /** Le paiement (ou l'acompte) a été validé : les démarches peuvent commencer. */
-    public function estPaye(): bool
+    public function estTermine(): bool
     {
-        return $this->paiements()->where('statut', 'valide')->exists();
+        return in_array($this->statut, config('creation.statuts_termines', []), true);
+    }
+
+    /** L'envoi automatique de la confirmation a échoué jusqu'au nombre maximal de tentatives. */
+    public function confirmationEnEchec(): bool
+    {
+        return ! $this->confirmation_envoyee_le
+            && $this->confirmation_tentatives >= (int) config('creation.confirmation.tentatives_max', 5);
     }
 
     public function scopeFiltrer($q, array $f)
@@ -81,6 +78,13 @@ class DossierCreation extends Model
             $q->where(fn ($w) => $w->where('reference', 'like', $like)->orWhere('client_nom', 'like', $like)
                 ->orWhere('client_email', 'like', $like)->orWhere('denomination', 'like', $like));
         }
+        match ($f['vue'] ?? null) {
+            'non_lues' => $q->whereHas('messages', fn ($m) => $m->where('sens', 'entrant')->whereNull('lu_le')),
+            'a_examiner' => $q->whereIn('statut', ['reponse_recue', 'documents_recus']),
+            'echecs' => $q->whereNull('confirmation_envoyee_le')->where('confirmation_tentatives', '>', 0),
+            'en_cours' => $q->whereNotIn('statut', config('creation.statuts_termines', [])),
+            default => null,
+        };
 
         return $q;
     }

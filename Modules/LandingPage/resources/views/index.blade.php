@@ -1173,16 +1173,11 @@
         .then(response => response.json().catch(() => ({})))
         .then(data => {
           if (data.success) {
-            // Devis « Assistance à la formalisation » : un dossier de création est ouvert (suivi en ligne).
-            if (data.dossier && data.dossier.suivi_url) {
-              devis.dossierRef = data.dossier.reference;
-              devis.suiviUrl = data.dossier.suivi_url;
-            }
             sessionDevis.push(devis);
             saveSessionDevis();
             renderDevisList();
             closeModal();
-            showNotification(devis.suiviUrl ? 'Devis envoyé. Dossier ' + devis.dossierRef + ' ouvert : suivez-le depuis « Mes devis ».' : 'Devis créé et envoyé par email avec succès !', 'success');
+            showNotification('Devis créé et envoyé par email avec succès !', 'success');
             if (typeof window.dckTrack === 'function') {
               window.dckTrack('request_quote', { offer_family: devis.categorie });
               window.dckTrack('generate_lead', { form_name: 'devis', offer_family: devis.categorie });
@@ -1263,7 +1258,6 @@
             <div class="devis-details">${d.entreprise} • ${d.date}</div>
           </div>
           <div class="devis-status ${d.statut}">${statusLabels[d.statut]}</div>
-          ${d.suiviUrl && /^\/creation\/suivi\?ref=|^https?:\/\/[^/]+\/creation\/suivi\?ref=/.test(d.suiviUrl) ? `<a class="btn-primary devis-suivi" href="${d.suiviUrl.replace(/"/g, '&quot;')}" onclick="event.stopPropagation()">Suivre mon dossier</a>` : ''}
         </div>`).join('')}
     </div>`;
     }

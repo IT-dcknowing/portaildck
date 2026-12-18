@@ -11,9 +11,10 @@
     <a class="a-kpi" href="{{ route('admin.demandes.index', ['du' => now()->timezone(\App\Models\Demande::TZ)->subDays(6)->format('Y-m-d')]) }}"><b>{{ number_format($kpi['recentes'], 0, ',', ' ') }}</b><span>Demandes des 7 derniers jours</span></a>
     <a class="a-kpi" href="{{ route('admin.demandes.index', ['etat' => 'non_lu']) }}"><b>{{ number_format($kpi['non_lues'], 0, ',', ' ') }}</b><span>Demandes non lues</span></a>
     @if($creations)
-      <a class="a-kpi" href="{{ route('admin.creations.index', ['attente' => 'en_cours']) }}"><b>{{ $creations['en_cours'] }}</b><span>Dossiers de création en cours</span></a>
-      <a class="a-kpi" href="{{ route('admin.creations.index', ['statut' => 'paiement_en_verification']) }}"><b>{{ $creations['paiement'] }}</b><span>Paiements à vérifier (création)</span></a>
-      <a class="a-kpi" href="{{ route('admin.creations.index', ['attente' => 'pieces']) }}"><b>{{ $creations['pieces'] }}</b><span>Dossiers avec pièces reçues à vérifier</span></a>
+      <a class="a-kpi" href="{{ route('admin.creations.index', ['statut' => 'attente_reponse']) }}"><b>{{ $creations['attente'] }}</b><span>Formalisation : en attente de réponse du prospect</span></a>
+      <a class="a-kpi" href="{{ route('admin.creations.index', ['vue' => 'a_examiner']) }}"><b>{{ $creations['a_examiner'] }}</b><span>Formalisation : réponses reçues à examiner</span></a>
+      <a class="a-kpi" href="{{ route('admin.creations.emails') }}"><b>{{ $creations['non_rattaches'] }}</b><span>E-mails reçus non rattachés</span></a>
+      <a class="a-kpi" href="{{ route('admin.creations.index', ['vue' => 'echecs']) }}"><b>{{ $creations['echecs'] }}</b><span>Échecs d'envoi de la confirmation @if($creations['echecs_definitifs'])<br><small class="a-muted">dont {{ $creations['echecs_definitifs'] }} arrêté(s), à renvoyer</small>@endif</span></a>
     @endif
     <div class="a-kpi"><b>{{ $kpi['articles'] }}</b><span>Articles publiés
       @if($kpi['articles_fichiers'])<br><small class="a-muted">dont {{ $kpi['articles_fichiers'] }} du centre de ressources (fichiers)</small>@endif</span></div>

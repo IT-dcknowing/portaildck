@@ -117,7 +117,7 @@ class DemandesTest extends TestCase
             'objet_social' => 'Commerce général', 'nom' => 'Awa Koné', 'siege_social' => 'Cocody', 'ville' => 'Abidjan',
             'duree' => '99', 'email' => 'awa@exemple.ci', 'telephone' => '0700000000', 'certification' => '1',
             'justificatif' => UploadedFile::fake()->create('statuts.pdf', 120, 'application/pdf'),
-        ])->assertRedirect('/creation/confirmation'); // dossier de création ouvert (tests/Feature/CreationEspaceClientTest.php)
+        ])->assertRedirect('/creation')->assertSessionHas('success');
 
         $d = Demande::sole();
         $this->assertSame('creation', $d->type);

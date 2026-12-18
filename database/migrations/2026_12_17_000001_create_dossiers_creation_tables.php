@@ -5,9 +5,10 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Parcours « Création d'entreprise » : dossier, pièces, paiements,
- * documents finaux et historique. Conseiller = compte administrateur
- * (users.whatsapp et users.photo ajoutés pour l'affichage côté client).
+ * Suivi par e-mail des demandes de formalisation (cahier du 18/12/2026) :
+ * dossier, e-mails échangés (envoyés et reçus, avec pièces jointes),
+ * e-mails reçus impossibles à rattacher, et historique.
+ * users.whatsapp et users.photo : page « Mon profil » du conseiller.
  */
 return new class extends Migration
 {
@@ -24,87 +25,88 @@ return new class extends Migration
 
         Schema::create('dossiers_creation', function (Blueprint $t) {
             $t->id();
-            $t->string('reference', 30)->unique();          // CRE-AAAA-NNNNN
-            $t->string('source', 20)->default('formulaire'); // formulaire · devis
-            $t->string('devis_reference', 50)->nullable();   // DEV-… si la demande vient de « Mes devis »
+            $t->string('reference', 30)->unique();               // CRE-AAAA-NNNNN
+            $t->string('prestation', 40)->default('formalisation')->index();
+            $t->string('source', 20)->default('formulaire');      // formulaire · devis
+            $t->string('devis_reference', 50)->nullable();        // DEV-… si la demande vient de « Mes devis »
             $t->unsignedBigInteger('demande_id')->nullable()->index();
             $t->string('forme', 20)->index();
             $t->string('denomination')->nullable();
             $t->string('client_nom');
             $t->string('client_email')->index();
             $t->string('client_telephone', 30)->nullable();
-            $t->json('formulaire')->nullable();              // réponses du formulaire d'origine
-            $t->json('infos')->nullable();                   // 4 questions de l'espace de suivi
+            $t->json('formulaire')->nullable();                   // réponses du formulaire d'origine
             $t->unsignedBigInteger('conseiller_id')->nullable()->index();
             $t->string('statut', 40)->default('nouvelle')->index();
-            // Devis publié par le conseiller.
-            $t->unsignedBigInteger('devis_montant')->nullable();
-            $t->unsignedBigInteger('acompte_montant')->nullable();
-            $t->text('devis_detail')->nullable();
-            $t->timestamp('devis_envoye_le')->nullable();
-            $t->timestamp('devis_accepte_le')->nullable();
-            $t->string('paiement_mode', 20)->nullable();     // cabinet · wave · orange_money
-            $t->string('cepici_numero', 60)->nullable();
-            $t->timestamp('immatricule_le')->nullable();     // pour la relance du casier judiciaire
-            // Accès à l'espace de suivi (code à 6 chiffres envoyé par e-mail).
-            $t->string('code_hash')->nullable();
-            $t->timestamp('code_expire_le')->nullable();
-            $t->unsignedTinyInteger('code_tentatives')->default(0);
-            $t->timestamp('derniere_relance_le')->nullable();
-            $t->unsignedTinyInteger('nb_relances')->default(0);
-            $t->timestamp('alerte_conseiller_le')->nullable();
-            $t->timestamp('relance_casier_le')->nullable();
+            // E-mail de confirmation différé (envoyé par la commande planifiée).
+            $t->timestamp('confirmation_prevue_le')->nullable()->index();
+            $t->timestamp('confirmation_envoyee_le')->nullable();
+            $t->unsignedTinyInteger('confirmation_tentatives')->default(0);
+            $t->string('confirmation_erreur', 255)->nullable();
+            $t->string('confirmation_verrou', 64)->nullable();
+            $t->timestamp('confirmation_verrou_le')->nullable();
+            $t->timestamp('confirmation_alerte_le')->nullable();  // cabinet prévenu de l'échec
+            // Documents attendus que le cabinet a cochés comme reçus (clés de config('creation…')).
+            $t->json('pieces_recues')->nullable();
+            $t->timestamp('derniere_reponse_le')->nullable();
+            $t->timestamp('attente_depuis_le')->nullable();       // début de l'attente d'une réponse
+            $t->timestamp('alerte_sans_reponse_le')->nullable();
             $t->timestamps();
         });
 
-        Schema::create('dossier_pieces', function (Blueprint $t) {
+        // E-mails échangés avec le prospect : envoyés (confirmation, pièces manquantes) et reçus.
+        Schema::create('dossier_messages', function (Blueprint $t) {
             $t->id();
             $t->foreignId('dossier_id')->constrained('dossiers_creation')->cascadeOnDelete();
-            $t->string('cle', 60);
-            $t->string('libelle', 500);
-            $t->string('par', 10)->default('client');        // client · cabinet
-            $t->string('condition', 255)->nullable();        // « si … » : peut être non concernée
-            $t->unsignedSmallInteger('ordre')->default(0);
-            $t->string('statut', 20)->default('manquante');  // manquante · recue · validee · a_refaire · non_concernee
-            $t->text('commentaire')->nullable();             // commentaire du conseiller (À refaire)
-            $t->json('fichiers')->nullable();                // [{chemin, nom, taille, mime, depose_le}]
-            $t->timestamp('recue_le')->nullable();
-            $t->timestamp('validee_le')->nullable();
+            $t->string('sens', 10);                               // sortant · entrant
+            $t->string('type', 30);                               // confirmation · pieces_manquantes · reponse
+            $t->string('canal', 20)->nullable();                  // smtp · imap · webhook · manuel
+            $t->string('message_id', 255)->nullable()->unique();  // sans chevrons
+            $t->string('in_reply_to', 255)->nullable();
+            $t->text('references')->nullable();
+            $t->string('de')->nullable();
+            $t->string('de_nom')->nullable();
+            $t->string('a')->nullable();
+            $t->string('objet', 500)->nullable();
+            $t->longText('texte')->nullable();                    // réponse sans la citation de l'ancien message
+            $t->longText('texte_complet')->nullable();
+            $t->json('pieces_jointes')->nullable();               // [{chemin, nom, taille, mime}]
+            $t->json('pieces_ignorees')->nullable();              // [{nom, raison}]
+            $t->json('details')->nullable();
+            $t->unsignedBigInteger('user_id')->nullable();        // conseiller (envoi manuel, rattachement)
+            $t->timestamp('date_message')->nullable()->index();
+            $t->timestamp('lu_le')->nullable();
             $t->timestamps();
-            $t->unique(['dossier_id', 'cle']);
         });
 
-        Schema::create('dossier_paiements', function (Blueprint $t) {
+        // E-mails reçus qu'aucun dossier ne permet de rattacher (rattachement manuel dans l'administration).
+        Schema::create('emails_non_rattaches', function (Blueprint $t) {
             $t->id();
-            $t->foreignId('dossier_id')->constrained('dossiers_creation')->cascadeOnDelete();
-            $t->string('mode', 20);                          // cabinet · wave · orange_money
-            $t->unsignedBigInteger('montant')->nullable();
-            $t->string('transaction_id', 100)->nullable();
-            $t->string('preuve_chemin')->nullable();
-            $t->string('preuve_nom')->nullable();
-            $t->string('statut', 20)->default('en_verification'); // prevu · en_verification · valide · refuse
-            $t->text('motif_refus')->nullable();
+            $t->string('canal', 20);                              // imap · webhook
+            $t->string('motif', 40)->default('inconnu');          // inconnu · plusieurs_dossiers · non_remise
+            $t->string('message_id', 255)->nullable()->unique();
+            $t->string('in_reply_to', 255)->nullable();
+            $t->text('references')->nullable();
+            $t->string('de')->nullable();
+            $t->string('de_nom')->nullable();
+            $t->string('a')->nullable();
+            $t->string('objet', 500)->nullable();
+            $t->longText('texte')->nullable();
+            $t->longText('texte_complet')->nullable();
+            $t->json('pieces_jointes')->nullable();
+            $t->json('pieces_ignorees')->nullable();
+            $t->timestamp('date_message')->nullable();
+            $t->foreignId('dossier_id')->nullable()->constrained('dossiers_creation')->nullOnDelete(); // rattaché ensuite
             $t->unsignedBigInteger('traite_par')->nullable();
-            $t->timestamp('traite_le')->nullable();
-            $t->timestamps();
-        });
-
-        Schema::create('dossier_documents', function (Blueprint $t) {
-            $t->id();
-            $t->foreignId('dossier_id')->constrained('dossiers_creation')->cascadeOnDelete();
-            $t->string('type', 20);                          // rccm · idu · dfe · statuts · autre
-            $t->string('libelle')->nullable();
-            $t->string('chemin');
-            $t->string('nom');
-            $t->unsignedBigInteger('depose_par')->nullable();
+            $t->timestamp('traite_le')->nullable()->index();      // rattaché ou écarté
             $t->timestamps();
         });
 
         Schema::create('dossier_evenements', function (Blueprint $t) {
             $t->id();
             $t->foreignId('dossier_id')->constrained('dossiers_creation')->cascadeOnDelete();
-            $t->string('type', 40);                          // statut · piece · paiement · message · relance · code …
-            $t->string('acteur', 20)->default('systeme');    // client · conseiller · systeme
+            $t->string('type', 40);                               // statut · email · reponse · conseiller · pieces · alerte
+            $t->string('acteur', 20)->default('systeme');         // prospect · conseiller · systeme
             $t->unsignedBigInteger('user_id')->nullable();
             $t->string('statut_avant', 40)->nullable();
             $t->string('statut_apres', 40)->nullable();
@@ -117,9 +119,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('dossier_evenements');
-        Schema::dropIfExists('dossier_documents');
-        Schema::dropIfExists('dossier_paiements');
-        Schema::dropIfExists('dossier_pieces');
+        Schema::dropIfExists('emails_non_rattaches');
+        Schema::dropIfExists('dossier_messages');
         Schema::dropIfExists('dossiers_creation');
     }
 };

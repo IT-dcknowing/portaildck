@@ -41,8 +41,21 @@ Schedule::command('cga:relancer-tickets')
     ->withoutOverlapping()
     ->onOneServer();
 
-// Création d'entreprise : relances J+2 et J+5, alerte au conseiller à J+7, casier judiciaire à J+60.
-Schedule::command('creation:relancer')
+// Demandes de formalisation suivies par e-mail (docs/creation/automatisation-formalisation.md).
+// E-mail de confirmation 5 minutes après la demande : vérifié chaque minute (pas de file d'attente).
+Schedule::command('creation:envoyer-confirmations')
+    ->everyMinute()
+    ->withoutOverlapping(10)
+    ->onOneServer();
+
+// Réponses des prospects : relève IMAP (sans effet tant que DCK_INBOUND_IMAP_HOST est vide).
+Schedule::command('creation:relever-reponses')
+    ->everyFiveMinutes()
+    ->withoutOverlapping(15)
+    ->onOneServer();
+
+// Prospects sans réponse depuis 5 jours : le cabinet est prévenu (aucune relance automatique du prospect).
+Schedule::command('creation:alerter-sans-reponse')
     ->dailyAt('08:41')
     ->timezone('Africa/Abidjan')
     ->withoutOverlapping()

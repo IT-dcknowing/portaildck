@@ -1,5 +1,9 @@
 # Parcours « Création d'entreprise » sur portaildck.dc-knowing.com
 
+> **Abandonné pour la première version (18/12/2026).** Le cabinet a choisi un suivi entièrement par e-mail,
+> sans espace client, sans paiement ni devis en ligne : voir `docs/creation/automatisation-formalisation.md`.
+> Les listes de pièces du §3 restent la source de `config/creation.php`.
+
 **Spécification à transmettre aux développeurs, DC-KNOWING, 17/12/2026**
 
 Ce document est à donner tel quel à l'assistant IA du développeur.

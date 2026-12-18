@@ -46,6 +46,7 @@ class FormSubmission
      * @param  array          $summary       Récapitulatif [libellé => valeur] montré au client
      * @param  Mailable|null  $clientMail    E-mail client sur mesure (ex. ticket CGA avec PDF) à la place de l'accusé de réception
      * @param  array|false    $demande       Options de conservation dans le module « Demandes » (voir EnregistreurDemandes), false pour ne rien conserver
+     * @param  bool           $confirmerClient false : pas d'accusé de réception immédiat (le client reçoit un e-mail dédié plus tard, ex. formalisation)
      */
     public function handle(
         string $type,
@@ -58,7 +59,8 @@ class FormSubmission
         ?string $clientName = null,
         array $summary = [],
         ?Mailable $clientMail = null,
-        array|false $demande = []
+        array|false $demande = [],
+        bool $confirmerClient = true
     ): FormSubmissionResult {
         $result = new FormSubmissionResult();
 
@@ -96,7 +98,7 @@ class FormSubmission
         }
 
         // 3. Confirmation au client
-        if ($clientEmail && $result->received()) {
+        if ($confirmerClient && $clientEmail && $result->received()) {
             try {
                 Mail::to($clientEmail, $clientName)->send(
                     $clientMail ?? new ClientConfirmationMail($type, $clientName, $summary)

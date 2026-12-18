@@ -7,13 +7,13 @@
 @section('content')
   @php
     $tz = 'Africa/Abidjan';
-    $ordre = array_keys(config('creation.statuts'));
-    $rang = array_search($dossier->statut, $ordre, true);
-    $etapes = array_diff($ordre, ['annule', 'paiement_prevu_cabinet']);
-    $statutsPaiement = ['prevu' => ['Prévu au cabinet', 'a-badge-jaune'], 'en_verification' => ['En vérification', 'a-badge-jaune'], 'valide' => ['Validé', 'a-badge-vert'], 'refuse' => ['Refusé', 'a-badge-rouge']];
-    $classesPiece = ['manquante' => '', 'recue' => 'a-badge-jaune', 'validee' => 'a-badge-vert', 'a_refaire' => 'a-badge-rouge', 'non_concernee' => ''];
-    $montantDefaut = $dossier->acompte_montant ?: $dossier->devis_montant;
     $f = fn ($dt) => $dt ? \Illuminate\Support\Carbon::parse($dt)->timezone($tz)->format('d/m/Y à H:i') : '';
+    $etapes = array_diff(array_keys(config('creation.statuts')), config('creation.statuts_termines', []));
+    $rang = array_search($dossier->statut, $etapes, true);
+    $recues = (array) ($dossier->pieces_recues ?? []);
+    $types = ['confirmation' => 'Email de confirmation', 'pieces_manquantes' => 'Demande de pièces manquantes', 'reponse' => 'Réponse du prospect'];
+    $taille = fn ($o) => $o >= 1048576 ? number_format($o / 1048576, 1, ',', ' ').' Mo' : max(1, (int) round($o / 1024)).' Ko';
+    $libellesFormulaire = (array) config('demandes.libelles_par_type.'.($dossier->source === 'devis' ? 'devis' : 'creation'), []) + (array) config('demandes.libelles', []) + ['ville' => 'Ville', 'email' => 'E-mail', 'telephone' => 'Téléphone', 'offre_id' => "Identifiant de l'offre"];
   @endphp
 
   <div class="a-top">
@@ -31,244 +31,143 @@
   @endif
 
   <ol class="ac-etapes" aria-label="Avancement">
-    @foreach($etapes as $cle)
-      @php($r = array_search($cle, $ordre, true))
-      <li class="{{ $dossier->statut === $cle ? 'courant' : ($dossier->statut !== 'annule' && $r < $rang ? 'fait' : '') }}" @if($dossier->statut === $cle) aria-current="step" @endif>{{ config('creation.statuts.'.$cle) }}</li>
+    @foreach($etapes as $i => $cle)
+      <li class="{{ $dossier->statut === $cle ? 'courant' : ($rang !== false && $i < $rang ? 'fait' : '') }}" @if($dossier->statut === $cle) aria-current="step" @endif>{{ config('creation.statuts.'.$cle) }}</li>
     @endforeach
   </ol>
 
   <div class="ac-fiche">
     <div class="ac-col">
 
-      {{-- ── Devis ─────────────────────────────────────────── --}}
-      <section class="a-carte" id="devis" aria-labelledby="t-devis">
-        <h2 id="t-devis">Devis</h2>
-        @if($dossier->devis_envoye_le)
-          <p class="ac-note">Publié le {{ $f($dossier->devis_envoye_le) }}@if($dossier->devis_accepte_le) · accepté par le client le {{ $f($dossier->devis_accepte_le) }}@endif.</p>
-        @else
-          <p class="ac-note">Pas encore publié : le client ne le voit pas.</p>
-        @endif
-        @if($estPaye || $termine)
-          <dl class="a-dl">
-            <dt>Montant</dt><dd>{{ $dossier->devis_montant ? \App\Services\CreationBackOffice::montant((int) $dossier->devis_montant) : '' }}</dd>
-            <dt>Acompte</dt><dd>{{ $dossier->acompte_montant ? \App\Services\CreationBackOffice::montant((int) $dossier->acompte_montant) : 'Aucun' }}</dd>
-            <dt>Détail</dt><dd>{{ $dossier->devis_detail }}</dd>
-          </dl>
-        @else
-          <form method="POST" action="{{ route('admin.creations.devis', $dossier) }}" class="ac-form">
-            @csrf
-            <div class="ac-ligne">
-              <div class="a-champ"><label for="devis_montant">Montant (F CFA)</label>
-                <input class="a-input" type="number" min="1" step="1" id="devis_montant" name="devis_montant" value="{{ old('devis_montant', $dossier->devis_montant) }}" required></div>
-              <div class="a-champ"><label for="acompte_montant">Acompte pour démarrer (F CFA)</label>
-                <input class="a-input" type="number" min="0" step="1" id="acompte_montant" name="acompte_montant" value="{{ old('acompte_montant', $dossier->acompte_montant) }}"></div>
-            </div>
-            <div class="a-champ"><label for="devis_detail">Détail (honoraires, frais officiels, notaire)</label>
-              <textarea class="a-textarea" id="devis_detail" name="devis_detail" rows="4">{{ old('devis_detail', $dossier->devis_detail) }}</textarea>
-              <small>Frais officiels à rappeler : {{ implode(' ; ', array_slice(config('creation.frais_officiels', []), 0, 3)) }}…</small></div>
-            <div class="a-actions">
-              <button class="a-btn a-btn-primaire" name="action" value="publier">Publier le devis</button>
-              <button class="a-btn" name="action" value="enregistrer">Enregistrer sans publier</button>
-            </div>
-          </form>
-        @endif
-      </section>
-
-      {{-- ── Paiements ─────────────────────────────────────── --}}
-      <section class="a-carte" id="paiements" aria-labelledby="t-paiements">
-        <h2 id="t-paiements">Paiements</h2>
-        @if(! $estPaye)<p class="ac-note"><strong>Aucune démarche ne commence tant que le paiement (ou l'acompte) n'est pas validé.</strong></p>@endif
-        @forelse($dossier->paiements as $p)
-          @php($libP = ($statutsPaiement[$p->statut] ?? [$p->statut])[0])
-          @php($classeP = ($statutsPaiement[$p->statut] ?? [1 => ''])[1])
-          <div class="ac-paiement">
-            <dl class="a-dl">
-              <dt>Moyen</dt><dd>{{ \App\Services\CreationBackOffice::libelleMode($p->mode) }} <span class="a-badge {{ $classeP }}">{{ $libP }}</span></dd>
-              <dt>Montant</dt><dd>{{ $p->montant ? \App\Services\CreationBackOffice::montant((int) $p->montant) : 'Non indiqué' }}</dd>
-              @if($p->transaction_id)<dt>Transaction</dt><dd>{{ $p->transaction_id }}</dd>@endif
-              @if($p->preuve_chemin)<dt>Preuve</dt><dd><a href="{{ route('admin.creations.paiement.preuve', [$dossier, $p]) }}" target="_blank" rel="noopener">Voir</a> · <a href="{{ route('admin.creations.paiement.preuve', [$dossier, $p, 'telecharger' => 1]) }}">Télécharger</a> <span class="a-muted">{{ $p->preuve_nom }}</span></dd>@endif
-              <dt>Reçu le</dt><dd>{{ $f($p->created_at) }}</dd>
-              @if($p->traite_le)<dt>Traité</dt><dd>{{ $f($p->traite_le) }}@if($traitePar[$p->traite_par] ?? null) par {{ $traitePar[$p->traite_par]->name ?: $traitePar[$p->traite_par]->email }}@endif</dd>@endif
-              @if($p->motif_refus)<dt>Motif du refus</dt><dd>{{ $p->motif_refus }}</dd>@endif
-            </dl>
-            @if(! $termine && in_array($p->statut, ['prevu', 'en_verification'], true))
-              <p class="ac-note">Vérifiez la transaction sur le compte {{ \App\Services\CreationBackOffice::libelleMode($p->mode) }} du cabinet avant de valider.</p>
-              <div class="ac-actions-piece">
-                <form method="POST" action="{{ route('admin.creations.paiement.valider', [$dossier, $p]) }}" class="ac-ligne">
-                  @csrf
-                  <div class="a-champ"><label for="montant-{{ $p->id }}">Montant confirmé (F CFA)</label>
-                    <input class="a-input" type="number" min="1" id="montant-{{ $p->id }}" name="montant" value="{{ $p->montant ?: $montantDefaut }}" required></div>
-                  <button class="a-btn a-btn-primaire">Valider</button>
-                </form>
-                <details>
-                  <summary class="a-btn a-btn-danger">Refuser</summary>
-                  <form method="POST" action="{{ route('admin.creations.paiement.refuser', [$dossier, $p]) }}">
-                    @csrf
-                    <label class="a-champ"><span>Motif (envoyé au client)</span>
-                      <textarea class="a-textarea" name="motif" required maxlength="1000" placeholder="Ex. : aucune transaction reçue à ce montant"></textarea></label>
-                    <button class="a-btn a-btn-danger">Confirmer le refus</button>
-                  </form>
-                </details>
-              </div>
+      {{-- ── E-mails échangés ─────────────────────────────── --}}
+      <section class="a-carte" id="fil" aria-labelledby="t-fil">
+        <h2 id="t-fil">E-mails échangés</h2>
+        @forelse($dossier->messages as $m)
+          <article class="ac-message {{ $m->estEntrant() ? 'ac-entrant' : 'ac-sortant' }}">
+            <header class="ac-message-tete">
+              <strong>{{ $m->estEntrant() ? 'Réponse du prospect' : ($types[$m->type] ?? 'E-mail envoyé') }}</strong>
+              @if(in_array($m->id, $nonLus, true))<span class="a-badge a-badge-jaune">Nouveau</span>@endif
+              <time datetime="{{ $m->date_message?->toIso8601String() }}">{{ $f($m->date_message) }}</time>
+            </header>
+            <p class="ac-message-meta">
+              @if($m->estEntrant())De : {{ $m->de_nom ? $m->de_nom.' ' : '' }}&lt;{{ $m->de }}&gt;@if($m->de !== $dossier->client_email) <span class="a-badge">autre adresse</span>@endif · reçu par {{ ['imap' => 'relève de la boîte', 'webhook' => 'webhook', 'manuel' => 'saisie'][$m->canal] ?? $m->canal }}@if(! empty($m->details['rattache_manuellement'])) · rattaché à la main @endif
+              @else À : {{ $m->a }}@if($m->user) · par {{ $m->user->name ?: $m->user->email }}@endif @endif
+              <br>Objet : {{ $m->objet }}
+            </p>
+            @if($m->estEntrant())
+              <div class="ac-texte">{{ $m->texte !== null && $m->texte !== '' ? $m->texte : '(message vide)' }}</div>
+              @if($m->texte_complet && trim($m->texte_complet) !== trim((string) $m->texte))
+                <details class="ac-complet"><summary>Afficher le message complet (avec la citation)</summary><div class="ac-texte">{{ $m->texte_complet }}</div></details>
+              @endif
+            @elseif($m->type === 'pieces_manquantes' && $m->texte)
+              <div class="ac-texte">{{ $m->texte }}</div>
             @endif
-          </div>
+            @if($m->pieces_jointes)
+              <ul class="ac-fichiers" aria-label="Pièces jointes">
+                @foreach($m->pieces_jointes as $i => $pj)
+                  <li><span>{{ $pj['nom'] }} <span class="a-muted">({{ $taille((int) ($pj['taille'] ?? 0)) }})</span></span>
+                    <a href="{{ route('admin.creations.piece', [$dossier, $m, $i]) }}" target="_blank" rel="noopener">Voir</a>
+                    <a href="{{ route('admin.creations.piece', [$dossier, $m, $i, 'telecharger' => 1]) }}">Télécharger</a></li>
+                @endforeach
+              </ul>
+            @endif
+            @if($m->pieces_ignorees)
+              <p class="ac-note">Pièces écartées : @foreach($m->pieces_ignorees as $pi){{ $pi['nom'] }} ({{ $pi['raison'] }})@if(! $loop->last), @endif @endforeach. Demandez-les au prospect dans un format accepté si besoin.</p>
+            @endif
+            @if(! $m->estEntrant() && $m->message_id)<p class="ac-id">Message-ID : {{ $m->message_id }}</p>@endif
+          </article>
         @empty
-          <p class="a-muted">Aucun paiement déclaré pour l'instant.</p>
+          <p class="a-muted">Aucun e-mail pour l'instant : la confirmation part automatiquement {{ (int) config('creation.confirmation.delai_minutes', 5) }} minutes après la demande.</p>
         @endforelse
-        @unless($termine)
-          <h3 class="ac-sous">Encaissement au cabinet</h3>
-          <form method="POST" action="{{ route('admin.creations.encaissement', $dossier) }}" class="ac-ligne">
-            @csrf
-            <div class="a-champ"><label for="encaisse">Montant encaissé (F CFA)</label>
-              <input class="a-input" type="number" min="1" id="encaisse" name="montant" value="{{ $montantDefaut }}" required></div>
-            <button class="a-btn a-btn-noir">Enregistrer l'encaissement</button>
-          </form>
-          <p class="ac-note">Le dossier passe en « Payé » et le reçu part par e-mail.</p>
-        @endunless
       </section>
 
-      {{-- ── Pièces ────────────────────────────────────────── --}}
-      <section class="a-carte" id="pieces" aria-labelledby="t-pieces">
-        <h2 id="t-pieces">Pièces</h2>
-        @php($client = $dossier->pieces->where('par', 'client'))
-        <p class="ac-note">{{ $client->where('statut', 'validee')->count() }} / {{ $client->where('statut', '!=', 'non_concernee')->count() }} pièces du client validées. Quand toutes sont validées (ou non concernées) et le paiement validé, le dossier passe seul en « Pièces complètes ».</p>
-        @foreach(['client' => 'Fournies par le client', 'cabinet' => 'Préparées par le cabinet (à faire signer)'] as $par => $titrePar)
-          @php($liste = $dossier->pieces->where('par', $par))
-          @continue($liste->isEmpty())
-          <h3 class="ac-sous">{{ $titrePar }}</h3>
-          <ul class="ac-pieces">
-            @foreach($liste as $piece)
-              <li class="ac-piece" id="piece-{{ $piece->id }}">
-                <div class="ac-piece-tete">
-                  <strong>{{ $piece->libelle }}@if($piece->condition)<small>{{ ucfirst($piece->condition) }}</small>@endif</strong>
-                  <span class="a-badge {{ $classesPiece[$piece->statut] ?? '' }}">{{ $par === 'cabinet' && $piece->statut === 'validee' ? 'Prête' : config('creation.statuts_pieces.'.$piece->statut, $piece->statut) }}</span>
-                </div>
-                @if($piece->fichiers)
-                  <ul class="ac-fichiers">
-                    @foreach($piece->fichiers as $i => $fi)
-                      <li><span>{{ $fi['nom'] ?? 'Fichier' }}</span>
-                        <span class="a-muted">{{ isset($fi['depose_le']) ? $f($fi['depose_le']) : '' }}@if(($fi['par'] ?? 'client') === 'conseiller') · ajouté par le cabinet @endif</span>
-                        <a href="{{ route('admin.creations.piece.telecharger', [$dossier, $piece, $i]) }}" target="_blank" rel="noopener">Voir</a>
-                        <a href="{{ route('admin.creations.piece.telecharger', [$dossier, $piece, $i, 'telecharger' => 1]) }}">Télécharger</a></li>
-                    @endforeach
-                  </ul>
-                @endif
-                @if($piece->statut === 'a_refaire' && $piece->commentaire)<p class="ac-commentaire">À refaire : {{ $piece->commentaire }}</p>@endif
-                @unless($termine)
-                  <div class="ac-actions-piece">
-                    @if($piece->statut !== 'validee')
-                      <form method="POST" action="{{ route('admin.creations.piece', [$dossier, $piece]) }}">@csrf<input type="hidden" name="statut" value="validee"><button class="a-btn a-btn-petit a-btn-primaire">{{ $par === 'cabinet' ? 'Prête' : 'Valider' }}</button></form>
-                    @endif
-                    @if($par === 'client')
-                      <details>
-                        <summary class="a-btn a-btn-petit a-btn-danger">À refaire</summary>
-                        <form method="POST" action="{{ route('admin.creations.piece', [$dossier, $piece]) }}">
-                          @csrf<input type="hidden" name="statut" value="a_refaire">
-                          <textarea class="a-textarea" name="commentaire" required maxlength="2000" aria-label="Commentaire pour le client" placeholder="Ce qui ne va pas (envoyé au client)"></textarea>
-                          <button class="a-btn a-btn-petit a-btn-danger">Demander à refaire</button>
-                        </form>
-                      </details>
-                    @endif
-                    @if($piece->condition && $piece->statut !== 'non_concernee')
-                      <form method="POST" action="{{ route('admin.creations.piece', [$dossier, $piece]) }}">@csrf<input type="hidden" name="statut" value="non_concernee"><button class="a-btn a-btn-petit">Non concernée</button></form>
-                    @endif
-                    @if($piece->statut !== 'manquante')
-                      <form method="POST" action="{{ route('admin.creations.piece', [$dossier, $piece]) }}">@csrf<input type="hidden" name="statut" value="manquante"><button class="a-btn a-btn-petit">Remettre à « Manquante »</button></form>
-                    @endif
-                    @if($par === 'client')
-                      <details>
-                        <summary class="a-btn a-btn-petit">Ajouter un fichier</summary>
-                        <form method="POST" action="{{ route('admin.creations.piece.fichier', [$dossier, $piece]) }}" enctype="multipart/form-data">
-                          @csrf
-                          <input class="a-input" type="file" name="fichier" accept=".pdf,.jpg,.jpeg,.png" required aria-label="Fichier reçu par e-mail ou au cabinet">
-                          <button class="a-btn a-btn-petit">Ajouter (reçu par e-mail ou au cabinet)</button>
-                        </form>
-                      </details>
-                    @endif
-                  </div>
-                @endunless
-              </li>
+      {{-- ── Pièces manquantes ─────────────────────────────── --}}
+      @unless($dossier->estTermine())
+      <section class="a-carte" id="pieces-manquantes" aria-labelledby="t-manquantes">
+        <h2 id="t-manquantes">Demander des pièces manquantes</h2>
+        <p class="ac-note">Cochez les éléments à demander et ajoutez un message : le prospect reçoit un e-mail avec la référence dans l'objet ; il y répond comme au premier.</p>
+        <form method="POST" action="{{ route('admin.creations.pieces_manquantes', $dossier) }}" class="ac-form">
+          @csrf
+          <fieldset class="ac-cases">
+            <legend class="a-sr">Éléments manquants</legend>
+            @foreach($pieces as $p)
+              <label class="a-check"><input type="checkbox" name="manquantes[]" value="{{ $p['cle'] }}" @checked(in_array($p['cle'], (array) old('manquantes', []), true))> <span>{{ $p['libelle'] }}@if(!empty($p['si'])) <span class="a-muted">({{ $p['si'] }})</span>@endif</span></label>
             @endforeach
-          </ul>
-        @endforeach
+          </fieldset>
+          <div class="a-champ"><label for="autre">Autre élément (facultatif)</label>
+            <input class="a-input" id="autre" name="autre" maxlength="500" value="{{ old('autre') }}" placeholder="Ex. : répartition des parts entre les associés"></div>
+          <div class="a-champ"><label for="message">Message au prospect</label>
+            <textarea class="a-textarea" id="message" name="message" rows="4" maxlength="3000" placeholder="Bonjour, merci pour votre réponse. Pour compléter votre dossier, il nous manque encore…">{{ old('message') }}</textarea>
+            <small>Pas de prix ni de devis dans ce message : l'offre est envoyée séparément.</small></div>
+          <div><button class="a-btn a-btn-primaire">Envoyer la demande</button></div>
+        </form>
       </section>
+      @endunless
 
-      {{-- ── Étapes suivantes ──────────────────────────────── --}}
-      <section class="a-carte" id="etapes" aria-labelledby="t-etapes">
-        <h2 id="t-etapes">Démarches</h2>
-        @if($dossier->cepici_numero)<p>N° de dossier CEPICI : <strong>{{ $dossier->cepici_numero }}</strong>@if($dossier->immatricule_le) · immatriculé le {{ $dossier->immatricule_le->timezone($tz)->format('d/m/Y') }}@endif</p>@endif
-        @if($termine)
-          <p class="a-muted">Dossier {{ \Illuminate\Support\Str::lower($dossier->libelleStatut()) }} : aucune démarche possible.</p>
-        @else
-          @unless($estPaye)<p class="ac-note">Ces étapes seront refusées tant qu'aucun paiement n'est validé.</p>@endunless
-          <div class="ac-actions-piece">
-            <form method="POST" action="{{ route('admin.creations.actes', $dossier) }}">@csrf<button class="a-btn">Actes signés</button></form>
-          </div>
-          <h3 class="ac-sous">Dépôt au CEPICI</h3>
-          <form method="POST" action="{{ route('admin.creations.cepici', $dossier) }}" class="ac-ligne">
-            @csrf
-            <div class="a-champ"><label for="cepici_numero">N° de dossier CEPICI</label>
-              <input class="a-input" id="cepici_numero" name="cepici_numero" maxlength="60" value="{{ old('cepici_numero', $dossier->cepici_numero) }}" required></div>
-            <button class="a-btn a-btn-noir">Déposé au CEPICI</button>
-          </form>
-        @endif
-
-        <h3 class="ac-sous" id="documents">Documents finaux</h3>
-        @forelse($dossier->documents as $doc)
-          <p>{{ $doc->libelle ?: config('creation.documents_finaux.'.$doc->type) }} <span class="a-muted">{{ $f($doc->created_at) }}</span>
-            <a href="{{ route('admin.creations.document.telecharger', [$dossier, $doc]) }}" target="_blank" rel="noopener">Voir</a> ·
-            <a href="{{ route('admin.creations.document.telecharger', [$dossier, $doc, 'telecharger' => 1]) }}">Télécharger</a></p>
-        @empty
-          <p class="a-muted">Aucun document déposé.</p>
-        @endforelse
-        @unless($termine)
-          <form method="POST" action="{{ route('admin.creations.document', $dossier) }}" enctype="multipart/form-data" class="ac-form">
-            @csrf
-            <div class="ac-ligne">
-              <div class="a-champ"><label for="doc-type">Type</label>
-                <select class="a-select" id="doc-type" name="type">
-                  @foreach(config('creation.documents_finaux') as $cle => $lib)<option value="{{ $cle }}">{{ $lib }}</option>@endforeach
-                </select></div>
-              <div class="a-champ"><label for="doc-libelle">Libellé (facultatif)</label>
-                <input class="a-input" id="doc-libelle" name="libelle" maxlength="150"></div>
-            </div>
-            <div class="a-champ"><label for="doc-fichier">Fichier (PDF, JPG ou PNG, 10 Mo max)</label>
-              <input class="a-input" type="file" id="doc-fichier" name="fichier" accept=".pdf,.jpg,.jpeg,.png" required></div>
-            <div><button class="a-btn a-btn-primaire">Déposer le document</button></div>
-            <p class="ac-note">Un RCCM fait passer le dossier en « RCCM obtenu » (date d'immatriculation enregistrée), une DFE en « DFE obtenue » ; le client est prévenu par e-mail.</p>
-          </form>
-
-          <h3 class="ac-sous">Fin du dossier</h3>
-          <div class="ac-actions-piece">
-            <form method="POST" action="{{ route('admin.creations.cloturer', $dossier) }}" onsubmit="return confirm('Clôturer ce dossier ? Le client reçoit le message de remerciement.')">@csrf<button class="a-btn a-btn-noir">Clôturer</button></form>
-            <details>
-              <summary class="a-btn a-btn-danger">Annuler le dossier</summary>
-              <form method="POST" action="{{ route('admin.creations.annuler', $dossier) }}">
-                @csrf
-                <textarea class="a-textarea" name="motif" required maxlength="1000" aria-label="Motif de l'annulation" placeholder="Motif de l'annulation"></textarea>
-                <label class="a-check"><input type="checkbox" name="prevenir" value="1" checked> Prévenir le client par e-mail</label>
-                <button class="a-btn a-btn-danger">Confirmer l'annulation</button>
-              </form>
-            </details>
-          </div>
-        @endunless
+      {{-- ── Documents attendus ────────────────────────────── --}}
+      <section class="a-carte" id="documents" aria-labelledby="t-documents">
+        <h2 id="t-documents">Documents attendus ({{ $dossier->libelleForme() }})</h2>
+        <p class="ac-note">Aide-mémoire : cochez ce que vous avez reçu (facultatif). Notaire : {{ config('creation.notaire.'.(config('creation.alias_formes.'.$dossier->forme, $dossier->forme)), 'à préciser') }}.</p>
+        <form method="POST" action="{{ route('admin.creations.pieces', $dossier) }}" class="ac-form">
+          @csrf
+          <fieldset class="ac-cases">
+            <legend class="a-sr">Documents reçus</legend>
+            @foreach($pieces as $p)
+              <label class="a-check"><input type="checkbox" name="recues[]" value="{{ $p['cle'] }}" @checked(in_array($p['cle'], $recues, true))> <span>{{ $p['libelle'] }}@if(!empty($p['si'])) <span class="a-muted">({{ $p['si'] }})</span>@endif</span></label>
+            @endforeach
+          </fieldset>
+          <div><button class="a-btn">Enregistrer</button> <span class="a-muted">{{ count(array_intersect($recues, array_column($pieces, 'cle'))) }} sur {{ count($pieces) }} reçu(s)</span></div>
+        </form>
       </section>
     </div>
 
     <div class="ac-col">
-      <section class="a-carte ad-cote" aria-labelledby="t-client">
-        <h2 id="t-client">Client</h2>
-        <dl class="a-dl">
-          <dt>Nom</dt><dd>{{ $dossier->client_nom }}</dd>
-          <dt>E-mail</dt><dd><a href="mailto:{{ $dossier->client_email }}?subject={{ rawurlencode('Dossier '.$dossier->reference) }}">{{ $dossier->client_email }}</a></dd>
-          <dt>Téléphone</dt><dd>@if($dossier->client_telephone)<a href="tel:{{ preg_replace('/[^\d+]/', '', $dossier->client_telephone) }}">{{ $dossier->client_telephone }}</a> · <a href="https://wa.me/{{ preg_replace('/\D/', '', $dossier->client_telephone) }}" target="_blank" rel="noopener">WhatsApp</a>@else<span class="a-muted">Non indiqué</span>@endif</dd>
-          <dt>Forme juridique</dt><dd>{{ $dossier->libelleForme() }} <span class="a-muted">(notaire : {{ config('creation.notaire.'.(config('creation.alias_formes.'.$dossier->forme, $dossier->forme)), 'à préciser') }})</span></dd>
-          @if($dossier->denomination)<dt>Dénomination</dt><dd>{{ $dossier->denomination }}</dd>@endif
-          <dt>Reçu le</dt><dd>{{ $f($dossier->created_at) }} <span class="a-muted">({{ $dossier->source === 'devis' ? 'depuis « Mes devis »' : 'formulaire' }}@if($dossier->devis_reference), {{ $dossier->devis_reference }}@endif)</span></dd>
-          <dt>Dernier changement de statut</dt><dd>{{ $f($derniereActivite) }}</dd>
-          @if($dossier->nb_relances || $dossier->alerte_conseiller_le)
-            <dt>Relances</dt><dd>{{ $dossier->nb_relances }} relance(s)@if($dossier->derniere_relance_le), dernière le {{ $f($dossier->derniere_relance_le) }}@endif @if($dossier->alerte_conseiller_le)· alerte conseiller le {{ $f($dossier->alerte_conseiller_le) }}@endif</dd>
+      <section class="a-carte" id="statut" aria-labelledby="t-statut">
+        <h2 id="t-statut">Suivi</h2>
+        <p>Statut actuel : @include('admin.creations._statut', ['statut' => $dossier->statut])</p>
+        <p class="ac-note">Les premiers statuts évoluent seuls (confirmation envoyée, réponse ou documents reçus). Les suivants se posent ici.</p>
+        <form method="POST" action="{{ route('admin.creations.statut', $dossier) }}" class="ac-form">
+          @csrf
+          <div class="a-champ"><label for="statut-choix">Passer le dossier en</label>
+            <select class="a-select" id="statut-choix" name="statut" required>
+              @foreach($statutsManuels as $cle => $libelle)<option value="{{ $cle }}" @selected($dossier->statut === $cle)>{{ $libelle }}</option>@endforeach
+            </select></div>
+          <div class="a-champ"><label for="note">Note pour l'historique (facultatif)</label>
+            <input class="a-input" id="note" name="note" maxlength="1000"></div>
+          <div><button class="a-btn a-btn-primaire">Mettre à jour</button></div>
+        </form>
+      </section>
+
+      <section class="a-carte" id="confirmation" aria-labelledby="t-confirmation">
+        <h2 id="t-confirmation">Email de confirmation</h2>
+        <dl class="a-dl ac-dl">
+          @if($dossier->confirmation_envoyee_le)
+            <dt>Envoyé le</dt><dd>{{ $f($dossier->confirmation_envoyee_le) }}</dd>
+            @php($conf = $dossier->messages->where('type', 'confirmation')->where('sens', 'sortant')->last())
+            @if($conf)<dt>Message-ID</dt><dd class="ac-id">{{ $conf->message_id }}</dd>@endif
+          @else
+            <dt>Prévu le</dt><dd>{{ $f($dossier->confirmation_prevue_le) }}</dd>
           @endif
+          <dt>Adresse de réponse</dt><dd>{{ \App\Services\CreationDossiers::adresseReception() }}</dd>
+          @if($dossier->confirmation_tentatives)<dt>Échecs d'envoi</dt><dd>{{ $dossier->confirmation_tentatives }} sur {{ (int) config('creation.confirmation.tentatives_max', 5) }}@if($dossier->confirmationEnEchec()) <span class="a-badge a-badge-rouge">Envoi automatique arrêté</span>@endif</dd>@endif
+          @if($dossier->confirmation_erreur)<dt>Dernière erreur</dt><dd>{{ $dossier->confirmation_erreur }}</dd>@endif
+        </dl>
+        <form method="POST" action="{{ route('admin.creations.confirmation', $dossier) }}" onsubmit="return confirm('Envoyer maintenant l\'email de confirmation au prospect ?')">
+          @csrf
+          <button class="a-btn">{{ $dossier->confirmation_envoyee_le ? 'Renvoyer la confirmation' : 'Envoyer maintenant' }}</button>
+        </form>
+      </section>
+
+      <section class="a-carte ad-cote" aria-labelledby="t-prospect">
+        <h2 id="t-prospect">Prospect</h2>
+        <dl class="a-dl ac-dl">
+          <dt>Nom</dt><dd>{{ $dossier->client_nom }}</dd>
+          <dt>E-mail</dt><dd><a href="mailto:{{ $dossier->client_email }}?subject={{ rawurlencode('Votre demande de formalisation ['.$dossier->reference.']') }}">{{ $dossier->client_email }}</a></dd>
+          <dt>Téléphone</dt><dd>@if($dossier->client_telephone)<a href="tel:{{ preg_replace('/[^\d+]/', '', $dossier->client_telephone) }}">{{ $dossier->client_telephone }}</a> · <a href="https://wa.me/{{ preg_replace('/\D/', '', $dossier->client_telephone) }}" target="_blank" rel="noopener">WhatsApp</a>@else<span class="a-muted">Non indiqué</span>@endif</dd>
+          <dt>Demande reçue</dt><dd>{{ $f($dossier->created_at) }} <span class="a-muted">({{ $dossier->source === 'devis' ? 'devis « Mes devis » / « Nos offres »' : 'formulaire /creation' }}@if($dossier->devis_reference), {{ $dossier->devis_reference }}@endif)</span></dd>
+          @if($demandeUrl)<dt>Demande d'origine</dt><dd><a href="{{ $demandeUrl }}">Voir dans « Demandes »</a></dd>@endif
+          @if($dossier->derniere_reponse_le)<dt>Dernière réponse</dt><dd>{{ $f($dossier->derniere_reponse_le) }}</dd>@endif
+          @if($dossier->alerte_sans_reponse_le)<dt>Sans réponse</dt><dd>Cabinet prévenu le {{ $f($dossier->alerte_sans_reponse_le) }}</dd>@endif
         </dl>
       </section>
 
@@ -278,36 +177,22 @@
           @csrf
           <div class="a-champ"><label for="conseiller_id">Conseiller attribué</label>
             <select class="a-select" id="conseiller_id" name="conseiller_id">
-              <option value="">Aucun</option>
+              <option value="">Aucun (équipe prévenue)</option>
               @foreach($conseillers as $c)<option value="{{ $c->id }}" @selected($dossier->conseiller_id === $c->id)>{{ $c->name ?: $c->email }}</option>@endforeach
             </select></div>
           <button class="a-btn">Attribuer</button>
         </form>
-        @if($dossier->conseiller && ! $dossier->conseiller->whatsapp)<p class="ac-note">Ce conseiller n'a pas renseigné son WhatsApp (page « Mon profil ») : le client ne peut pas le joindre directement.</p>@endif
-      </section>
-
-      <section class="a-carte ad-cote ad-reponses" aria-labelledby="t-infos">
-        <h2 id="t-infos">Informations du client</h2>
-        @if(empty($dossier->infos))
-          <p class="a-muted">Le client n'a pas encore répondu aux 4 questions (associés, activité, local, nom souhaité).</p>
-        @else
-          <dl class="a-dl">
-            @foreach($dossier->infos as $cle => $valeur)
-              <dt>{{ $libellesFormulaire[$cle] ?? \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) $cle)) }}</dt><dd>@include('admin.creations._valeur', ['valeur' => $valeur])</dd>
-            @endforeach
-          </dl>
-        @endif
+        <p class="ac-note">Le conseiller reçoit les notifications de ce dossier (réponses, alertes).</p>
       </section>
 
       <section class="a-carte ad-cote ad-reponses" aria-labelledby="t-formulaire">
-        <h2 id="t-formulaire">Formulaire d'origine</h2>
+        <h2 id="t-formulaire">Demande initiale</h2>
         @if(empty($dossier->formulaire))
           <p class="a-muted">Aucune réponse enregistrée.</p>
         @else
-          @php($libellesFormulaire = (array) config('demandes.libelles_par_type.'.($dossier->source === 'devis' ? 'devis' : 'creation'), []) + (array) config('demandes.libelles', []) + ['ville' => 'Ville', 'email' => 'E-mail', 'telephone' => 'Téléphone'])
           <dl class="a-dl">
             @foreach($dossier->formulaire as $cle => $valeur)
-              <dt>{{ $libellesFormulaire[$cle] ?? \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) $cle)) }}</dt><dd>@include('admin.creations._valeur', ['valeur' => $valeur])</dd>
+              <dt>{{ $libellesFormulaire[$cle] ?? \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) $cle)) }}</dt><dd>@include('admin.creations._valeur', ['valeur' => $cle === 'formejuridique' ? config('creation.formes.'.$valeur, $valeur) : $valeur])</dd>
             @endforeach
           </dl>
         @endif
@@ -317,8 +202,8 @@
         <h2 id="t-historique">Historique</h2>
         <ul class="ac-historique">
           @foreach($dossier->evenements as $ev)
-            <li><time datetime="{{ $ev->created_at?->toIso8601String() }}">{{ $f($ev->created_at) }} · {{ $ev->user ? ($ev->user->name ?: $ev->user->email) : ['client' => 'Client', 'conseiller' => 'Conseiller', 'systeme' => 'Système'][$ev->acteur] ?? $ev->acteur }}</time>
-              {{ $ev->message }}@if($ev->statut_apres && $ev->statut_avant) <span class="a-muted">({{ config('creation.statuts.'.$ev->statut_avant, $ev->statut_avant) }} vers {{ config('creation.statuts.'.$ev->statut_apres, $ev->statut_apres) }})</span>@endif</li>
+            <li><time datetime="{{ $ev->created_at?->toIso8601String() }}">{{ $f($ev->created_at) }} · {{ $ev->user ? ($ev->user->name ?: $ev->user->email) : (['prospect' => 'Prospect', 'conseiller' => 'Conseiller', 'systeme' => 'Système'][$ev->acteur] ?? $ev->acteur) }}</time>
+              {{ $ev->message }}@if($ev->statut_apres && $ev->statut_avant && $ev->message !== config('creation.statuts.'.$ev->statut_apres)) <span class="a-muted">({{ config('creation.statuts.'.$ev->statut_avant, $ev->statut_avant) }} vers {{ config('creation.statuts.'.$ev->statut_apres, $ev->statut_apres) }})</span>@endif</li>
           @endforeach
         </ul>
       </section>

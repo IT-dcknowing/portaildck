@@ -11,8 +11,8 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * « Mon profil » : nom, WhatsApp et photo du conseiller, affichés au client
- * dans son espace de suivi. La photo est recadrée en carré et enregistrée en
+ * « Mon profil » : nom, WhatsApp et photo du conseiller (nom et WhatsApp en signature
+ * des e-mails de suivi des demandes de formalisation). La photo est recadrée en carré et enregistrée en
  * WebP dans public/medias/conseillers (publique par nature).
  */
 class ProfilController extends Controller

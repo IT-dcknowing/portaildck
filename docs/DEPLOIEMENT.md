@@ -53,6 +53,10 @@ Il ne reste à fournir que les secrets, marqués `A_REMPLIR` : base de données,
 | `MAIL_FROM_NAME` | `DC-KNOWING` |
 | `DCK_NOTIFY_RECIPIENTS` | adresses internes qui reçoivent les demandes, séparées par des virgules |
 | `OPENROUTER_API_KEY` | la clé OpenRouter de l'assistant IA (jamais dans git) |
+| `DCK_FORMALISATION_REPLY_TO` | adresse où les prospects répondent à l'e-mail de confirmation de formalisation (ex. `formalisation@dc-knowing.com`) ; vide = `DCK_REPLY_TO` |
+| `DCK_CREATION_CONSEILLER` | e-mail du compte administrateur attribué par défaut aux demandes de formalisation ; vide = l'équipe est prévenue |
+| `DCK_INBOUND_IMAP_HOST`, `_PORT` (993), `_ENCRYPTION` (ssl), `_USERNAME`, `_PASSWORD`, `_FOLDER` (INBOX), `_FOLDER_TRAITES` (Traites) | relève IMAP des réponses des prospects ; inactive tant que l'hôte est vide (voir `docs/creation/reception-emails.md`) |
+| `DCK_INBOUND_WEBHOOK_SECRET` | secret du webhook `/webhooks/email-entrant` (fournisseur de messagerie) ; vide = webhook désactivé |
 | `INDEXNOW_KEY` | clé IndexNow (8 à 128 caractères `a-zA-Z0-9-`), facultatif |
 | `GA4_MEASUREMENT_ID`, `META_PIXEL_ID` | facultatifs ; vides = aucun script de mesure |
 
@@ -68,6 +72,13 @@ et leur passage au statut « Abandonné » à la date limite sont lancés par le
 ```
 * * * * * cd /chemin/vers/portaildck && php artisan schedule:run >> /dev/null 2>&1
 ```
+
+La même tâche cron fait aussi tourner le suivi des **demandes de formalisation** (`docs/creation/back-office.md`) :
+l'e-mail de confirmation envoyé au prospect 5 minutes après sa demande (`creation:envoyer-confirmations`, chaque minute),
+la relève IMAP de ses réponses (`creation:relever-reponses`, toutes les 5 minutes, si `DCK_INBOUND_IMAP_HOST` est renseigné)
+et l'alerte au cabinet des prospects sans réponse depuis 5 jours (`creation:alerter-sans-reponse`, 8 h 41).
+**Sans cron, aucun e-mail de confirmation ne part.** Les pièces jointes reçues sont rangées dans
+`storage/app/private/dossiers-creation/` et `storage/app/private/emails-entrants/` : à inclure dans les sauvegardes.
 
 Les prix (droit d'adhésion, socle, cotisation, plafond, validité du ticket, frais hors honoraires) sont dans la table
 `fee_settings`, remplie par `php artisan migrate --force` (aucun `db:seed` nécessaire) et exposée en lecture sur `/api/tarifs`.

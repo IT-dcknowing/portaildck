@@ -275,9 +275,6 @@ body.dk-page .dk-menu a.dk-navlink,
 .dk-page .devis-empty .empty-text { font-size: 15px; color: var(--dk-muted); }
 .dk-page .devis-list { display: grid; gap: 12px; }
 .dk-page .devis-item { background: #FFF; border: 1px solid var(--dk-line); border-radius: 18px; box-shadow: var(--dk-shadow-sm); color: #000; }
-/* Devis « formalisation » : lien vers l'espace de suivi du dossier de création. */
-.dk-page .devis-item .devis-suivi { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 40px; padding: 8px 18px; border-radius: 12px; background: #FFD700; color: #000; font-size: 13px; font-weight: 700; text-decoration: none; }
-.dk-page .devis-item .devis-suivi:hover, .dk-page .devis-item .devis-suivi:focus-visible { background: #000; color: #FFD700; }
 
 /* ---------- Situations types ---------- */
 .dk-cases { padding-top: 104px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 44px; }

@@ -74,19 +74,17 @@ class PortalFormsTest extends TestCase
             'formejuridique' => 'sarl', 'denomination' => 'ACME SARL', 'capital' => '1000000', 'nombre_associes' => '2',
             'objet_social' => 'Commerce général', 'nom' => 'Awa Koné', 'siege_social' => 'Cocody', 'ville' => 'Abidjan',
             'duree' => '99', 'email' => self::CLIENT, 'telephone' => '0700000000', 'certification' => '1',
-        ])->assertRedirect('/creation/confirmation');
+        ])->assertRedirect('/creation')->assertSessionHas('success');
 
         $this->assertDatabaseHas('entreprises', ['denomination_sociale' => 'ACME SARL', 'email' => self::CLIENT]);
-        // Équipe + accusé de réception, puis le dossier de création : e-mail « pièces et paiement »
-        // au client et notification de la nouvelle demande (équipe, faute de conseiller attribué).
+        // Formalisation suivie par e-mail : notification habituelle de l'équipe, pas d'accusé immédiat ;
+        // le prospect reçoit l'e-mail adapté à sa forme 5 minutes plus tard (tests/Feature/FormalisationSuiviEmailTest.php).
         $messages = $this->sentMessages();
-        $this->assertCount(4, $messages);
+        $this->assertCount(1, $messages);
         $this->assertStringContainsString('Nouvelle demande de création : ACME SARL', $messages[0]->getSubject());
+        $this->assertSame(['equipe@dc-knowing.test', 'direction@dc-knowing.test'], $this->addresses($messages[0]->getTo()));
         $this->assertSame([self::CLIENT], $this->addresses($messages[0]->getReplyTo()));
-        $this->assertStringContainsString('demande bien reçue', $messages[1]->getSubject());
-        $this->assertSame([self::CLIENT], $this->addresses($messages[2]->getTo()));
-        $this->assertStringContainsString('pièces et paiement', $messages[2]->getSubject());
-        $this->assertSame(['equipe@dc-knowing.test', 'direction@dc-knowing.test'], $this->addresses($messages[3]->getTo()));
+        $this->assertDatabaseHas('dossiers_creation', ['client_email' => self::CLIENT, 'forme' => 'sarl', 'statut' => 'nouvelle']);
     }
 
     // ── Modification ──────────────────────────────────────────────────────

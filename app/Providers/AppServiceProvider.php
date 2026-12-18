@@ -12,7 +12,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Boîte de réception relevée par creation:relever-reponses (remplacée par une boîte simulée dans les tests).
+        $this->app->bind(\App\Contracts\BoiteReception::class, fn () => new \App\Services\BoiteReceptionImap((array) config('creation.reception.imap', [])));
     }
 
     /**

@@ -1,9 +1,10 @@
 @php
 $classe = match ($statut) {
-  'paiement_en_verification', 'nouvelle', 'infos_completees' => 'a-badge-jaune',
-  'cloture', 'dfe_obtenue', 'rccm_obtenu', 'pieces_completes', 'paye' => 'a-badge-vert',
+  'nouvelle', 'confirmation_envoyee', 'attente_reponse' => '',
+  'reponse_recue', 'documents_recus' => 'a-badge-jaune',
+  'a_examiner', 'offre_a_preparer' => 'a-badge-noir',
+  'offre_envoyee', 'clos' => 'a-badge-vert',
   'annule' => 'a-badge-rouge',
-  'depose_cepici', 'actes_signes' => 'a-badge-noir',
   default => '',
 };
 @endphp

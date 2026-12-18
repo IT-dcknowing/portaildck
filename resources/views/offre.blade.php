@@ -288,15 +288,9 @@ function handleOffreSubmit(e) {
                 window.dckTrack('request_quote', { offer_family: data.offre || 'catalogue' });
                 window.dckTrack('generate_lead', { form_name: 'devis', offer_family: data.offre || 'catalogue' });
             }
+            alert('Votre demande a bien été envoyée. Notre équipe vous contactera sous 24h.');
             form.reset();
             closeModal();
-            if (res.dossier && res.dossier.suivi_url) {
-                // Devis « Assistance à la formalisation » : dossier de création ouvert, suivi en ligne.
-                alert(res.message);
-                window.location.href = res.dossier.suivi_url;
-                return;
-            }
-            alert('Votre demande a bien été envoyée. Notre équipe vous contactera sous 24h.');
         } else {
             const errMsg = res.errors
                 ? Object.values(res.errors).flat().join('\n')

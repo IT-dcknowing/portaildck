@@ -98,7 +98,7 @@
                                         <option value="{{ $cle }}">{{ $libelle }}</option>
                                     @endforeach
                                 </select>
-                                <p class="text-xs text-neutral-600 mt-2">Après l'envoi, vous voyez aussitôt la liste des pièces à fournir pour cette forme et les moyens de paiement.</p>
+                                <p class="text-xs text-neutral-600 mt-2">Après l'envoi, vous recevez par e-mail la liste des documents à fournir pour cette forme.</p>
                             </div>
                             <div>
                                 <label class="block text-neutral-600 text-sm font-medium mb-2"><span x-text="forme === 'ei' ? 'Nom commercial' : 'Dénomination sociale'">Dénomination sociale</span> *</label>

@@ -24,7 +24,7 @@ class DashboardController extends Controller
 
         $accesRapides = array_values(array_filter([
             ['admin.demandes.index', 'Consulter les demandes'],
-            ['admin.creations.index', 'Dossiers de création'],
+            ['admin.creations.index', 'Demandes de formalisation'],
             ['admin.articles.create', 'Nouvel article'],
             ['admin.actualites.create', 'Nouvelle actualité'],
             ['admin.medias.index', 'Bibliothèque de médias'],
@@ -50,20 +50,20 @@ class DashboardController extends Controller
         ]);
     }
 
-    /** Dossiers de création : en cours, paiement à vérifier, pièces reçues à vérifier (null si le module est absent). */
+    /** Demandes de formalisation suivies par e-mail (null si le module est absent). */
     private function creations(): ?array
     {
         if (! Route::has('admin.creations.index') || ! $this->compterSansErreur(fn () => Schema::hasTable('dossiers_creation'))) {
             return null;
         }
-        $termines = ['cloture', 'annule'];
+        $max = (int) config('creation.confirmation.tentatives_max', 5);
 
         return [
-            'en_cours' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->whereNotIn('statut', $termines)->count()),
-            'paiement' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->where('statut', 'paiement_en_verification')->count()),
-            'pieces' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->whereNotIn('statut', $termines)
-                ->whereExists(fn ($q) => $q->select(DB::raw(1))->from('dossier_pieces')->whereColumn('dossier_pieces.dossier_id', 'dossiers_creation.id')->where('dossier_pieces.statut', 'recue'))
-                ->count()),
+            'attente' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->where('statut', 'attente_reponse')->count()),
+            'a_examiner' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->whereIn('statut', ['reponse_recue', 'documents_recus'])->count()),
+            'non_rattaches' => $this->compterSansErreur(fn () => DB::table('emails_non_rattaches')->whereNull('traite_le')->count()),
+            'echecs' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->whereNull('confirmation_envoyee_le')->where('confirmation_tentatives', '>', 0)->count()),
+            'echecs_definitifs' => $this->compterSansErreur(fn () => DB::table('dossiers_creation')->whereNull('confirmation_envoyee_le')->where('confirmation_tentatives', '>=', $max)->count()),
         ];
     }
 

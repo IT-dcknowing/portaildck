@@ -4,12 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Entreprise;
 use App\Services\CreationDossiers;
-use App\Services\CreationEspaceClient;
 use App\Services\FormSubmission;
-use App\Support\Journal;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Throwable;
 
 class CreationController extends Controller
 {
@@ -21,7 +18,7 @@ class CreationController extends Controller
     /** Formes à associé unique : un seul associé possible. */
     private const FORMES_UNIPERSONNELLES = ['ei', 'sarlu', 'sasu'];
 
-    public function store(Request $request, FormSubmission $forms, CreationDossiers $dossiers, CreationEspaceClient $espace)
+    public function store(Request $request, FormSubmission $forms, CreationDossiers $dossiers)
     {
         // « snc » : ancienne option encore présente dans des pages en cache, ramenée à « autre ».
         $formes = array_merge(array_keys(config('creation.formes', [])), ['snc']);
@@ -72,6 +69,10 @@ class CreationController extends Controller
             ]),
         ];
 
+        // Demande suivie par e-mail (formalisation) : pas d'accusé de réception immédiat,
+        // le prospect reçoit 5 minutes plus tard l'e-mail adapté à sa forme juridique.
+        $prestation = CreationDossiers::prestationDuFormulaire('creation');
+
         $result = $forms->handle(
             type: 'creation',
             data: $data,
@@ -96,15 +97,17 @@ class CreationController extends Controller
             clientEmail: $data['email'],
             clientName: $data['nom'],
             summary: $sections['Société'],
+            confirmerClient: $prestation === null,
         );
 
         if (! $result->received()) {
             return back()->withInput()->with('error', "Votre demande n'a pas pu être transmise. Réessayez dans quelques minutes ou appelez-nous.");
         }
 
-        // Dossier de suivi (pièces, paiement, espace client) : son échec ne fait jamais perdre la demande.
-        try {
-            [$dossier] = $dossiers->creer([
+        // Dossier de suivi par e-mail, ouvert sans rien changer pour le visiteur. S'il ne peut pas
+        // l'être (journalisé), le prospect reçoit l'accusé de réception habituel à la place.
+        if ($prestation) {
+            $dossier = $dossiers->ouvrir($prestation, [
                 'forme' => $data['formejuridique'],
                 'denomination' => $data['denomination'],
                 'client_nom' => $data['nom'],
@@ -114,35 +117,11 @@ class CreationController extends Controller
                 'source' => 'formulaire',
                 'demande_id' => $result->demande?->id,
             ]);
-            $espace->autoriserConfirmation($request, $dossier);
-            $espace->ouvrirSession($request, $dossier);
-
-            return redirect()->route('creation.confirmation');
-        } catch (Throwable $e) {
-            Journal::technique('creation.dossier', 'erreur', 'Dossier de création non ouvert après le formulaire : '.class_basename($e));
+            if (! $dossier) {
+                CreationDossiers::accuseDeRepli('creation', $data['email'], $data['nom'], $sections['Société']);
+            }
         }
 
         return back()->with('success', 'Votre demande de création est bien reçue. Un e-mail de confirmation vous a été envoyé ; nous vous contactons sous 48 h.');
-    }
-
-    /** Page de confirmation : accessible seulement juste après la soumission (session). */
-    public function confirmation(Request $request, CreationEspaceClient $espace)
-    {
-        $dossier = $espace->dossierConfirmation($request);
-        if (! $dossier) {
-            return redirect()->route('services.creation');
-        }
-
-        return response()->view('creation.confirmation', [
-            'dossier' => $dossier,
-            'contact' => CreationEspaceClient::contact($dossier),
-            'lienSuivi' => CreationDossiers::lienSuivi($dossier),
-            'seo' => [
-                'title' => 'Demande de création reçue | DC-KNOWING',
-                'description' => "Votre demande de création d'entreprise est reçue : référence, pièces à fournir selon votre forme juridique, moyens de paiement et suivi du dossier.",
-                'robots' => 'noindex,nofollow',
-                'canonical' => false,
-            ],
-        ])->withHeaders(['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'private, no-store']);
     }
 }

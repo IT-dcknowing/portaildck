@@ -7,7 +7,7 @@
   <div class="a-top">
     <div>
       <h1>Mon profil</h1>
-      <p>Votre nom, votre WhatsApp et votre photo sont montrés aux clients dont vous suivez le dossier de création.</p>
+      <p>Votre nom et votre WhatsApp figurent en signature des e-mails envoyés aux prospects dont vous suivez la demande de formalisation.</p>
     </div>
   </div>
 
@@ -38,7 +38,7 @@
       <div class="a-champ">
         <label for="whatsapp">WhatsApp</label>
         <input class="a-input" id="whatsapp" name="whatsapp" value="{{ old('whatsapp', $user->whatsapp) }}" maxlength="30" placeholder="+225 07 00 00 00 00" inputmode="tel">
-        <small>Le client voit un bouton « Écrire sur WhatsApp » vers ce numéro.</small>
+        <small>Le prospect voit ce numéro dans les e-mails de suivi de sa demande.</small>
       </div>
       <div class="a-champ">
         <label>E-mail de connexion</label>
